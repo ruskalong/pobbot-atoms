@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "pobbot-atoms-core",
-  "description": "40 product-agnostic Standard Core atoms following the 9-prefix orthogonal grammar.",
+  "description": "41 product-agnostic Standard Core atoms and 10 zero-PII deterministic skills following the 9-prefix orthogonal grammar.",
   "prefixes": [
     "dev",
     "qa",
@@ -45,6 +45,7 @@
     "ops-video",
     "qa-admin",
     "review-appstore",
+    "review-code",
     "review-copy",
     "review-lang",
     "review-prd",
@@ -58,6 +59,18 @@
     "team-audit",
     "team-build",
     "team-lead"
+  ],
+  "skills": [
+    "agent-fleet-audit",
+    "cf-d1-safe",
+    "claims-vs-code",
+    "cleanroom-security",
+    "code-bloat-scan",
+    "i18n-parity-audit",
+    "ios-device-ship",
+    "ios-store-gate",
+    "ios-visual-matrix",
+    "pii-redact-scan"
   ],
   "orthogonal_pairs": [
     {
@@ -107,8 +120,8 @@
     },
     {
       "producers": ["team-lead"],
-      "verifiers": ["qa-admin", "review-security", "review-truth", "team-audit"],
-      "contract": "Autonomous multi-milestone delivery led by team-lead enforces independent read-only QA/review/truth gates and pauses at the 4 hard escalation gates."
+      "verifiers": ["qa-admin", "review-code", "review-security", "review-truth", "team-audit"],
+      "contract": "Autonomous multi-milestone delivery led by team-lead enforces independent read-only QA/code-cohesion/security/truth gates and pauses at the 4 hard escalation gates."
     }
   ]
 }

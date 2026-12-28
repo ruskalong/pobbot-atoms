@@ -1,7 +1,7 @@
 # pobbot-atoms
 > Simple atoms. Scale is intelligence. One person, never just one.
 
-AI-native catalog of orthogonal specialist subagents (40 Standard Core + Vertical Packs) with an optional Python 3.10+ stdlib CLI (`pob-atoms`).
+AI-native catalog of orthogonal specialist subagents (41 Standard Core + Vertical Packs) and 10 bundled zero-PII deterministic skills with an optional Python 3.10+ stdlib CLI (`pob-atoms`).
 
 ## Dual-Source Read Mirrors (Auto-Failover)
 - Primary (GitHub): https://github.com/ruskalong/pobbot-atoms
@@ -26,10 +26,11 @@ AI-native catalog of orthogonal specialist subagents (40 Standard Core + Vertica
 - `POST https://pobbot.com/api/atoms/submit` (human-approved sanitized JSON; `HTTP 422 findings[]` self-healing)
 
 ## Read Next
-1. `index.json` — All 53 atoms, packs, descriptions, SHA-256, read-only flags & orthogonal pairs.
+1. `index.json` — All 54 atoms, packs, descriptions, SHA-256, read-only flags & orthogonal pairs.
 2. `AGENTS.md` — Zero-CLI `curl` install, Auth & Relay API schemas, 4-step human-gated contribute protocol.
 3. `PRIVACY_BOUNDARY.md` — Hard + soft privacy & client-confidentiality firewall.
 4. `schemas/atom.schema.json` & `schemas/pack.schema.json` — Validation schemas.
+5. `core/skills/` — 10 bundled zero-PII deterministic scripts (`agent-fleet-audit`, `cf-d1-safe`, `claims-vs-code`, `cleanroom-security`, `code-bloat-scan`, `i18n-parity-audit`, `ios-device-ship`, `ios-store-gate`, `ios-visual-matrix`, `pii-redact-scan`).
 
 ## Optional CLI (`./bin/pob-atoms`)
 `check --core . --strict-oss --json` | `build-index` | `init-hooks` | `registry --registry auto|github|pobbot` | `submit --file <path> --via-relay|--web-url --dry-run` | `apply` | `snapshot` | `rollback` | `pull` | `route` | `dispatch` | `propose`

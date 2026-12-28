@@ -13,10 +13,10 @@
     "team"
   ],
   "counts": {
-    "core_atoms": 40,
+    "core_atoms": 41,
     "pack_atoms": 13,
     "packs": 2,
-    "total_atoms": 53
+    "total_atoms": 54
   },
   "packs": [
     {
@@ -517,6 +517,20 @@
       "sha256": "8eb8c848f35e4df479d0a2963aa50a6f26c6fa73fddcc1f1d4cfd1ef9f1790a7"
     },
     {
+      "slug": "review-code",
+      "prefix": "review",
+      "layer": "core",
+      "pack": null,
+      "read_only": true,
+      "description": "Strictly READ-ONLY code size & cohesion auditor. Scans oversized files, god modules, mixed duties & dead bloat; outputs exact split plans; no edits.",
+      "description_bytes": 148,
+      "orthogonal_pairs": [
+        "team-lead"
+      ],
+      "path": "core/agents/review-code.md",
+      "sha256": "233dbeaa268f0721d43c02c82c7ceab6788b1eeb8df76e9df37ae2efed0efb15"
+    },
+    {
       "slug": "review-copy",
       "prefix": "review",
       "layer": "core",
@@ -716,6 +730,7 @@
       "description_bytes": 154,
       "orthogonal_pairs": [
         "qa-admin",
+        "review-code",
         "review-security",
         "review-truth",
         "team-audit"

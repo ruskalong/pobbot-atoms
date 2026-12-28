@@ -56,7 +56,7 @@ outside this repo, and guide me to set up ~/.pob-atoms/deny-terms.txt.
 
 What your AI sets up for you:
 - **Industry Research (`packs/industry-research/` · 4 atoms)**: `find-industry` (primary-source facts) + `data-model` (quantitative & unit-economics model) ⇄ `review-bear` (adversarial bear-case veto) → `note-research` (executive memo).
-- **Standard Core (`core/` · 40 atoms)** & **2D Game Factory (`packs/game-2d/` · 9 atoms)**: Software engineering, design, QA, review, data, research, writing, ops, and cross-platform 2D game atoms—all verified against `index.json` SHA-256 hashes.
+- **Standard Core (`core/` · 41 atoms + 10 deterministic skills)** & **2D Game Factory (`packs/game-2d/` · 9 atoms)**: Software engineering, design, QA, review, data, research, writing, ops, and cross-platform 2D game atoms—plus 10 zero-PII CLI scripts under `core/skills/`—all verified against `index.json` SHA-256 hashes.
 
 ### Path B · Optional CLI (Power Users & CI)
 
@@ -84,11 +84,11 @@ Exit codes: `0=OK`, `2=E_CHECK_FAILED`, `3=E_GIT_DIRTY_OR_DIVERGED`, `4=E_UNMANA
   <img src="./docs/assets/architecture-dual-layer.png" alt="Dual-Layer Architecture: Public Open Layer (core, packs, GitHub and pobbot.com mirror) separated by Hard and Soft Privacy Firewall from Private Local Layer" width="100%" />
 </p>
 
-### Two Layers + Flagship Packs (53 Public Atoms)
+### Two Layers + Flagship Packs (54 Public Atoms)
 
 | Layer | Path | Scale | Role |
 | --- | --- | --- | --- |
-| **Layer 1 · Standard Core** | [`core/agents/`](./core/agents/) | **40 atoms** | Product-agnostic standard library across 9 clear prefixes + [`core/rules/atomic-orchestration.md`](./core/rules/atomic-orchestration.md) |
+| **Layer 1 · Standard Core** | [`core/agents/`](./core/agents/) | **41 atoms** | Product-agnostic standard library across 9 clear prefixes + [`core/rules/atomic-orchestration.md`](./core/rules/atomic-orchestration.md) + **10 deterministic skills** ([`core/skills/`](./core/skills/)) |
 | **Layer 1.5 · 2D Game Factory** | [`packs/game-2d/`](./packs/game-2d/) | **9 atoms** | Deterministic Rust core + Apple / Android / 3DS thin shells + art + simulation/E2E QA + playtest critique |
 | **Layer 1.5 · Industry Research** | [`packs/industry-research/`](./packs/industry-research/) | **4 atoms** | Zero-code research fleet: `find-industry` + `data-model` ⇄ `review-bear` → `note-research` |
 | **Layer 2 · Private Local Overlay** | Local only (never committed) | Yours | Private project rules, client briefs, spreadsheets, and local host configuration |
