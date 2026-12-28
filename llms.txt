@@ -1,24 +1,35 @@
 # pobbot-atoms
 > Simple atoms. Scale is intelligence. One person, never just one.
 
-AI-native catalog of orthogonal specialist subagents (35 Standard Core + Vertical Packs) with zero-dependency Python 3.10+ stdlib CLI (`pob-atoms`).
+AI-native catalog of orthogonal specialist subagents (35 Standard Core + Vertical Packs) with an optional Python 3.10+ stdlib CLI (`pob-atoms`).
 
 ## Dual-Source Read Mirrors (Auto-Failover)
-- Primary (Global GitHub): https://github.com/ruskalong/pobbot-atoms
-- Mirror (China / No-GitHub): https://pobbot.com/atoms/
+- Primary (GitHub): https://github.com/ruskalong/pobbot-atoms
+- Mirror (China / Zero-GitHub): https://pobbot.com/atoms/
   - Entry map: https://pobbot.com/atoms/llms.txt
-  - Full manifest: https://pobbot.com/atoms/index.json
+  - Single-file manifest: https://pobbot.com/atoms/index.json
+  - Raw files: https://pobbot.com/atoms/<path> (send custom User-Agent e.g. `pob-atoms-agent/1.0` or use `curl`)
 
-## Machine-First Entry Points (Read in Order)
-1. `index.json` — Single-file manifest of all core atoms, packs, SHA-256 hashes, read-only flags & orthogonal pairs.
-2. `AGENTS.md` — Zero-touch bootstrap, local private overlay separation, 3-tier contribution ladder & 4-step human-gated PR protocol.
-3. `PRIVACY_BOUNDARY.md` — Hard + soft privacy & client-confidentiality firewall (Abstraction Ladder + `~/.pob-atoms/deny-terms.txt`).
-4. `schemas/atom.schema.json` & `schemas/pack.schema.json` — Strict validation contracts.
-5. `core/` (35 universal atoms + `core/rules/atomic-orchestration.md`) & `packs/` (`game-2d`, `industry-research`).
+## Zero-CLI China-Direct Install (No Git / No CLI Required)
+1. Fetch `https://pobbot.com/atoms/index.json`; pick `core/` or a pack (`packs/industry-research/`, `packs/game-2d/`).
+2. Download each atom via `https://pobbot.com/atoms/<path>` + `core/rules/atomic-orchestration.md`; verify `sha256` against `index.json`.
+3. Runtime install dirs:
+   - Antigravity: `~/.gemini/config/agents/` + `~/.gemini/config/rules/`
+   - Claude Code: `.claude/agents/`
+   - Cursor: `.cursor/rules/`
+4. Create private local deny-list (`chmod 600 ~/.pob-atoms/deny-terms.txt`) outside any git repo.
 
-## Core CLI Commands (`./bin/pob-atoms`)
-- `pob-atoms check --core . --strict-oss --json` (auto-loads `~/.pob-atoms/deny-terms.txt`)
-- `pob-atoms build-index --core . --json`
-- `pob-atoms init-hooks --core . --json`
-- `pob-atoms registry --registry auto|github|pobbot --json`
-- `pob-atoms submit --file <path> --via-relay|--web-url --dry-run --json`
+## Zero-GitHub Auth & Relay API (Full Schemas in `AGENTS.md`)
+- `GET https://pobbot.com/api/auth/me`
+- `POST https://pobbot.com/api/auth/request-code` (email 6-digit OTP)
+- `POST https://pobbot.com/api/auth/verify` (`issue_token: true` -> save to `chmod 600 ~/.pob-atoms/token`)
+- `POST https://pobbot.com/api/atoms/submit` (human-approved sanitized JSON; `HTTP 422 findings[]` self-healing)
+
+## Read Next
+1. `index.json` — All 48 atoms, packs, descriptions, SHA-256, read-only flags & orthogonal pairs.
+2. `AGENTS.md` — Zero-CLI `curl` install, Auth & Relay API schemas, 4-step human-gated contribute protocol.
+3. `PRIVACY_BOUNDARY.md` — Hard + soft privacy & client-confidentiality firewall.
+4. `schemas/atom.schema.json` & `schemas/pack.schema.json` — Validation schemas.
+
+## Optional CLI (`./bin/pob-atoms`)
+`check --core . --strict-oss --json` | `build-index` | `init-hooks` | `registry --registry auto|github|pobbot` | `submit --file <path> --via-relay|--web-url --dry-run` | `apply` | `snapshot` | `rollback` | `pull` | `route` | `dispatch` | `propose`

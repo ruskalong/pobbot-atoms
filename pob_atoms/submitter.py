@@ -389,6 +389,11 @@ def prepare_submission(
         "orthogonal_counterpart": counterpart.strip(),
         "strict_oss_passed": True,
         "human_approval_required": True,
+        "attestation": {
+            "no_secrets": True,
+            "no_client_data": True,
+            "mit_license": True,
+        },
         "files": bundled_files,
     }
 

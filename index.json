@@ -791,7 +791,7 @@
         "review-bear"
       ],
       "path": "packs/industry-research/agents/data-model.md",
-      "sha256": "11e479c179c0a103f960aa703c6bde7c0727a7d29b4de3f72b315615502a6557"
+      "sha256": "c72a4f29fe8b02f7b886377b0a880501b5e5131ffbb5085e385c4116436a9b1f"
     },
     {
       "slug": "find-industry",
@@ -806,7 +806,7 @@
         "review-bear"
       ],
       "path": "packs/industry-research/agents/find-industry.md",
-      "sha256": "7de62ac64ed1c6b0c475418dfd5d0dc9123f93b93eb4a868ec161da0adf58a87"
+      "sha256": "8441e2fdbe2f0cc9277db17dca595a447fa9dde23e7d78f7201e903323898011"
     },
     {
       "slug": "note-research",
@@ -821,7 +821,7 @@
         "review-bear"
       ],
       "path": "packs/industry-research/agents/note-research.md",
-      "sha256": "70b7cb923726cf2910e3f4674dc9f9b93a1b606bb4eef9a967ea65d1d8bd5def"
+      "sha256": "f27628a8fe3f8eeb5e387325a9a1582b8e6c071bd0d62db0ad3fbbe7bf392585"
     },
     {
       "slug": "review-bear",
@@ -837,7 +837,7 @@
         "note-research"
       ],
       "path": "packs/industry-research/agents/review-bear.md",
-      "sha256": "11a1b45fdd752f790b7de041a17e873649dd56169f7ea4dc4ed81643c58a5121"
+      "sha256": "bdce1b0807e706f3a5b9396ec2b45b46ad5a8a6d5cbfe3aa5f289c6a3015c68b"
     }
   ]
 }

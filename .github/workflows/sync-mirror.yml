@@ -85,6 +85,7 @@ jobs:
           single_files = (
               "AGENTS.md",
               "PRIVACY_BOUNDARY.md",
+              "docs/CONTRIBUTE_NO_GIT.md",
           )
           finalize_only = ("index.json", "llms.txt")
 
@@ -123,9 +124,8 @@ jobs:
                   "commit_sha": commit_sha,
                   "commit_ts": commit_ts,
                   "files": files,
+                  "index": index_obj,
               }
-              if stage == "finalize":
-                  payload["index"] = index_obj
 
               body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
               req = urllib.request.Request(

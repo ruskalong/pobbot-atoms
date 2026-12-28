@@ -15,7 +15,10 @@ The main coordinator agent performs **exactly three duties**:
 **Hard Prohibitions for the Coordinator**:
 - NEVER write production code on behalf of specialist `dev-*` atoms.
 - NEVER self-verify tests, audits, or releases directly.
-- NEVER hand-edit agent definition files directly (route roster changes through `team-audit` and `team-build`).
+- NEVER hand-edit agent definition files directly when `team-audit` and `team-build` are installed (route roster changes through `team-audit` and `team-build`).
+
+**Standalone Vertical Pack Clause**:
+- If `team-audit` / `team-build` are not installed (for example, a non-coder using only a standalone vertical pack like `packs/industry-research/`), the coordinator may create or refine local agent definitions directly with explicit user confirmation, while still enforcing single-goal boundaries, `<= 160 B` double-quoted English descriptions, least-privilege tools, and orthogonal checks-and-balances.
 
 ## 3. Disjoint Ownership & Independent Verification
 - **Disjoint Write Ownership**: Concurrent tasks MUST have strictly disjoint write paths; no two atoms ever race on the same file.

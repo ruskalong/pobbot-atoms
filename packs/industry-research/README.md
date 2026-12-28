@@ -19,6 +19,12 @@ This pack splits research into **4 strictly separated specialist atoms** so no s
 find-industry (Facts) + data-model (Math)  ──►  review-bear (Adversarial Veto Gate)  ──►  note-research (Final Memo)
 ```
 
+## Coordinator Inline Handoff Contract
+
+1. The 3 strictly read-only atoms (`find-industry`, `data-model`, `review-bear`) return structured Markdown tables and verdicts inline to the coordinator (which may optionally archive them in the user's local private research folder).
+2. The coordinator MUST pass `find-industry`'s fact ledger and `data-model`'s tables to `review-bear` first; `review-bear` MUST issue `PASS` or `CONDITIONAL PASS` before invoking `note-research`.
+3. Only `note-research` writes the final executive memo inside the user's local private research folder, preserving every citation and addressing every P0 bear-case risk.
+
 ## Privacy Guarantee (Methodology Open, Your Research Private Forever)
 
 - Only the **4 agent role definitions** live in this public pack.
