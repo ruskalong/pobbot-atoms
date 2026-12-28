@@ -13,10 +13,10 @@
     "team"
   ],
   "counts": {
-    "core_atoms": 35,
+    "core_atoms": 36,
     "pack_atoms": 13,
     "packs": 2,
-    "total_atoms": 48
+    "total_atoms": 49
   },
   "packs": [
     {
@@ -359,6 +359,22 @@
       "sha256": "4935b49de35d8201bfdfda0d7307352fe52bfc4dd67ce63d7d8eaeb8e3099481"
     },
     {
+      "slug": "note-readme",
+      "prefix": "note",
+      "layer": "core",
+      "pack": null,
+      "read_only": false,
+      "description": "GitHub README architect & visual producer. Writes why-first bilingual READMEs & renders 2x PNG visuals into assets/; never edits app code or self-verifies.",
+      "description_bytes": 155,
+      "orthogonal_pairs": [
+        "review-copy",
+        "review-security",
+        "review-ui"
+      ],
+      "path": "core/agents/note-readme.md",
+      "sha256": "ec68ba99cca04f513fa65a09c005d31a23d1efe560910bbf5f11c00f669135db"
+    },
+    {
       "slug": "ops-aso",
       "prefix": "ops",
       "layer": "core",
@@ -494,6 +510,7 @@
       "description_bytes": 158,
       "orthogonal_pairs": [
         "design-money",
+        "note-readme",
         "ops-aso"
       ],
       "path": "core/agents/review-copy.md",
@@ -559,6 +576,7 @@
         "design-api",
         "design-arch",
         "design-db",
+        "note-readme",
         "ops-cf",
         "ops-feishu"
       ],
@@ -591,7 +609,8 @@
       "orthogonal_pairs": [
         "design-icon",
         "design-motion",
-        "design-web-ia"
+        "design-web-ia",
+        "note-readme"
       ],
       "path": "core/agents/review-ui.md",
       "sha256": "45c3dc49fc4525ef8a617e675fcd1facc39edc77ca7d2269a949eb096858d7a1"

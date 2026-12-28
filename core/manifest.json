@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "pobbot-atoms-core",
-  "description": "35 product-agnostic Standard Core atoms following the 9-prefix orthogonal grammar.",
+  "description": "36 product-agnostic Standard Core atoms following the 9-prefix orthogonal grammar.",
   "prefixes": [
     "dev",
     "qa",
@@ -35,6 +35,7 @@
     "find-xhs",
     "note-edit",
     "note-name",
+    "note-readme",
     "ops-aso",
     "ops-cf",
     "ops-clean",
@@ -89,6 +90,11 @@
       "producers": ["find-github", "find-link", "find-xhs", "find-style"],
       "verifiers": ["review-prd", "note-edit"],
       "contract": "External research inputs are stress-tested against PRD rigor and de-AI-ified before entering external communications."
+    },
+    {
+      "producers": ["note-readme"],
+      "verifiers": ["review-copy", "review-ui", "review-security"],
+      "contract": "Bilingual READMEs and 2x rendered visual assets authored by note-readme undergo independent read-only cold-reader clarity, rendered UI, and zero-leak security audits."
     }
   ]
 }

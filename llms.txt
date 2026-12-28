@@ -1,7 +1,7 @@
 # pobbot-atoms
 > Simple atoms. Scale is intelligence. One person, never just one.
 
-AI-native catalog of orthogonal specialist subagents (35 Standard Core + Vertical Packs) with an optional Python 3.10+ stdlib CLI (`pob-atoms`).
+AI-native catalog of orthogonal specialist subagents (36 Standard Core + Vertical Packs) with an optional Python 3.10+ stdlib CLI (`pob-atoms`).
 
 ## Dual-Source Read Mirrors (Auto-Failover)
 - Primary (GitHub): https://github.com/ruskalong/pobbot-atoms
@@ -26,7 +26,7 @@ AI-native catalog of orthogonal specialist subagents (35 Standard Core + Vertica
 - `POST https://pobbot.com/api/atoms/submit` (human-approved sanitized JSON; `HTTP 422 findings[]` self-healing)
 
 ## Read Next
-1. `index.json` — All 48 atoms, packs, descriptions, SHA-256, read-only flags & orthogonal pairs.
+1. `index.json` — All 49 atoms, packs, descriptions, SHA-256, read-only flags & orthogonal pairs.
 2. `AGENTS.md` — Zero-CLI `curl` install, Auth & Relay API schemas, 4-step human-gated contribute protocol.
 3. `PRIVACY_BOUNDARY.md` — Hard + soft privacy & client-confidentiality firewall.
 4. `schemas/atom.schema.json` & `schemas/pack.schema.json` — Validation schemas.
