@@ -1,0 +1,24 @@
+# pobbot-atoms
+> Simple atoms. Scale is intelligence. One person, never just one.
+
+AI-native catalog of orthogonal specialist subagents (35 Standard Core + Vertical Packs) with zero-dependency Python 3.10+ stdlib CLI (`pob-atoms`).
+
+## Dual-Source Read Mirrors (Auto-Failover)
+- Primary (Global GitHub): https://github.com/ruskalong/pobbot-atoms
+- Mirror (China / No-GitHub): https://pobbot.com/atoms/
+  - Entry map: https://pobbot.com/atoms/llms.txt
+  - Full manifest: https://pobbot.com/atoms/index.json
+
+## Machine-First Entry Points (Read in Order)
+1. `index.json` — Single-file manifest of all core atoms, packs, SHA-256 hashes, read-only flags & orthogonal pairs.
+2. `AGENTS.md` — Zero-touch bootstrap, local private overlay separation, 3-tier contribution ladder & 4-step human-gated PR protocol.
+3. `PRIVACY_BOUNDARY.md` — Hard + soft privacy & client-confidentiality firewall (Abstraction Ladder + `~/.pob-atoms/deny-terms.txt`).
+4. `schemas/atom.schema.json` & `schemas/pack.schema.json` — Strict validation contracts.
+5. `core/` (35 universal atoms + `core/rules/atomic-orchestration.md`) & `packs/` (`game-2d`, `industry-research`).
+
+## Core CLI Commands (`./bin/pob-atoms`)
+- `pob-atoms check --core . --strict-oss --json` (auto-loads `~/.pob-atoms/deny-terms.txt`)
+- `pob-atoms build-index --core . --json`
+- `pob-atoms init-hooks --core . --json`
+- `pob-atoms registry --registry auto|github|pobbot --json`
+- `pob-atoms submit --file <path> --via-relay|--web-url --dry-run --json`

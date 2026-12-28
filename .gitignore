@@ -1,0 +1,28 @@
+# Hard Privacy & Client-Confidentiality Firewall (NEVER commit private/client/data files)
+overlay/
+data/
+clients/
+private/
+notes/
+deny-terms.txt
+*.env
+*.env.*
+*.sqlite
+*.sqlite3
+*.db
+*.csv
+*.xlsx
+*.pdf
+*.pem
+*.key
+
+# Local runtime & OS artifacts
+.atoms-managed.json
+atoms.config.local.json
+__pycache__/
+*.py[cod]
+*$py.class
+.DS_Store
+.venv/
+*.egg-info/
+.pytest_cache/

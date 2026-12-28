@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pobbot.com/atoms/schemas/atom.schema.json",
+  "title": "pobbot-atoms Atom Frontmatter Schema",
+  "description": "Schema for YAML frontmatter of every Markdown atom in core/agents/*.md and packs/*/agents/*.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "description", "subagent", "mainAgent", "tools"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^(dev|qa|review|design|data|find|note|ops|team)-[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Plain-English 9-prefix slug matching the filename stem."
+    },
+    "description": {
+      "type": "string",
+      "minLength": 16,
+      "maxLength": 160,
+      "description": "Single-line double-quoted English routing sentence <= 160 UTF-8 bytes stating role, scope, and read-only/write boundary."
+    },
+    "subagent": {
+      "type": "boolean",
+      "const": true
+    },
+    "mainAgent": {
+      "type": "boolean",
+      "const": false
+    },
+    "tools": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "read_file",
+          "write_file",
+          "edit_file",
+          "run_command",
+          "search_web",
+          "manage_task",
+          "invoke_subagent",
+          "send_message",
+          "schedule"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "Least-privilege tool allowlist. Read-only verifiers/auditors MUST omit write_file and edit_file."
+    }
+  }
+}

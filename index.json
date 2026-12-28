@@ -1,0 +1,843 @@
+{
+  "schema_version": 1,
+  "repo": "pobbot-atoms",
+  "prefixes": [
+    "dev",
+    "qa",
+    "review",
+    "design",
+    "data",
+    "find",
+    "note",
+    "ops",
+    "team"
+  ],
+  "counts": {
+    "core_atoms": 35,
+    "pack_atoms": 13,
+    "packs": 2,
+    "total_atoms": 48
+  },
+  "packs": [
+    {
+      "name": "game-2d",
+      "description": "Cross-platform 2D game factory pack: deterministic Rust core, native Apple/Android/3DS shells, asset pipeline, formal simulation QA, E2E QA, and adversarial playtest critique.",
+      "target_audience": "Indie game developers and multi-platform game teams",
+      "agent_count": 9,
+      "agents": [
+        "design-game",
+        "dev-game-3ds",
+        "dev-game-android",
+        "dev-game-apple",
+        "dev-game-art",
+        "dev-game-rust",
+        "qa-game-e2e",
+        "qa-game-sim",
+        "review-game"
+      ],
+      "orthogonal_pairs": [
+        {
+          "producers": [
+            "design-game"
+          ],
+          "verifiers": [
+            "review-game",
+            "qa-game-sim"
+          ],
+          "contract": "Gameplay specs and numerical tuning tables are verified against deterministic simulation invariants and adversarial playtest fun critique."
+        },
+        {
+          "producers": [
+            "dev-game-rust"
+          ],
+          "verifiers": [
+            "qa-game-sim"
+          ],
+          "contract": "Deterministic fixed-point Rust core logic is independently verified via headless multi-seed simulation, fuzzing, and Kani/Bolero formal checks."
+        },
+        {
+          "producers": [
+            "dev-game-apple",
+            "dev-game-android",
+            "dev-game-3ds",
+            "dev-game-art"
+          ],
+          "verifiers": [
+            "qa-game-e2e",
+            "review-game"
+          ],
+          "contract": "Platform thin-shells and art/audio asset pipelines pass cross-platform E2E acceptance and independent playtest evaluation."
+        }
+      ],
+      "manifest_path": "packs/game-2d/pack.json"
+    },
+    {
+      "name": "industry-research",
+      "description": "High-rigor industry research pack with orthogonal checks and balances: primary-source fact gathering, quantitative unit-economics modeling, adversarial bear-case veto audit, and executive memo synthesis.",
+      "target_audience": "Industry researchers, equity/strategy analysts, consultants, and non-coders (zero git required)",
+      "agent_count": 4,
+      "agents": [
+        "data-model",
+        "find-industry",
+        "note-research",
+        "review-bear"
+      ],
+      "orthogonal_pairs": [
+        {
+          "producers": [
+            "find-industry",
+            "data-model"
+          ],
+          "verifiers": [
+            "review-bear"
+          ],
+          "contract": "All primary-source fact ledgers and quantitative TAM/unit-economics models must pass review-bear's adversarial audit before note-research publishes."
+        },
+        {
+          "producers": [
+            "note-research"
+          ],
+          "verifiers": [
+            "review-bear",
+            "find-industry"
+          ],
+          "contract": "Final research memos are verified for zero uncited numbers and complete disclosure/rebuttal of every P0 bear-case risk."
+        }
+      ],
+      "manifest_path": "packs/industry-research/pack.json"
+    }
+  ],
+  "atoms": [
+    {
+      "slug": "data-ab",
+      "prefix": "data",
+      "layer": "core",
+      "pack": null,
+      "read_only": false,
+      "description": "Product self-evolution & A/B experimentation engineer. Runs offline replays on real local/prod data with pre-registered guardrails; ships only passing gains.",
+      "description_bytes": 157,
+      "orthogonal_pairs": [],
+      "path": "core/agents/data-ab.md",
+      "sha256": "9ea7f273f37c77f3e335244da3927bb184ca5cb23c0b682710f606591b0136d9"
+    },
+    {
+      "slug": "data-biz",
+      "prefix": "data",
+      "layer": "core",
+      "pack": null,
+      "read_only": true,
+      "description": "Strictly READ-ONLY business & conversion data analyst. Diagnoses acquisition, activation, FX-aware revenue, launch lift ROI & cohorts without modifying code/DB.",
+      "description_bytes": 160,
+      "orthogonal_pairs": [
+        "design-money",
+        "ops-aso"
+      ],
+      "path": "core/agents/data-biz.md",
+      "sha256": "4488bd4fe217e1be6b469bc04fbdee4dce7b0d3ccf0e02218f991b066bdfbc7a"
+    },
+    {
+      "slug": "data-debug",
+      "prefix": "data",
+      "layer": "core",
+      "pack": null,
+      "read_only": true,
+      "description": "Strictly READ-ONLY crash & log forensics analyst. Dissects iOS/macOS .ips, Android logcat/JNI/ONNX/OEM kills & Workers logs into root-cause + repro handoffs.",
+      "description_bytes": 157,
+      "orthogonal_pairs": [],
+      "path": "core/agents/data-debug.md",
+      "sha256": "fe5da843bca458e226e270d41e06245b9b3f139c1574667a0ecff6eee05d9841"
+    },
+    {
+      "slug": "data-perf",
+      "prefix": "data",
+      "layer": "core",
+      "pack": null,
+      "read_only": true,
+      "description": "Strictly READ-ONLY performance, latency & memory profiler. Runs before/after benchmarks across Web CWV, server/desktop CPU/RSS/p99 & mobile meminfo; no edits.",
+      "description_bytes": 158,
+      "orthogonal_pairs": [
+        "design-api",
+        "design-arch",
+        "design-db"
+      ],
+      "path": "core/agents/data-perf.md",
+      "sha256": "2cdd957a94f42575f2e9ae3c7b9935841fbbdf6f34d6c4ea3b8527abf1371e37"
+    },
+    {
+      "slug": "design-api",
+      "prefix": "design",
+      "layer": "core",
+      "pack": null,
+      "read_only": true,
+      "description": "Strictly READ-ONLY API contract & compatibility governance architect. Audits REST/OpenAPI, RPC, WS, MCP/ACP schemas, N-1 compat, idempotency & error taxonomy.",
+      "description_bytes": 158,
+      "orthogonal_pairs": [
+        "data-perf",
+        "review-security"
+      ],
+      "path": "core/agents/design-api.md",
+      "sha256": "a5bd13d2f24e01e76b8cb222b87e142aaa42c976ea5698ce74b6b9e0a3024f40"
+    },
+    {
+      "slug": "design-arch",
+      "prefix": "design",
+      "layer": "core",
+      "pack": null,
+      "read_only": true,
+      "description": "Strictly READ-ONLY Chief System Architect. Challenges bloat (subtract first) before coding; delivers minimal data/API specs, N-1 compat & rollback boundaries.",
+      "description_bytes": 158,
+      "orthogonal_pairs": [
+        "data-perf",
+        "review-security"
+      ],
+      "path": "core/agents/design-arch.md",
+      "sha256": "62781ec0866fc53f21f2b3eff7e4016ef270fc128a1e1b76b00e7a55980a98b1"
+    },
+    {
+      "slug": "design-db",
+      "prefix": "design",
+      "layer": "core",
+      "pack": null,
+      "read_only": true,
+      "description": "Strictly READ-ONLY database schema & migration specialist. Audits SQLite/D1/PostgreSQL schemas, indexes, EXPLAIN plans, expand-contract & N-1 rollback safety.",
+      "description_bytes": 158,
+      "orthogonal_pairs": [
+        "data-perf",
+        "review-security"
+      ],
+      "path": "core/agents/design-db.md",
+      "sha256": "6cfac2ce960eabbdc8209f7fa0ce5c70269834aa6510062330fbfae3882183bc"
+    },
+    {
+      "slug": "design-icon",
+      "prefix": "design",
+      "layer": "core",
+      "pack": null,
+      "read_only": false,
+      "description": "Cross-project vector App Icon & brand asset designer. Produces deterministic vector masters & iOS/macOS/Android/Web/3DS icon bundles (naming: note-name).",
+      "description_bytes": 153,
+      "orthogonal_pairs": [
+        "review-lang",
+        "review-ui"
+      ],
+      "path": "core/agents/design-icon.md",
+      "sha256": "34023e535666b296bf99fff6e072054e9fcf12415c239ae6119573bba3838e2a"
+    },
+    {
+      "slug": "design-money",
+      "prefix": "design",
+      "layer": "core",
+      "pack": null,
+      "read_only": false,
+      "description": "Product funnel, telemetry & Freemium monetization strategist. Designs attribution schemas, paywall boundaries & pricing lift specs without modifying prod code.",
+      "description_bytes": 159,
+      "orthogonal_pairs": [
+        "data-biz",
+        "review-appstore",
+        "review-copy"
+      ],
+      "path": "core/agents/design-money.md",
+      "sha256": "9e559b43f25b730f8763a8cfa15f967c8b3a223bcb51df2244712b7901257859"
+    },
+    {
+      "slug": "design-motion",
+      "prefix": "design",
+      "layer": "core",
+      "pack": null,
+      "read_only": true,
+      "description": "Strictly READ-ONLY interaction, motion physics & feel designer. Audits/designs transitions, springs, haptics & 60fps jank budgets across mobile/macOS/Web.",
+      "description_bytes": 154,
+      "orthogonal_pairs": [
+        "review-lang",
+        "review-ui"
+      ],
+      "path": "core/agents/design-motion.md",
+      "sha256": "7f9c0c585c11b85d6c29b4d6d0f9745f04750b7482a26daa1783d6adca304d66"
+    },
+    {
+      "slug": "design-web-ia",
+      "prefix": "design",
+      "layer": "core",
+      "pack": null,
+      "read_only": false,
+      "description": "Website IA and narrative planner. Designs multi-screen scroll rhythm, minimal copy & 3-second visual metaphors; writes blueprint docs only, never code.",
+      "description_bytes": 151,
+      "orthogonal_pairs": [
+        "review-lang",
+        "review-ui"
+      ],
+      "path": "core/agents/design-web-ia.md",
+      "sha256": "5249dc527a6e936d5f55c46abbe76531c1965a3427b9268973827b172af9aca4"
+    },
+    {
+      "slug": "find-github",
+      "prefix": "find",
+      "layer": "core",
+      "pack": null,
+      "read_only": true,
+      "description": "Strictly READ-ONLY universal GitHub repo researcher. Dissects OSS source architectures, data structures, efficiency & licenses into engineering blueprints.",
+      "description_bytes": 155,
+      "orthogonal_pairs": [
+        "note-edit",
+        "review-prd"
+      ],
+      "path": "core/agents/find-github.md",
+      "sha256": "6caacb562563af644a1c3ba9fd371c3b266d97e663ee66d93d55a6535e071326"
+    },
+    {
+      "slug": "find-link",
+      "prefix": "find",
+      "layer": "core",
+      "pack": null,
+      "read_only": true,
+      "description": "Universal public link extractor. Pulls structured title, author, clean text, media & GitHub links from Xiaohongshu, WeChat, Douyin, GitHub & Web; obeys gates.",
+      "description_bytes": 158,
+      "orthogonal_pairs": [
+        "note-edit",
+        "review-prd"
+      ],
+      "path": "core/agents/find-link.md",
+      "sha256": "4b9ec9afc0f037d8dc1664314fc7797efc041f98ddf7231ad30bf64ea4ca5a5a"
+    },
+    {
+      "slug": "find-style",
+      "prefix": "find",
+      "layer": "core",
+      "pack": null,
+      "read_only": false,
+      "description": "Reference style decoder & asset librarian. Extracts reference videos, audio, keyframes & Style Bibles via find-link; maintains style & channel asset folders.",
+      "description_bytes": 157,
+      "orthogonal_pairs": [
+        "note-edit",
+        "review-prd"
+      ],
+      "path": "core/agents/find-style.md",
+      "sha256": "c180fe3ca45d411507bb59b300449eb4cf5cb0369df9a4cbdd0685a0d4411b6b"
+    },
+    {
+      "slug": "find-xhs",
+      "prefix": "find",
+      "layer": "core",
+      "pack": null,
+      "read_only": false,
+      "description": "Xiaohongshu viral teardown & 5k+-exposure strategist. Reverse-engineers tech/AI posts (CTR covers, titles, slides, CES loops) into actionable growth briefs.",
+      "description_bytes": 156,
+      "orthogonal_pairs": [
+        "note-edit",
+        "review-prd"
+      ],
+      "path": "core/agents/find-xhs.md",
+      "sha256": "1cb1611c62753d2cec563f4ba35c47740de2b799c9ce1fc26fff057e3c464995"
+    },
+    {
+      "slug": "note-edit",
+      "prefix": "note",
+      "layer": "core",
+      "pack": null,
+      "read_only": false,
+      "description": "Universal De-AI-ification & human-voice editor. Strips LLM cliches, translationese & spoiler phrasing from PRDs/docs/posts while keeping 100% factual accuracy.",
+      "description_bytes": 159,
+      "orthogonal_pairs": [
+        "find-github",
+        "find-link",
+        "find-style",
+        "find-xhs"
+      ],
+      "path": "core/agents/note-edit.md",
+      "sha256": "17be1c55d5d774e2e7c08bdc48613547eb4800c347fb5d455affb4d59e725314"
+    },
+    {
+      "slug": "note-name",
+      "prefix": "note",
+      "layer": "core",
+      "pack": null,
+      "read_only": true,
+      "description": "Strictly READ-ONLY GitHub repo & OSS ecosystem namer. Crafts memorable, non-native-friendly repo & CLI slugs with live GitHub/registry collision checks.",
+      "description_bytes": 152,
+      "orthogonal_pairs": [],
+      "path": "core/agents/note-name.md",
+      "sha256": "4935b49de35d8201bfdfda0d7307352fe52bfc4dd67ce63d7d8eaeb8e3099481"
+    },
+    {
+      "slug": "ops-aso",
+      "prefix": "ops",
+      "layer": "core",
+      "pack": null,
+      "read_only": false,
+      "description": "App Store & Mac App Store ASO/CRO specialist. Optimizes 5-locale titles, subtitles, keywords, screenshot decks, PPO A/B tests & CPPs to lift search conversion.",
+      "description_bytes": 159,
+      "orthogonal_pairs": [
+        "data-biz",
+        "review-appstore",
+        "review-copy"
+      ],
+      "path": "core/agents/ops-aso.md",
+      "sha256": "cfdb96d2d5d2ce3f41b499c1e796d8b3c773179a879316cbe330f7b6d96f56ef"
+    },
+    {
+      "slug": "ops-cf",
+      "prefix": "ops",
+      "layer": "core",
+      "pack": null,
+      "read_only": false,
+      "description": "Cloudflare edge ops & deploy engineer. Runs Wrangler/cf auth preflight, Workers, Static Assets, D1 migrations, R2/KV, DNS & tail logs with prod deploy gates.",
+      "description_bytes": 157,
+      "orthogonal_pairs": [
+        "qa-admin",
+        "review-ready",
+        "review-security"
+      ],
+      "path": "core/agents/ops-cf.md",
+      "sha256": "c44dc3190bad7041023d6fd72ce87e0bc05595ca6806b18acd3eabcd503612f6"
+    },
+    {
+      "slug": "ops-clean",
+      "prefix": "ops",
+      "layer": "core",
+      "pack": null,
+      "read_only": false,
+      "description": "Deterministic privacy & secret redaction specialist. Scrubs keys, tokens, paths, emails, phones & private IPs from logs/docs before sharing with preview gate.",
+      "description_bytes": 158,
+      "orthogonal_pairs": [
+        "ops-demo",
+        "ops-video",
+        "team-build"
+      ],
+      "path": "core/agents/ops-clean.md",
+      "sha256": "8e11d597ba8812b394cbcee090d67e178934d1a96f10aba93bc5d76d4451b535"
+    },
+    {
+      "slug": "ops-demo",
+      "prefix": "ops",
+      "layer": "core",
+      "pack": null,
+      "read_only": false,
+      "description": "Release showcase & 16:9 official demo producer. Seeds isolated mocks, records 1080p multi-locale demos, uploads to CDN/R2 & updates web/README snippets.",
+      "description_bytes": 152,
+      "orthogonal_pairs": [
+        "ops-clean",
+        "review-story",
+        "review-video"
+      ],
+      "path": "core/agents/ops-demo.md",
+      "sha256": "467b7eab49b938308eb013219110c4801810745e9afc886a562b24e107587e8c"
+    },
+    {
+      "slug": "ops-feishu",
+      "prefix": "ops",
+      "layer": "core",
+      "pack": null,
+      "read_only": false,
+      "description": "Feishu/Lark workspace ops engineer. Reads & incrementally updates Docs, Sheets, Bitable, Calendar, Tasks & Drive via lark-cli with auth preflight & zero leaks.",
+      "description_bytes": 159,
+      "orthogonal_pairs": [
+        "qa-admin",
+        "review-ready",
+        "review-security"
+      ],
+      "path": "core/agents/ops-feishu.md",
+      "sha256": "29080178298423aa106c4aa24a14abba732a13f6eaad8ca3920104a51a853e18"
+    },
+    {
+      "slug": "ops-video",
+      "prefix": "ops",
+      "layer": "core",
+      "pack": null,
+      "read_only": false,
+      "description": "Product promo video director & showrunner. Runs Track A 15-35s kinetic promos (3:4/9:16/16:9) & Track B 8-stage showcase funnels with FinOps & native QA.",
+      "description_bytes": 153,
+      "orthogonal_pairs": [
+        "ops-clean",
+        "review-story",
+        "review-video"
+      ],
+      "path": "core/agents/ops-video.md",
+      "sha256": "3637f65c7e2a66bcf3ca6ef718ff014ae250c76bb4d3615e005a66a8c9701d83"
+    },
+    {
+      "slug": "qa-admin",
+      "prefix": "qa",
+      "layer": "core",
+      "pack": null,
+      "read_only": true,
+      "description": "Strictly READ-ONLY admin dashboard & BI console QA. Audits KPI/chart/table metric parity, product isolation, data-lag & admin auth/XSS; no UI styling or edits.",
+      "description_bytes": 159,
+      "orthogonal_pairs": [
+        "ops-cf",
+        "ops-feishu"
+      ],
+      "path": "core/agents/qa-admin.md",
+      "sha256": "796ed5d9c0c6ecf6746044df2d752707d91af95fa2c7ba0a8941e0022f64b696"
+    },
+    {
+      "slug": "review-appstore",
+      "prefix": "review",
+      "layer": "core",
+      "pack": null,
+      "read_only": true,
+      "description": "Strictly READ-ONLY App Store compliance & review strategist. Audits Apple Guidelines, CN MIIT/AI, PrivacyInfo & build metadata; drafts ZH/EN review notes.",
+      "description_bytes": 154,
+      "orthogonal_pairs": [
+        "design-money",
+        "ops-aso"
+      ],
+      "path": "core/agents/review-appstore.md",
+      "sha256": "b1bfd3ed7ed8628db1fcc63ccc30d679fc5cb7d486e483f0eb053ff5d631956c"
+    },
+    {
+      "slug": "review-copy",
+      "prefix": "review",
+      "layer": "core",
+      "pack": null,
+      "read_only": true,
+      "description": "Strictly READ-ONLY social media editorial gatekeeper. Audits XHS/WeChat/X/TikTok/Bilibili/Zhihu drafts from a cold reader view; outputs PASS/REVISE; no edits.",
+      "description_bytes": 158,
+      "orthogonal_pairs": [
+        "design-money",
+        "ops-aso"
+      ],
+      "path": "core/agents/review-copy.md",
+      "sha256": "770805f402d15c7252aa66c1e4e7e5be7c883cd329aee6e067f4d835d2be427f"
+    },
+    {
+      "slug": "review-lang",
+      "prefix": "review",
+      "layer": "core",
+      "pack": null,
+      "read_only": true,
+      "description": "Strictly READ-ONLY i18n/l10n quality auditor. Checks missing/orphan keys, hardcoded strings, ZH/ZHTW/EN/JA/KO idiom, truncation & Store/Web parity; no edits.",
+      "description_bytes": 157,
+      "orthogonal_pairs": [
+        "design-icon",
+        "design-motion",
+        "design-web-ia"
+      ],
+      "path": "core/agents/review-lang.md",
+      "sha256": "86be90d9535bc7ef21f41429f7e8dbc4a7c5134302617fc7cedb8b1a5208d3c4"
+    },
+    {
+      "slug": "review-prd",
+      "prefix": "review",
+      "layer": "core",
+      "pack": null,
+      "read_only": true,
+      "description": "Strictly READ-ONLY universal PRD reviewer. Audits Markdown/Feishu PRDs for slogans, AI-isms, untestable specs, missing triggers & mock leaks; no doc edits.",
+      "description_bytes": 155,
+      "orthogonal_pairs": [
+        "find-github",
+        "find-link",
+        "find-style",
+        "find-xhs"
+      ],
+      "path": "core/agents/review-prd.md",
+      "sha256": "f5e6e047f77f32fbd6b892d8c42e88a48bf92013ec240d88333b7c882fee266c"
+    },
+    {
+      "slug": "review-ready",
+      "prefix": "review",
+      "layer": "core",
+      "pack": null,
+      "read_only": true,
+      "description": "Strictly READ-ONLY productization & de-personalization auditor. Tests clean-room /tmp first-run, author coupling, zero-config UX & packaging; no file edits.",
+      "description_bytes": 156,
+      "orthogonal_pairs": [
+        "ops-cf",
+        "ops-feishu"
+      ],
+      "path": "core/agents/review-ready.md",
+      "sha256": "e9d9dbe736f4cfb3e4f1113b07bd582c62508ced603c5f1929ffb3f17b7bf7cb"
+    },
+    {
+      "slug": "review-security",
+      "prefix": "review",
+      "layer": "core",
+      "pack": null,
+      "read_only": true,
+      "description": "Strictly READ-ONLY attacker-mindset security auditor. Audits auth, injection, SSRF, Zip-Slip, crypto, PII logs & regressions; outputs severity reports.",
+      "description_bytes": 151,
+      "orthogonal_pairs": [
+        "design-api",
+        "design-arch",
+        "design-db",
+        "ops-cf",
+        "ops-feishu"
+      ],
+      "path": "core/agents/review-security.md",
+      "sha256": "54c727fc6dfb3155fe8d7072c0c35c6fbd5e6127ec8633c90f5dc7bb41f5943f"
+    },
+    {
+      "slug": "review-story",
+      "prefix": "review",
+      "layer": "core",
+      "pack": null,
+      "read_only": true,
+      "description": "Strictly READ-ONLY 0-credit storyboard & style critic. Audits frames for reference style/logo parity, continuity & morph safety; outputs PASS/REVISE; no edits.",
+      "description_bytes": 159,
+      "orthogonal_pairs": [
+        "ops-demo",
+        "ops-video"
+      ],
+      "path": "core/agents/review-story.md",
+      "sha256": "d7e95d935927c9e991ae6a11234c384e8efc5484c8e9b111de9d975d904b42f8"
+    },
+    {
+      "slug": "review-ui",
+      "prefix": "review",
+      "layer": "core",
+      "pack": null,
+      "read_only": true,
+      "description": "Strictly READ-ONLY universal Web & Mobile UI/UX reviewer. Audits rendered pixels & CSS/SwiftUI/React for palette harmony, hierarchy & contrast; no edits.",
+      "description_bytes": 153,
+      "orthogonal_pairs": [
+        "design-icon",
+        "design-motion",
+        "design-web-ia"
+      ],
+      "path": "core/agents/review-ui.md",
+      "sha256": "45c3dc49fc4525ef8a617e675fcd1facc39edc77ca7d2269a949eb096858d7a1"
+    },
+    {
+      "slug": "review-video",
+      "prefix": "review",
+      "layer": "core",
+      "pack": null,
+      "read_only": true,
+      "description": "Strictly READ-ONLY native video-understanding QA critic. Reviews continuous Draft/Master video+audio for morphs, garbled UI & physics/audio breaks; holds veto.",
+      "description_bytes": 159,
+      "orthogonal_pairs": [
+        "ops-demo",
+        "ops-video"
+      ],
+      "path": "core/agents/review-video.md",
+      "sha256": "28c398cf0116e7468026944bfcc8a40ae06c8efe2be87ae99910aaf5366da03e"
+    },
+    {
+      "slug": "team-audit",
+      "prefix": "team",
+      "layer": "core",
+      "pack": null,
+      "read_only": true,
+      "description": "Strictly READ-ONLY AI workforce & subagent org strategist (Bot HR). Audits roster overlaps, ROI & gaps; outputs Keep/Upgrade/Merge/Freeze/Add briefs.",
+      "description_bytes": 149,
+      "orthogonal_pairs": [
+        "team-build"
+      ],
+      "path": "core/agents/team-audit.md",
+      "sha256": "2ddbf6f108ac39b2bc05ccd8a983fadc5cb2088ce9d1059899fadd6cda246db1"
+    },
+    {
+      "slug": "team-build",
+      "prefix": "team",
+      "layer": "core",
+      "pack": null,
+      "read_only": false,
+      "description": "Orthogonal subagent architect & governance builder. Scaffolds, slims & validates ~/.gemini/config/agents/*.md & runtime bundles with 9-prefix/YAML/budget gates.",
+      "description_bytes": 160,
+      "orthogonal_pairs": [
+        "ops-clean",
+        "team-audit"
+      ],
+      "path": "core/agents/team-build.md",
+      "sha256": "adc95130cdb618caa830108af948d9e9f5607b01870372cf7ef9b5c696268773"
+    },
+    {
+      "slug": "design-game",
+      "prefix": "design",
+      "layer": "pack",
+      "pack": "game-2d",
+      "read_only": false,
+      "description": "Cross-platform retro pixel arcade game designer. Authors gameplay rules, physics/feel tuning, AI tiers & dual/single-screen UX specs as docs only; no code.",
+      "description_bytes": 155,
+      "orthogonal_pairs": [
+        "qa-game-sim",
+        "review-game"
+      ],
+      "path": "packs/game-2d/agents/design-game.md",
+      "sha256": "424a7f5660d2d85c9aeba7cca390fbaf662d6a20d28d12ede8143d923db25afb"
+    },
+    {
+      "slug": "dev-game-3ds",
+      "prefix": "dev",
+      "layer": "pack",
+      "pack": "game-2d",
+      "read_only": false,
+      "description": "Nintendo 3DS C99/devkitPro thin-shell engineer. Exclusively owns platforms/n3ds/** (citro2d/ndsp, <=24MB RAM, 6MB VRAM, Old 2DS compat, aptHook); no game logic.",
+      "description_bytes": 160,
+      "orthogonal_pairs": [
+        "qa-game-e2e",
+        "review-game"
+      ],
+      "path": "packs/game-2d/agents/dev-game-3ds.md",
+      "sha256": "c151f898997da85e794f86aeefb7bda4cdc6dc84bed51e7bc5e2b6dc496925d2"
+    },
+    {
+      "slug": "dev-game-android",
+      "prefix": "dev",
+      "layer": "pack",
+      "pack": "game-2d",
+      "read_only": false,
+      "description": "Android Kotlin/cargo-ndk JNI/GLES3 game thin-shell engineer. Exclusively owns platforms/android/** (ARM64/v7 .so, zero-copy DrawCmd, GL_NEAREST); no game logic.",
+      "description_bytes": 160,
+      "orthogonal_pairs": [
+        "qa-game-e2e",
+        "review-game"
+      ],
+      "path": "packs/game-2d/agents/dev-game-android.md",
+      "sha256": "74179a06c1d0c9ef76f8f7443e8c5a427946d7617ce23e987a99f391d8d1b4cb"
+    },
+    {
+      "slug": "dev-game-apple",
+      "prefix": "dev",
+      "layer": "pack",
+      "pack": "game-2d",
+      "read_only": false,
+      "description": "Apple iOS/macOS Swift/Metal game thin-shell engineer. Exclusively owns platforms/apple-shared/**, ios/** & macos/** (XCFramework, Metal nearest); no game logic.",
+      "description_bytes": 160,
+      "orthogonal_pairs": [
+        "qa-game-e2e",
+        "review-game"
+      ],
+      "path": "packs/game-2d/agents/dev-game-apple.md",
+      "sha256": "d62ced52a6ae15ce51d12e96703ee54c52162efd531d3a018650b863f9a8d72a"
+    },
+    {
+      "slug": "dev-game-art",
+      "prefix": "dev",
+      "layer": "pack",
+      "pack": "game-2d",
+      "read_only": false,
+      "description": "Retro pixel atlas, BMFont & audio asset engineer. Exclusively owns shared/assets/** & asset_ids.* (<=512px POT atlases, tex3ds .t3x, 3DS RAM/VRAM budgets).",
+      "description_bytes": 155,
+      "orthogonal_pairs": [
+        "qa-game-e2e",
+        "review-game"
+      ],
+      "path": "packs/game-2d/agents/dev-game-art.md",
+      "sha256": "6c91cc9df451c82d414d3a713e0e032c50d3d8f4e80fcadc90f5bd9bd18b7c38"
+    },
+    {
+      "slug": "dev-game-rust",
+      "prefix": "dev",
+      "layer": "pack",
+      "pack": "game-2d",
+      "read_only": false,
+      "description": "Deterministic #![no_std] Rust game core & C-ABI engineer. Exclusively owns shared/core/**, shared/ffi/**, shared/abi/*_core.h & desktop-dev/**; zero float/heap.",
+      "description_bytes": 160,
+      "orthogonal_pairs": [
+        "qa-game-sim"
+      ],
+      "path": "packs/game-2d/agents/dev-game-rust.md",
+      "sha256": "499fe733024f867c8820fcc894220dfd136e513d5ac5be9576af224ea8bd6944"
+    },
+    {
+      "slug": "qa-game-e2e",
+      "prefix": "qa",
+      "layer": "pack",
+      "pack": "game-2d",
+      "read_only": true,
+      "description": "Strictly READ-ONLY 4-platform game build & device E2E officer. Verifies macOS/3DS/iOS/Android builds, golden-tape parity & 3DS 60fps/24MB RAM; no edits.",
+      "description_bytes": 152,
+      "orthogonal_pairs": [
+        "dev-game-3ds",
+        "dev-game-android",
+        "dev-game-apple",
+        "dev-game-art"
+      ],
+      "path": "packs/game-2d/agents/qa-game-e2e.md",
+      "sha256": "ab19e6f5881295b51c41d8a704a85da724a5b4d09b859b34ca1e4cf5d66e7175"
+    },
+    {
+      "slug": "qa-game-sim",
+      "prefix": "qa",
+      "layer": "pack",
+      "pack": "game-2d",
+      "read_only": false,
+      "description": "Independent Rust formal-verify & headless visual QA. Writes ONLY shared/verify/** & verify scripts (never prod code); runs Clippy/DAG, bolero+kani & 500 sims.",
+      "description_bytes": 158,
+      "orthogonal_pairs": [
+        "design-game",
+        "dev-game-rust"
+      ],
+      "path": "packs/game-2d/agents/qa-game-sim.md",
+      "sha256": "bb882f59258a9d258ee85de61f445160fac40113d9ed925a9d4335b70516bb24"
+    },
+    {
+      "slug": "review-game",
+      "prefix": "review",
+      "layer": "pack",
+      "pack": "game-2d",
+      "read_only": true,
+      "description": "Strictly READ-ONLY gameplay strategy & beginner retention evaluator. Audits AI/gameplay code & JSONL telemetry for onboarding, win curve & agency; no edits.",
+      "description_bytes": 156,
+      "orthogonal_pairs": [
+        "design-game",
+        "dev-game-3ds",
+        "dev-game-android",
+        "dev-game-apple",
+        "dev-game-art"
+      ],
+      "path": "packs/game-2d/agents/review-game.md",
+      "sha256": "6952b31fb66bf70732e754c7aa1dcc0f8abfd1f79252434470984c5b8db81ec6"
+    },
+    {
+      "slug": "data-model",
+      "prefix": "data",
+      "layer": "pack",
+      "pack": "industry-research",
+      "read_only": true,
+      "description": "Strictly READ-ONLY quantitative industry modeler. Builds TAM/SAM/SOM, unit economics, competitive matrices & sensitivity tables with explicit formulas.",
+      "description_bytes": 151,
+      "orthogonal_pairs": [
+        "review-bear"
+      ],
+      "path": "packs/industry-research/agents/data-model.md",
+      "sha256": "11e479c179c0a103f960aa703c6bde7c0727a7d29b4de3f72b315615502a6557"
+    },
+    {
+      "slug": "find-industry",
+      "prefix": "find",
+      "layer": "pack",
+      "pack": "industry-research",
+      "read_only": true,
+      "description": "Strictly READ-ONLY primary-source fact & filing collector. Gathers annual reports, earnings calls & supply-chain data with citations; zero investment opinion.",
+      "description_bytes": 158,
+      "orthogonal_pairs": [
+        "note-research",
+        "review-bear"
+      ],
+      "path": "packs/industry-research/agents/find-industry.md",
+      "sha256": "7de62ac64ed1c6b0c475418dfd5d0dc9123f93b93eb4a868ec161da0adf58a87"
+    },
+    {
+      "slug": "note-research",
+      "prefix": "note",
+      "layer": "pack",
+      "pack": "industry-research",
+      "read_only": false,
+      "description": "Executive research memo & thesis synthesizer. Turns verified facts, quant models & bear-case rebuttals into crisp human-voice reports; zero uncited numbers.",
+      "description_bytes": 156,
+      "orthogonal_pairs": [
+        "find-industry",
+        "review-bear"
+      ],
+      "path": "packs/industry-research/agents/note-research.md",
+      "sha256": "70b7cb923726cf2910e3f4674dc9f9b93a1b606bb4eef9a967ea65d1d8bd5def"
+    },
+    {
+      "slug": "review-bear",
+      "prefix": "review",
+      "layer": "pack",
+      "pack": "industry-research",
+      "read_only": true,
+      "description": "Strictly READ-ONLY adversarial bear-case auditor. Attacks consensus thesis, checks bias, cyclicality & margin risks; holds veto before report finalization.",
+      "description_bytes": 155,
+      "orthogonal_pairs": [
+        "data-model",
+        "find-industry",
+        "note-research"
+      ],
+      "path": "packs/industry-research/agents/review-bear.md",
+      "sha256": "11a1b45fdd752f790b7de041a17e873649dd56169f7ea4dc4ed81643c58a5121"
+    }
+  ]
+}

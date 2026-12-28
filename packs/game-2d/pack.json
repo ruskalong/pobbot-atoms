@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "name": "game-2d",
+  "description": "Cross-platform 2D game factory pack: deterministic Rust core, native Apple/Android/3DS shells, asset pipeline, formal simulation QA, E2E QA, and adversarial playtest critique.",
+  "target_audience": "Indie game developers and multi-platform game teams",
+  "agents": [
+    "design-game",
+    "dev-game-3ds",
+    "dev-game-android",
+    "dev-game-apple",
+    "dev-game-art",
+    "dev-game-rust",
+    "qa-game-e2e",
+    "qa-game-sim",
+    "review-game"
+  ],
+  "orthogonal_pairs": [
+    {
+      "producers": ["design-game"],
+      "verifiers": ["review-game", "qa-game-sim"],
+      "contract": "Gameplay specs and numerical tuning tables are verified against deterministic simulation invariants and adversarial playtest fun critique."
+    },
+    {
+      "producers": ["dev-game-rust"],
+      "verifiers": ["qa-game-sim"],
+      "contract": "Deterministic fixed-point Rust core logic is independently verified via headless multi-seed simulation, fuzzing, and Kani/Bolero formal checks."
+    },
+    {
+      "producers": ["dev-game-apple", "dev-game-android", "dev-game-3ds", "dev-game-art"],
+      "verifiers": ["qa-game-e2e", "review-game"],
+      "contract": "Platform thin-shells and art/audio asset pipelines pass cross-platform E2E acceptance and independent playtest evaluation."
+    }
+  ]
+}

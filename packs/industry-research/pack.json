@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "name": "industry-research",
+  "description": "High-rigor industry research pack with orthogonal checks and balances: primary-source fact gathering, quantitative unit-economics modeling, adversarial bear-case veto audit, and executive memo synthesis.",
+  "target_audience": "Industry researchers, equity/strategy analysts, consultants, and non-coders (zero git required)",
+  "agents": [
+    "data-model",
+    "find-industry",
+    "note-research",
+    "review-bear"
+  ],
+  "orthogonal_pairs": [
+    {
+      "producers": ["find-industry", "data-model"],
+      "verifiers": ["review-bear"],
+      "contract": "All primary-source fact ledgers and quantitative TAM/unit-economics models must pass review-bear's adversarial audit before note-research publishes."
+    },
+    {
+      "producers": ["note-research"],
+      "verifiers": ["review-bear", "find-industry"],
+      "contract": "Final research memos are verified for zero uncited numbers and complete disclosure/rebuttal of every P0 bear-case risk."
+    }
+  ]
+}

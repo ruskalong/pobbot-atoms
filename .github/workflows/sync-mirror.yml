@@ -1,0 +1,175 @@
+name: Sync Mirror to pobbot.com
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-pobbot-mirror
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check sync secret availability
+        id: secret_check
+        env:
+          ATOMS_SYNC_SECRET: ${{ secrets.ATOMS_SYNC_SECRET }}
+        run: |
+          if [ -z "$ATOMS_SYNC_SECRET" ]; then
+            echo "Skipping pobbot.com mirror sync: ATOMS_SYNC_SECRET not set"
+            echo "has_secret=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_secret=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout repository
+        if: steps.secret_check.outputs.has_secret == 'true'
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        if: steps.secret_check.outputs.has_secret == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run strict OSS firewall check
+        if: steps.secret_check.outputs.has_secret == 'true'
+        run: ./bin/pob-atoms check --core . --strict-oss --json
+
+      - name: Verify index.json zero drift
+        if: steps.secret_check.outputs.has_secret == 'true'
+        run: |
+          ./bin/pob-atoms build-index --core . --json
+          git diff --exit-code index.json
+
+      - name: Sync allowlisted files to pobbot.com mirror
+        if: steps.secret_check.outputs.has_secret == 'true'
+        env:
+          ATOMS_SYNC_SECRET: ${{ secrets.ATOMS_SYNC_SECRET }}
+          SYNC_ENDPOINT: https://pobbot.com/api/atoms/sync/github
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          import sys
+          import time
+          import urllib.error
+          import urllib.request
+          from pathlib import Path
+
+          secret = os.environ.get("ATOMS_SYNC_SECRET", "")
+          if not secret:
+              print("Skipping pobbot.com mirror sync: ATOMS_SYNC_SECRET not set")
+              sys.exit(0)
+
+          endpoint = os.environ["SYNC_ENDPOINT"]
+          commit_sha = os.environ.get("GITHUB_SHA", "")
+          commit_ts = int(time.time() * 1000)
+          repo = Path(".").resolve()
+
+          globs = (
+              "core/agents/*.md",
+              "core/rules/*.md",
+              "packs/*/agents/*.md",
+              "packs/*/pack.json",
+              "packs/*/README.md",
+              "schemas/*.json",
+          )
+          single_files = (
+              "AGENTS.md",
+              "PRIVACY_BOUNDARY.md",
+          )
+          finalize_only = ("index.json", "llms.txt")
+
+          def load_entry(rel_path: str) -> dict[str, str]:
+              p = repo / rel_path
+              raw = p.read_bytes()
+              return {
+                  "path": rel_path,
+                  "sha256": hashlib.sha256(raw).hexdigest(),
+                  "content": raw.decode("utf-8"),
+              }
+
+          upload_rels: set[str] = set()
+          for pattern in globs:
+              for path in sorted(repo.glob(pattern)):
+                  if path.is_file() and not path.is_symlink():
+                      upload_rels.add(path.relative_to(repo).as_posix())
+          for rel in single_files:
+              p = repo / rel
+              if p.is_file() and not p.is_symlink():
+                  upload_rels.add(rel)
+
+          upload_entries = [load_entry(rel) for rel in sorted(upload_rels)]
+          finalize_entries = [load_entry(rel) for rel in finalize_only if (repo / rel).is_file()]
+          index_obj = json.loads((repo / "index.json").read_text(encoding="utf-8"))
+
+          batch_size = 18
+          batches: list[tuple[str, list[dict[str, str]]]] = []
+          for i in range(0, len(upload_entries), batch_size):
+              batches.append(("upload", upload_entries[i : i + batch_size]))
+          batches.append(("finalize", finalize_entries))
+
+          def post_batch(stage: str, files: list[dict[str, str]], batch_idx: int, total: int) -> None:
+              payload: dict[str, object] = {
+                  "stage": stage,
+                  "commit_sha": commit_sha,
+                  "commit_ts": commit_ts,
+                  "files": files,
+              }
+              if stage == "finalize":
+                  payload["index"] = index_obj
+
+              body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+              req = urllib.request.Request(
+                  endpoint,
+                  data=body,
+                  headers={
+                      "Content-Type": "application/json",
+                      "Authorization": f"Bearer {secret}",
+                      "User-Agent": "pob-atoms-github-sync/0.1",
+                  },
+                  method="POST",
+              )
+              try:
+                  with urllib.request.urlopen(req, timeout=60) as resp:
+                      status = int(resp.status)
+                      raw_resp = resp.read(65536).decode("utf-8", errors="replace")
+              except urllib.error.HTTPError as exc:
+                  err_body = exc.read(65536).decode("utf-8", errors="replace") if exc.fp else str(exc)
+                  print(
+                      f"Mirror sync batch {batch_idx}/{total} ({stage}) failed: HTTP {exc.code} {err_body}",
+                      file=sys.stderr,
+                  )
+                  sys.exit(1)
+
+              if status != 200:
+                  print(
+                      f"Mirror sync batch {batch_idx}/{total} ({stage}) returned HTTP {status}",
+                      file=sys.stderr,
+                  )
+                  sys.exit(1)
+
+              parsed = json.loads(raw_resp)
+              if not isinstance(parsed, dict) or parsed.get("ok") is not True:
+                  print(
+                      f"Mirror sync batch {batch_idx}/{total} ({stage}) rejected: {raw_resp}",
+                      file=sys.stderr,
+                  )
+                  sys.exit(1)
+
+              print(
+                  f"Synced batch {batch_idx}/{total} ({stage}): {len(files)} file(s), HTTP {status}, ok=True"
+              )
+
+          total_batches = len(batches)
+          for idx, (stage, files) in enumerate(batches, start=1):
+              post_batch(stage, files, idx, total_batches)
+          PY

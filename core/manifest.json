@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "name": "pobbot-atoms-core",
+  "description": "35 product-agnostic Standard Core atoms following the 9-prefix orthogonal grammar.",
+  "prefixes": [
+    "dev",
+    "qa",
+    "review",
+    "design",
+    "data",
+    "find",
+    "note",
+    "ops",
+    "team"
+  ],
+  "packs": [
+    "game-2d",
+    "industry-research"
+  ],
+  "agents": [
+    "data-ab",
+    "data-biz",
+    "data-debug",
+    "data-perf",
+    "design-api",
+    "design-arch",
+    "design-db",
+    "design-icon",
+    "design-money",
+    "design-motion",
+    "design-web-ia",
+    "find-github",
+    "find-link",
+    "find-style",
+    "find-xhs",
+    "note-edit",
+    "note-name",
+    "ops-aso",
+    "ops-cf",
+    "ops-clean",
+    "ops-demo",
+    "ops-feishu",
+    "ops-video",
+    "qa-admin",
+    "review-appstore",
+    "review-copy",
+    "review-lang",
+    "review-prd",
+    "review-ready",
+    "review-security",
+    "review-story",
+    "review-ui",
+    "review-video",
+    "team-audit",
+    "team-build"
+  ],
+  "orthogonal_pairs": [
+    {
+      "producers": ["design-arch", "design-api", "design-db"],
+      "verifiers": ["review-security", "data-perf"],
+      "contract": "Architecture, API, and DB specs undergo independent read-only security and performance review before implementation."
+    },
+    {
+      "producers": ["design-web-ia", "design-motion", "design-icon"],
+      "verifiers": ["review-ui", "review-lang"],
+      "contract": "IA blueprints, motion specs, and brand icons are independently audited for rendered clarity and i18n discipline."
+    },
+    {
+      "producers": ["ops-video", "ops-demo"],
+      "verifiers": ["review-story", "review-video", "ops-clean"],
+      "contract": "Promo and release videos pass independent storyboard, frame-by-frame video QA, and privacy sanitization gates."
+    },
+    {
+      "producers": ["ops-aso", "design-money"],
+      "verifiers": ["review-appstore", "review-copy", "data-biz"],
+      "contract": "Store metadata and monetization designs are audited against store compliance, copy sharpness, and unit-economics metrics."
+    },
+    {
+      "producers": ["ops-cf", "ops-feishu"],
+      "verifiers": ["review-security", "qa-admin", "review-ready"],
+      "contract": "Cloud infrastructure and operational changes pass read-only security, admin QA, and ship-readiness gates."
+    },
+    {
+      "producers": ["team-build"],
+      "verifiers": ["team-audit", "ops-clean"],
+      "contract": "Roster changes built by team-build are audited read-only by team-audit for scope overlap and scrubbed by ops-clean before OSS export."
+    },
+    {
+      "producers": ["find-github", "find-link", "find-xhs", "find-style"],
+      "verifiers": ["review-prd", "note-edit"],
+      "contract": "External research inputs are stress-tested against PRD rigor and de-AI-ified before entering external communications."
+    }
+  ]
+}

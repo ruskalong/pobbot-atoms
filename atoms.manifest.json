@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "default_affinity": "any",
+  "agent_affinity": {},
+  "host_exclude_skills": {},
+  "reviewed_safety_exceptions": [],
+  "budgets": {
+    "description_warn_bytes": 160,
+    "description_error_bytes": 180,
+    "total_subagents_max_bytes": 28000,
+    "agent_file_warn_bytes": 8192
+  }
+}
