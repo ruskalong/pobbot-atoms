@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "pobbot-atoms-core",
-  "description": "36 product-agnostic Standard Core atoms following the 9-prefix orthogonal grammar.",
+  "description": "40 product-agnostic Standard Core atoms following the 9-prefix orthogonal grammar.",
   "prefixes": [
     "dev",
     "qa",
@@ -36,6 +36,7 @@
     "note-edit",
     "note-name",
     "note-readme",
+    "note-slides",
     "ops-aso",
     "ops-cf",
     "ops-clean",
@@ -49,11 +50,14 @@
     "review-prd",
     "review-ready",
     "review-security",
+    "review-slides",
     "review-story",
+    "review-truth",
     "review-ui",
     "review-video",
     "team-audit",
-    "team-build"
+    "team-build",
+    "team-lead"
   ],
   "orthogonal_pairs": [
     {
@@ -93,8 +97,18 @@
     },
     {
       "producers": ["note-readme"],
-      "verifiers": ["review-copy", "review-ui", "review-security"],
-      "contract": "Bilingual READMEs and 2x rendered visual assets authored by note-readme undergo independent read-only cold-reader clarity, rendered UI, and zero-leak security audits."
+      "verifiers": ["review-copy", "review-ui", "review-security", "review-truth"],
+      "contract": "Bilingual READMEs and 2x rendered visual assets authored by note-readme undergo independent read-only cold-reader clarity, rendered UI, claim-vs-code truth, and zero-leak security audits."
+    },
+    {
+      "producers": ["note-slides"],
+      "verifiers": ["review-slides"],
+      "contract": "Slide decks and 2x RGBA visuals produced by note-slides undergo independent two-tier content and 100% HD visual review by review-slides."
+    },
+    {
+      "producers": ["team-lead"],
+      "verifiers": ["qa-admin", "review-security", "review-truth", "team-audit"],
+      "contract": "Autonomous multi-milestone delivery led by team-lead enforces independent read-only QA/review/truth gates and pauses at the 4 hard escalation gates."
     }
   ]
 }

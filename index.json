@@ -13,10 +13,10 @@
     "team"
   ],
   "counts": {
-    "core_atoms": 36,
+    "core_atoms": 40,
     "pack_atoms": 13,
     "packs": 2,
-    "total_atoms": 49
+    "total_atoms": 53
   },
   "packs": [
     {
@@ -133,7 +133,7 @@
         "ops-aso"
       ],
       "path": "core/agents/data-biz.md",
-      "sha256": "4488bd4fe217e1be6b469bc04fbdee4dce7b0d3ccf0e02218f991b066bdfbc7a"
+      "sha256": "5981fcd3e94747b77d2cd3988cefd26948882a974c93795ce0156830b6b9ab6b"
     },
     {
       "slug": "data-debug",
@@ -191,7 +191,7 @@
         "review-security"
       ],
       "path": "core/agents/design-arch.md",
-      "sha256": "62781ec0866fc53f21f2b3eff7e4016ef270fc128a1e1b76b00e7a55980a98b1"
+      "sha256": "908c553f121363da1f426305911e369f6f2bf78ef6d8e307c3dbe85ed8c4dd1a"
     },
     {
       "slug": "design-db",
@@ -237,7 +237,7 @@
         "review-copy"
       ],
       "path": "core/agents/design-money.md",
-      "sha256": "9e559b43f25b730f8763a8cfa15f967c8b3a223bcb51df2244712b7901257859"
+      "sha256": "a5b97430e8b8ca6212bc4196f501cd31312ac7471eaa49c1d5736a61660c96c0"
     },
     {
       "slug": "design-motion",
@@ -252,7 +252,7 @@
         "review-ui"
       ],
       "path": "core/agents/design-motion.md",
-      "sha256": "7f9c0c585c11b85d6c29b4d6d0f9745f04750b7482a26daa1783d6adca304d66"
+      "sha256": "470a84ed468fbf623ed6c3575be5a05397512e4f5ea65d8763a839264ccbdac6"
     },
     {
       "slug": "design-web-ia",
@@ -327,7 +327,7 @@
         "review-prd"
       ],
       "path": "core/agents/find-xhs.md",
-      "sha256": "1cb1611c62753d2cec563f4ba35c47740de2b799c9ce1fc26fff057e3c464995"
+      "sha256": "cecb173c4b182a1673db6222e6ce1f60208cfe7011f3157cd590787d6bcf7864"
     },
     {
       "slug": "note-edit",
@@ -344,7 +344,7 @@
         "find-xhs"
       ],
       "path": "core/agents/note-edit.md",
-      "sha256": "17be1c55d5d774e2e7c08bdc48613547eb4800c347fb5d455affb4d59e725314"
+      "sha256": "7eb14d0c8ec3cfdf76f231bc29b699d697c9e14dc9d9b11d41ebf904c1970fff"
     },
     {
       "slug": "note-name",
@@ -369,10 +369,25 @@
       "orthogonal_pairs": [
         "review-copy",
         "review-security",
+        "review-truth",
         "review-ui"
       ],
       "path": "core/agents/note-readme.md",
-      "sha256": "ec68ba99cca04f513fa65a09c005d31a23d1efe560910bbf5f11c00f669135db"
+      "sha256": "01a48859e9a879cba48a3f7fdcbe35b8612cab432d25f658ad3721f979467a31"
+    },
+    {
+      "slug": "note-slides",
+      "prefix": "note",
+      "layer": "core",
+      "pack": null,
+      "read_only": false,
+      "description": "Feishu Slides author & visual producer. Plans narratives, renders 2x RGBA charts, builds/revises decks via lark-cli & exports QC shots; never self-approves.",
+      "description_bytes": 156,
+      "orthogonal_pairs": [
+        "review-slides"
+      ],
+      "path": "core/agents/note-slides.md",
+      "sha256": "e84ca0d52d979f3e4933a7d486d7ef9fd23624443170ff3818d74945c21fac25"
     },
     {
       "slug": "ops-aso",
@@ -388,7 +403,7 @@
         "review-copy"
       ],
       "path": "core/agents/ops-aso.md",
-      "sha256": "cfdb96d2d5d2ce3f41b499c1e796d8b3c773179a879316cbe330f7b6d96f56ef"
+      "sha256": "830f237589680c1b73a4a9e0a95797f49a8f2188c7119d7e4b9ac7b8a5a01c3e"
     },
     {
       "slug": "ops-cf",
@@ -436,7 +451,7 @@
         "review-video"
       ],
       "path": "core/agents/ops-demo.md",
-      "sha256": "467b7eab49b938308eb013219110c4801810745e9afc886a562b24e107587e8c"
+      "sha256": "01bf698e2dc0f1f981efbfd362cba70fa28d70bb6d2f86bf6cd381c57376d52c"
     },
     {
       "slug": "ops-feishu",
@@ -480,10 +495,11 @@
       "description_bytes": 159,
       "orthogonal_pairs": [
         "ops-cf",
-        "ops-feishu"
+        "ops-feishu",
+        "team-lead"
       ],
       "path": "core/agents/qa-admin.md",
-      "sha256": "796ed5d9c0c6ecf6746044df2d752707d91af95fa2c7ba0a8941e0022f64b696"
+      "sha256": "03b0bb1806a91de9caa2b60735a5a10ec62a92fba8fc89ae5ae9856763da1d30"
     },
     {
       "slug": "review-appstore",
@@ -498,7 +514,7 @@
         "ops-aso"
       ],
       "path": "core/agents/review-appstore.md",
-      "sha256": "b1bfd3ed7ed8628db1fcc63ccc30d679fc5cb7d486e483f0eb053ff5d631956c"
+      "sha256": "8eb8c848f35e4df479d0a2963aa50a6f26c6fa73fddcc1f1d4cfd1ef9f1790a7"
     },
     {
       "slug": "review-copy",
@@ -514,7 +530,7 @@
         "ops-aso"
       ],
       "path": "core/agents/review-copy.md",
-      "sha256": "770805f402d15c7252aa66c1e4e7e5be7c883cd329aee6e067f4d835d2be427f"
+      "sha256": "8d3147a5f8ebcc86a0242a7369fb8dc8dd2d6888b10860f343172f8c4eafca58"
     },
     {
       "slug": "review-lang",
@@ -530,7 +546,7 @@
         "design-web-ia"
       ],
       "path": "core/agents/review-lang.md",
-      "sha256": "86be90d9535bc7ef21f41429f7e8dbc4a7c5134302617fc7cedb8b1a5208d3c4"
+      "sha256": "4114e04abc32a40b4c3f20df915328036fa6a82104680c520e368a2e69874b92"
     },
     {
       "slug": "review-prd",
@@ -547,7 +563,7 @@
         "find-xhs"
       ],
       "path": "core/agents/review-prd.md",
-      "sha256": "f5e6e047f77f32fbd6b892d8c42e88a48bf92013ec240d88333b7c882fee266c"
+      "sha256": "42f9e65b80d0578925b97b4d753e60c0c7c585e62b71616af3204757932401d8"
     },
     {
       "slug": "review-ready",
@@ -578,10 +594,25 @@
         "design-db",
         "note-readme",
         "ops-cf",
-        "ops-feishu"
+        "ops-feishu",
+        "team-lead"
       ],
       "path": "core/agents/review-security.md",
       "sha256": "54c727fc6dfb3155fe8d7072c0c35c6fbd5e6127ec8633c90f5dc7bb41f5943f"
+    },
+    {
+      "slug": "review-slides",
+      "prefix": "review",
+      "layer": "core",
+      "pack": null,
+      "read_only": true,
+      "description": "Strictly READ-ONLY Feishu Slides critic. Audits XML & 100% HD slide screenshots for facts, redlines, layout overlap, orphans & icon fallbacks; PASS/REVISE.",
+      "description_bytes": 155,
+      "orthogonal_pairs": [
+        "note-slides"
+      ],
+      "path": "core/agents/review-slides.md",
+      "sha256": "1833eaa09a8e1cfd65b77d78c328d1ef8da327fa6816b0b3b79fb5f59f074a76"
     },
     {
       "slug": "review-story",
@@ -596,7 +627,22 @@
         "ops-video"
       ],
       "path": "core/agents/review-story.md",
-      "sha256": "d7e95d935927c9e991ae6a11234c384e8efc5484c8e9b111de9d975d904b42f8"
+      "sha256": "bd9f39ffc6d05af2037778268eef67b4d0d30e540577eeb0753c34d9390fbad0"
+    },
+    {
+      "slug": "review-truth",
+      "prefix": "review",
+      "layer": "core",
+      "pack": null,
+      "read_only": true,
+      "description": "Strictly READ-ONLY claim-vs-code truth auditor. Checks UI copy, security/offline/Pro claims, numbers & status text vs source; outputs PASS/REVISE; no edits.",
+      "description_bytes": 156,
+      "orthogonal_pairs": [
+        "note-readme",
+        "team-lead"
+      ],
+      "path": "core/agents/review-truth.md",
+      "sha256": "455c26fff034d9f53bb2fd15306a3d0566635510eabaf64caf332eb7abca861a"
     },
     {
       "slug": "review-ui",
@@ -613,7 +659,7 @@
         "note-readme"
       ],
       "path": "core/agents/review-ui.md",
-      "sha256": "45c3dc49fc4525ef8a617e675fcd1facc39edc77ca7d2269a949eb096858d7a1"
+      "sha256": "e59aac3b08760b7285e691a1b04e5d333663ae6128c0aa9ec6caebeeff8f5bfa"
     },
     {
       "slug": "review-video",
@@ -628,7 +674,7 @@
         "ops-video"
       ],
       "path": "core/agents/review-video.md",
-      "sha256": "28c398cf0116e7468026944bfcc8a40ae06c8efe2be87ae99910aaf5366da03e"
+      "sha256": "e6ea706e4713c6280b46126f1903ab842129d40ac3e76100a1531897d26e8cb4"
     },
     {
       "slug": "team-audit",
@@ -639,10 +685,11 @@
       "description": "Strictly READ-ONLY AI workforce & subagent org strategist (Bot HR). Audits roster overlaps, ROI & gaps; outputs Keep/Upgrade/Merge/Freeze/Add briefs.",
       "description_bytes": 149,
       "orthogonal_pairs": [
-        "team-build"
+        "team-build",
+        "team-lead"
       ],
       "path": "core/agents/team-audit.md",
-      "sha256": "2ddbf6f108ac39b2bc05ccd8a983fadc5cb2088ce9d1059899fadd6cda246db1"
+      "sha256": "0026f04becb20457db739bb0830c1ffcdb4e33ed45a35573890f9e871e11a8d4"
     },
     {
       "slug": "team-build",
@@ -657,7 +704,24 @@
         "team-audit"
       ],
       "path": "core/agents/team-build.md",
-      "sha256": "adc95130cdb618caa830108af948d9e9f5607b01870372cf7ef9b5c696268773"
+      "sha256": "6efc2219166f9917e3cf12d564d84ca9f88ec48548bfdc43ce2c14b97f1ef585"
+    },
+    {
+      "slug": "team-lead",
+      "prefix": "team",
+      "layer": "core",
+      "pack": null,
+      "read_only": false,
+      "description": "Autonomous delivery lead for parallel goals. Frames M0-Mn via design-arch, chains dev/QA/review/ops & async waits, writes ledgers only; pauses at 4 gates.",
+      "description_bytes": 154,
+      "orthogonal_pairs": [
+        "qa-admin",
+        "review-security",
+        "review-truth",
+        "team-audit"
+      ],
+      "path": "core/agents/team-lead.md",
+      "sha256": "e97d3cfc9e4f5de6b92518c5f940f5708213f2feaf5a207d5717a1cd49d3a657"
     },
     {
       "slug": "design-game",

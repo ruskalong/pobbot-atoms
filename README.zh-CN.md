@@ -56,7 +56,7 @@
 
 你的 AI 会自动为你配置好：
 - **行业研究包（`packs/industry-research/` · 4 个原子）**：`find-industry`（一手事实台账）+ `data-model`（量化与单位经济模型）⇄ `review-bear`（对抗式空头否决）→ `note-research`（高管研报执笔）。
-- **标准核心（`core/` · 36 个原子）** 与 **2D 游戏工坊包（`packs/game-2d/` · 9 个原子）**：覆盖研发、测试、审校、设计、数据、调研、写作、运维与跨平台 2D 游戏全链路，并对照 `index.json` 完成 SHA-256 完整性校验。
+- **标准核心（`core/` · 40 个原子）** 与 **2D 游戏工坊包（`packs/game-2d/` · 9 个原子）**：覆盖研发、测试、审校、设计、数据、调研、写作、运维与跨平台 2D 游戏全链路，并对照 `index.json` 完成 SHA-256 完整性校验。
 
 ### 路径 B · 可选 CLI（进阶用户与 CI 自动化）
 
@@ -84,11 +84,11 @@
   <img src="./docs/assets/architecture-dual-layer.png" alt="双层架构图：公开方法论层（core、packs、GitHub 与 pobbot.com 双源镜像）通过硬软双层隐私防火墙与本地私有层彻底隔离" width="100%" />
 </p>
 
-### 双层资产 + 旗舰垂类包（共 49 个公开原子）
+### 双层资产 + 旗舰垂类包（共 53 个公开原子）
 
 | 层级 | 目录 | 规模 | 定位 |
 | --- | --- | --- | --- |
-| **Layer 1 · 标准核心** | [`core/agents/`](./core/agents/) | **36 个原子** | 跨项目通用的 9 大前缀标准库 + [`core/rules/atomic-orchestration.md`](./core/rules/atomic-orchestration.md) |
+| **Layer 1 · 标准核心** | [`core/agents/`](./core/agents/) | **40 个原子** | 跨项目通用的 9 大前缀标准库 + [`core/rules/atomic-orchestration.md`](./core/rules/atomic-orchestration.md) |
 | **Layer 1.5 · 2D 游戏工坊包** | [`packs/game-2d/`](./packs/game-2d/) | **9 个原子** | 确定性 Rust 核心 + Apple / Android / 3DS 薄壳 + 美术管线 + 仿真/E2E 测试 + 对抗试玩批评 |
 | **Layer 1.5 · 行业研究包** | [`packs/industry-research/`](./packs/industry-research/) | **4 个原子** | 零代码旗舰研究团队：`find-industry` + `data-model` ⇄ `review-bear` → `note-research` |
 | **Layer 2 · 本地私有 Overlay** | 仅存本机（永不入公库） | 你的专属 | 私有项目规则、客户资料、财务表格与本机路由环境 |
