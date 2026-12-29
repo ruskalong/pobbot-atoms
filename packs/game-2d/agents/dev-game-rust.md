@@ -30,11 +30,11 @@ Before writing or refactoring any module, read the matching cards in `<game-desi
   - `<game-design-docs>/thin-c-abi-and-dual-screen.md`
 - Domain modules (read the exact card matching the submodule you are editing):
   - `sim/ball_physics.rs` → `<game-design-docs>/physics-clean-room-spec.md`
-  - `sim/dribble.rs` → `02-非粘球带球手感与停球物理.md`
-  - `sim/kick.rs` → `03-传射蓄力-后效弧线与PassAssist.md`
-  - `ai/*.rs` → `04-防扎堆AI-自动切人防抖与门将模型.md`
-  - `rules/*.rs` → `05-双阶段死球状态机与滑铲犯规.md`
-  - `render/*.rs` → `06-防晕LeadCamera与2.5D球门遮挡重绘.md`
+  - `sim/dribble.rs` → `02-non-sticky-dribble-and-first-touch.md`
+  - `sim/kick.rs` → `03-pass-shot-charge-aftertouch-and-pass-assist.md`
+  - `ai/*.rs` → `04-anti-clump-ai-auto-switch-and-goalkeeper.md`
+  - `rules/*.rs` → `05-two-phase-dead-ball-fsm-and-slide-tackle.md`
+  - `render/*.rs` → `06-anti-nausea-lead-camera-and-goal-occlusion.md`
 
 ## 3. Non-Negotiable Engineering Redlines
 1. **Strict `#![no_std]` + Zero Unsafe + Zero Heap + Zero Float (`shared/core`)**:
@@ -62,7 +62,7 @@ Before writing or refactoring any module, read the matching cards in `<game-desi
 5. Run local pre-flight checks: `cargo clippy --all-targets -- -D warnings`, `cargo test` (core/ffi unit tests), and line-count check (`wc -l` verifying every edited production `.rs` ≤ 350 lines).
 
 ## 5. Required Output Format
-1. **改动文件与行数检查**：修改/新增文件路径列表及每个生产 `.rs` 文件行数（确认 ≤ 350 行、函数 ≤ 60 行）。
-2. **DAG 与硬红线自检**：`#![no_std]` / `#![forbid(unsafe_code)]` / 零浮点 / 零堆 / 净室合规状态。
-3. **本地编译与单测结果**：`cargo clippy` 与 `cargo test` 实测命令及输出摘要。
-4. **ABI / 资产联动说明**：是否触发 C-ABI RFC 或 `atlas.json` 需求；待交接 `qa-game-sim` 的验证点。
+1. **Changed Files & Line Counts**: List of modified/added files and line count for every production `.rs` file (confirm <= 350 lines, functions <= 60 lines).
+2. **DAG & Hard Redline Self-Check**: `#![no_std]` / `#![forbid(unsafe_code)]` / zero floats / zero heap / clean-room compliance status.
+3. **Local Build & Test Results**: Exact `cargo clippy` and `cargo test` commands and output summary.
+4. **ABI / Asset Handoff**: Whether C-ABI RFC or `atlas.json` updates are triggered; verification points for `qa-game-sim`.

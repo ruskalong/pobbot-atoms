@@ -10,6 +10,11 @@ from typing import Any
 from ..manifest import DEFAULT_BUDGETS
 
 _FRONTMATTER_KEY_RE = re.compile(r"^([A-Za-z_][A-Za-z0-9_-]*):(.*)$")
+_HAN_CHAR_RE = re.compile(r"[\u4e00-\u9fff]")
+_H1_HEADING_RE = re.compile(r"^\s*#\s+\S")
+_INLINE_CODE_RE = re.compile(r"`[^`]*`")
+_DOUBLE_QUOTED_RE = re.compile(r'"[^"]*"')
+_CJK_QUOTED_RE = re.compile(r"“[^”]*”|「[^」]*」|『[^』]*』")
 _YAML_ESCAPES: dict[str, str] = {
     '"': '"',
     "\\": "\\",
@@ -401,6 +406,49 @@ def parse_agent_frontmatter(
     return meta, findings
 
 
+def check_agent_english_body(text: str, rel_path: str) -> list[dict[str, Any]]:
+    """Enforce English-only instruction body (ignoring frontmatter, first H1, code, and quoted literals)."""
+    lines = text.splitlines()
+    idx = 0
+    if lines and lines[0].strip() == "---":
+        idx = 1
+        while idx < len(lines) and lines[idx].strip() != "---":
+            idx += 1
+        idx += 1
+
+    in_fence = False
+    seen_h1 = False
+    findings: list[dict[str, Any]] = []
+
+    for line_no in range(idx, len(lines)):
+        line = lines[line_no]
+        stripped = line.strip()
+        if stripped.startswith("```") or stripped.startswith("~~~"):
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            continue
+        if not seen_h1 and _H1_HEADING_RE.match(line):
+            seen_h1 = True
+            continue
+
+        cleaned = _INLINE_CODE_RE.sub("", line)
+        cleaned = _DOUBLE_QUOTED_RE.sub("", cleaned)
+        cleaned = _CJK_QUOTED_RE.sub("", cleaned)
+        if _HAN_CHAR_RE.search(cleaned):
+            findings.append(
+                _make_finding(
+                    severity="ERROR",
+                    rule="ag-body-non-english",
+                    path=rel_path,
+                    line=line_no + 1,
+                    message="Agent body contains untranslated Chinese text outside code/quotes.",
+                    fix="Translate agent body instructions into crisp English; keep localized examples inside quotes or backticks.",
+                )
+            )
+    return findings
+
+
 def check_antigravity_agents(
     agent_files: list[tuple[str, Path, str]],
     budgets: dict[str, int] | None = None,
@@ -439,6 +487,7 @@ def check_antigravity_agents(
             budgets=eff_budgets,
         )
         report.findings.extend(file_findings)
+        report.findings.extend(check_agent_english_body(text=text, rel_path=rel_path))
         if meta is not None:
             merged_meta = AgentMetadata(
                 agent_id=meta.agent_id,

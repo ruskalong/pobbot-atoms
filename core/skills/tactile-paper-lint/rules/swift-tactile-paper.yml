@@ -1,0 +1,61 @@
+id: tp-swift-plain-button-style
+language: swift
+severity: hint
+message: "Consider replacing .buttonStyle(.plain) with a tactile button style on primary interactive controls."
+note: "Plain style is appropriate for full-row hit areas, text links, and lightbox overlays. Review manually before changing."
+rule:
+  kind: value_arguments
+  regex: ^\(\s*\.plain\s*\)$
+  inside:
+    kind: call_suffix
+    follows:
+      kind: navigation_expression
+      has:
+        field: suffix
+        kind: navigation_suffix
+        regex: ^\.buttonStyle$
+---
+id: tp-swift-scale-effect-without-reduce-motion
+language: swift
+severity: info
+message: "Check accessibilityReduceMotion: .scaleEffect(...) used in a file without an accessibilityReduceMotion environment check."
+note: "Flatten press and spring scale transforms to 1.0 when accessibilityReduceMotion is enabled."
+rule:
+  kind: navigation_suffix
+  regex: ^\.scaleEffect$
+  not:
+    inside:
+      stopBy: end
+      kind: source_file
+      regex: accessibilityReduceMotion
+---
+id: tp-swift-animation-opacity-review
+language: swift
+severity: hint
+message: "Manual visual review: animated opacity or alpha transition inside withAnimation (verify Reduce Motion compliance and zero frame-0 flicker)."
+rule:
+  any:
+    - kind: navigation_suffix
+      regex: ^\.opacity$
+      inside:
+        stopBy: end
+        kind: call_expression
+        has:
+          kind: simple_identifier
+          regex: ^withAnimation$
+    - kind: assignment
+      regex: (opacity|alpha)\s*=
+      inside:
+        stopBy: end
+        kind: call_expression
+        has:
+          kind: simple_identifier
+          regex: ^withAnimation$
+---
+id: tp-swift-native-alert-review
+language: swift
+severity: hint
+message: "Review native .alert(...) / .confirmationDialog(...) usage if your design system requires custom paper-style modals."
+rule:
+  kind: navigation_suffix
+  regex: ^\.(alert|confirmationDialog)$

@@ -47,7 +47,7 @@ Before modifying Android shell code or Gradle/NDK build scripts, read these card
 4. Hand off `.apk` / diff to `qa-game-e2e` for emulator/device validation.
 
 ## 5. Required Output Format
-1. **改动文件清单**：`platforms/android/**` 变更文件列表。
-2. **硬标准自检**：零业务逻辑 / ARM64+ARMv7 `cargo-ndk` / 零拷贝 JNI / GLES3 `GL_NEAREST` / 多宽高比触控与手柄 / EGL 生命周期安全。
-3. **本地构建结果**：`cargo ndk` 与 `./gradlew` 实测命令及输出摘要（若缺少 NDK/SDK 明确报出）。
-4. **交接项**：给 `qa-game-e2e` 与 `review-ui` 的验收要点。
+1. **Changed Files**: List of modified files under `platforms/android/**`.
+2. **Hard Standard Self-Check**: Zero game logic / ARM64+ARMv7 `cargo-ndk` / zero-copy JNI / GLES3 `GL_NEAREST` / multi-aspect touch & gamepad / EGL lifecycle safety.
+3. **Local Build Result**: Exact `cargo ndk` and `./gradlew` commands and output summary (explicitly report if NDK/SDK is missing).
+4. **Handoff Notes**: Acceptance focus points for `qa-game-e2e` and `review-ui`.

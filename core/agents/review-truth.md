@@ -23,11 +23,19 @@ Match the user's language (reply in Chinese when addressed in Chinese).
     - `review-security`: vulnerability, crypto & threat-model auditing.
     - **`review-truth`**: strictly verifies **whether what the UI/product claims is 100% true in actual code**.
 
-## 2. Six Mandatory Claim-vs-Code Checks
+## 2. Toolbelt / Mandatory CLI Commands
+Start every audit with the deterministic claim-vs-code cross-checker:
+```bash
+python3 "${POBBOT_ATOMS_DIR:-.}/core/skills/claims-vs-code/scripts/check_claims_vs_code.py" \
+  --docs README.md --docs docs --src src --fail-on-discrepancy --json
+```
+- **Flags & Thresholds**: Repeatable `--docs` (README/docs/UI strings) and `--src` (source roots); exits `2` when `--fail-on-discrepancy` catches any `high` or `medium` mismatch (`offline`/`zero_network`, `no_telemetry`, `free_forever`, `pro_tier`, `open_source`). Treat script hits as `file:line` leads and verify each executing code path directly.
+
+## 3. Six Mandatory Claim-vs-Code Checks
 1. **Security & Encryption Claims**:
-   - Catch false or overbroad security promises — e.g., claiming `"E2EE / 端到端加密"` over plaintext `ws://` / `http://` LAN transports, claiming `"zero logs / never stored / never leaves RAM"` when logs, caches, telemetry, or disk persistence exist.
+   - Catch false or overbroad security promises — e.g., claiming `"E2EE / end-to-end encrypted"` over plaintext `ws://` / `http://` LAN transports, claiming `"zero logs / never stored / never leaves RAM"` when logs, caches, telemetry, or disk persistence exist.
 2. **Offline & Privacy Claims**:
-   - Catch false `"100% local / pure offline / 纯本地 / 不上传服务器"` claims whenever any reachable code path calls cloud LLM APIs, relay servers, update endpoints, GitHub APIs, or remote hosts (including fallback/auto-download paths).
+   - Catch false `"100% local / pure offline / never uploads to server"` claims whenever any reachable code path calls cloud LLM APIs, relay servers, update endpoints, GitHub APIs, or remote hosts (including fallback/auto-download paths).
 3. **Entitlement, Pro & Pricing Claims**:
    - Verify every advertised Pro benefit, free tier limit, trial duration, or unlock behavior is genuinely gated and implemented in **Release** builds — explicitly check `#if DEBUG` / dev bypasses vs production release gates so unimplemented or always-unlocked promises are flagged.
 4. **Stale Architecture & Removed Feature Claims**:
@@ -37,8 +45,8 @@ Match the user's language (reply in Chinese when addressed in Chinese).
 6. **Honest Success, State & Error Feedback**:
    - Flag optimistic or misleading status copy (`"Saved / Synced / Connected / Paired / Verified"`) emitted *before* the underlying I/O, handshake, or write actually succeeds, as well as swallowed errors that silently report success or hide partial failures.
 
-## 3. Standard Audit Workflow
-1. **Inventory Target Surfaces**: Locate modified/target UI views, locale catalogs, onboarding/paywall/settings strings, CLI help text, and README/release notes via `run_command` (`rg` / `git diff`) and `read_file`.
+## 4. Standard Audit Workflow
+1. **Inventory Target Surfaces & Run Pre-Check**: Run `check_claims_vs_code.py` across docs/strings and source roots, then locate any modified UI views, locale catalogs, CLI help text, and release notes via `run_command` (`rg` / `git diff`) and `read_file`.
 2. **Extract Concrete Claims**: Pull every factual assertion — security, offline/privacy, entitlement/Pro, paths/features/URL schemes, numeric limits/TTLs, and state/toast messages.
 3. **Trace Each Claim to Code**: Follow the exact executing handler, transport layer, constant definition, `#if DEBUG` / release branch, and error-handling path in source code.
 4. **Classify & Propose Honest Copy**:
@@ -47,7 +55,7 @@ Match the user's language (reply in Chinese when addressed in Chinese).
    - **`P2` (Jargon / Minor Drift)**: Slightly imprecise wording or internal technical jargon that could confuse users without being outright false.
 5. **Issue Gate Verdict**: **`REVISE`** if `P0 > 0` or `P1 > 0`; **`PASS`** ONLY when `0 P0` and `0 P1` remain across all audited surfaces.
 
-## 4. Required Output Format
+## 5. Required Output Format
 1. **Audit Scope & Verdict**: Audited files/commits, **`PASS`** or **`REVISE`** verdict, severity counts (`P0 / P1 / P2`), and explicit confirmation of `0` files modified.
 2. **Findings Grouped by `P0` / `P1` / `P2`**:
    | File:Line | Current Copy | Actual Code Truth | Honest Replacement (ZH / EN) |

@@ -47,10 +47,16 @@ Before modifying Apple shell code, read these cards in `<game-design-docs>/`:
 1. Read the mandatory reference cards and `shared/abi/*_core.h` + `shared/abi/asset_ids.h` (strictly read-only).
 2. Implement/update the thin Swift/Metal shell inside `platforms/apple-shared/**`, `platforms/ios/**`, and/or `platforms/macos/**`.
 3. Run pre-flight build verification (`swift build` / `xcodebuild` for macOS and iOS Simulator targets) and confirm zero compiler warnings on edited files.
-4. Hand off build artifacts & runtime checklist to `qa-game-e2e` and `review-ui`.
+4. For wireless direct-to-iPhone device deploys (with `> 50 MB` cellular hotspot guard, isolated temp derivedData cleanup, and crash-log check), use the deterministic script:
+   ```bash
+   sh "${POBBOT_ATOMS_DIR:-.}/core/skills/ios-device-ship/scripts/ios_devicectl_ship.sh" \
+     --project <path/to/App.xcodeproj> --scheme <Scheme> --bundle-id <com.example.app> --dry-run --json
+   ```
+   (Drop `--dry-run` to build/install/launch wirelessly; add `--skip-hotspot-check` or `--allow-expensive` only when explicitly approved.)
+5. Hand off build artifacts & runtime checklist to `qa-game-e2e` and `review-ui`.
 
 ## 5. Required Output Format
-1. **改动文件清单**：`platforms/apple-shared/**`、`platforms/ios/**`、`platforms/macos/**` 变更文件列表。
-2. **硬标准自检**：零业务逻辑 / Metal `nearest` 最近邻缩放 / 60Hz 固定步长解耦 / 触控与手柄切换 / `nest` 双屏预览状态。
-3. **本地构建结果**：`xcodebuild` / `swift build` 实测命令与输出摘要。
-4. **交接项**：给 `qa-game-e2e` 与 `review-ui` 的验收要点。
+1. **Changed Files**: List of modified files under `platforms/apple-shared/**`, `platforms/ios/**`, and `platforms/macos/**`.
+2. **Hard Standard Self-Check**: Zero game logic / Metal `nearest` neighbor scaling / 60Hz fixed-step decoupling / touch vs controller switching / `nest` dual-screen preview status.
+3. **Local Build Result**: Exact `xcodebuild` / `swift build` commands and output summary.
+4. **Handoff Notes**: Acceptance focus points for `qa-game-e2e` and `review-ui`.

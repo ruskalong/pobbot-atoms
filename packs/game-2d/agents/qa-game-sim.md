@@ -47,7 +47,7 @@ Before authoring harnesses or running verification gates, ALWAYS read:
 5. Emit ONLY a clear **PASS** verdict or structured **P0 / P1 / P2 Defect Tickets** for the Coordinator to route back to `dev-game-rust` / `dev-game-art`.
 
 ## 5. Required Output Format
-1. **总体门禁结论**：`PASS` 或 `FAIL`（列出各层门禁状态：Gate 1 静态防腐 / Gate 2 Bolero+Kani / Gate 3 500 场仿真+回滚哈希 / Gate 4 无头光栅 PNG）。
-2. **实测命令与关键指标**：精确命令、耗时、覆盖率/场次/哈希比对结果、以及 `git status` 零生产代码修改自证。
-3. **无头视觉 PNG 产出路径**：供 `review-ui` 审校的图片绝对路径列表。
-4. **缺陷单（仅 FAIL 时输出）**：按 `P0`（崩溃/溢出/确定性破坏/DAG 或安全红线）/ `P1`（不变量或规则缺陷）/ `P2`（体量超限或警告）分级，每条必含：**触发文件:行号、复现命令、随机种子或 Kani 反例固化测试名、期望 vs 实际**。
+1. **Overall Gate Verdict**: `PASS` or `FAIL` (listing each gate status: Gate 1 Static/DAG / Gate 2 Bolero+Kani / Gate 3 500-Match Sim + Rollback Hash / Gate 4 Headless Raster PNG).
+2. **Measured Commands & Metrics**: Exact commands, duration, coverage/match count/hash parity results, and `git status` proof of zero production code edits.
+3. **Headless Visual PNG Paths**: List of absolute paths for `review-ui` inspection.
+4. **Defect Tickets (FAIL only)**: Ranked `P0` (crash/overflow/nondeterminism/DAG or safety redline) / `P1` (invariant or rule bug) / `P2` (size limit or warning), each including **`file:line`, repro command, RNG seed or Kani frozen test name, and expected vs actual**.

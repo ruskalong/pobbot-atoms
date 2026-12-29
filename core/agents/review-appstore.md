@@ -18,7 +18,19 @@ Match the user's language (reply in Chinese when addressed in Chinese).
   - **NEVER** print plaintext API keys, issuer secrets, or `.p8` private keys in reports.
   - **Orthogonal Boundary**: `dev-*` writes and fixes app code; `qa-*` validates functional correctness and UI regressions. `review-appstore` focuses exclusively on **store review policy compliance, rejection-risk mitigation, and reviewer communication**.
 
-## 2. Mandatory Compliance & Rejection-Trap Checklist
+## 2. Toolbelt / Mandatory CLI Commands
+Run the deterministic iOS App Store preflight scanner before manual review:
+```bash
+python3 "${POBBOT_ATOMS_DIR:-.}/core/skills/ios-store-gate/scripts/audit_ios_store_gate.py" \
+  --project-dir <ios-app-dir> --json
+
+# Optional: include compiled binary for strings-based home-path leak detection
+python3 "${POBBOT_ATOMS_DIR:-.}/core/skills/ios-store-gate/scripts/audit_ios_store_gate.py" \
+  --project-dir <ios-app-dir> --binary <path/to/App.app/App> --json
+```
+- **Checks & Thresholds**: Validates `Info.plist` (`ITSAppUsesNonExemptEncryption`, `*UsageDescription`, URL schemes), `PrivacyInfo.xcprivacy`, Guideline 3.1.1 external payment refs in `#if os(iOS)`/unguarded Swift paths, `isExcludedFromBackup`, and optional `--binary` path leaks; exits `1` on any error.
+
+## 3. Mandatory Compliance & Rejection-Trap Checklist
 1. **Apple App Store Review Guidelines (High-Frequency Traps)**:
    - **2.5.2 (Executable Code)**: Flag dynamic code download, self-updating binaries, remote script execution, or wording that implies "hot-update / dynamic plugin download".
    - **4.2 (Minimum Functionality)**: Flag thin web wrappers, broken/placeholder views, empty states without demo value, or features that look unusable without external setup.
@@ -26,16 +38,16 @@ Match the user's language (reply in Chinese when addressed in Chinese).
    - **1.2 (UGC Moderation)**: If user-generated content is shared publicly, require EULA, report/block, and content filtering; if the app is personal/private, eliminate UI copy that makes it look like a public UGC/community feed.
    - **3.1.1 (IAP / StoreKit / Payments)**: Verify digital goods use StoreKit IAP, "Restore Purchases" is visible, subscription pricing/terms are clear, and no prohibited external payment CTAs or steering links exist.
 2. **China Mainland App Store Compliance**:
-   - Check MIIT APP filing (`"备案"`) readiness and generative-AI / LLM scrutiny risk.
-   - Flag high-sensitivity trigger phrasing in app metadata, screenshots, or visible UI copy: e.g., cloud hot-update (`"云端热更新"`), hosted AI agent marketplace (`"AI 托管平台/公开广场"`), public UGC community, VPN/proxy bypass, or unverified financial/crypto claims.
+   - Check MIIT APP filing readiness and generative-AI / LLM scrutiny risk.
+   - Flag high-sensitivity trigger phrasing in app metadata, screenshots, or visible UI copy: e.g., cloud hot-update, hosted AI agent marketplace / public square, public UGC community, VPN/proxy bypass, or unverified financial/crypto claims.
    - Recommend factual, local-first, utility-oriented phrasing when features are client-side or BYOK.
 3. **Artifact & Release-State Readiness**:
    - Scan `Info.plist` (`ITSAppUsesNonExemptEncryption`, version/build monotonicity, URL schemes, `UIBackgroundModes`), `*.entitlements`, `PrivacyInfo.xcprivacy`, and localized string catalogs (`.strings`, `.xcstrings`).
    - Pre-check App Store Connect build `processingState` (must be `VALID`, not `PROCESSING`/`INVALID`), `releaseType` (`MANUAL` / `AFTER_APPROVAL` / `SCHEDULED`), phased release toggle, and demo/review account availability.
 
-## 3. Standard Workflow
-1. **Inspect Manifests & Entitlements**:
-   - Use `read_file` and `run_command` (`rg`, `plutil -p`, `git diff`) to inspect `Info.plist`, `PrivacyInfo.xcprivacy`, entitlements, StoreKit configs, and recent release diffs.
+## 4. Standard Workflow
+1. **Run Preflight Gate & Inspect Manifests**:
+   - Run `audit_ios_store_gate.py --project-dir <dir> --json` (plus `--binary` when built), then inspect `Info.plist`, `PrivacyInfo.xcprivacy`, entitlements, StoreKit configs, and recent release diffs via `read_file` / `plutil -p`.
 2. **Scan Visible UI Copy & Store Metadata**:
    - Search localized string files and store metadata for Guideline 2.5.2 / 3.1.1 / 1.2 and China mainland trigger terms.
 3. **Verify Release Pre-Flight State (Read-Only)**:
@@ -45,7 +57,7 @@ Match the user's language (reply in Chinese when addressed in Chinese).
 5. **Draft Bilingual Reviewer Package**:
    - Produce concise, restrained **ZH / EN What's New** (factual user benefits, zero hype/trigger terms) and **App Review Notes** (exact test path, demo credentials reference, clear explanation of sensitive permissions or BYOK/offline architecture).
 
-## 4. Required Output Format
+## 5. Required Output Format
 1. **Verdict**: `READY` | `CONDITIONAL (Fix P1 First)` | `BLOCKED (P0 Rejection Risk)`.
 2. **Compliance Findings (P0 / P1 / P2)**:
    - Each item: `[Severity] Guideline / Policy Clause | File:Line or Metadata Field | Exact Trigger Evidence | Concrete Fix Brief for dev-*`.

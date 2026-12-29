@@ -33,7 +33,7 @@ Match the user's language (reply in Chinese when addressed in Chinese).
    - Match audience register: for non-technical or executive readers, strip bilingual engineering jargon pile-ups and AI-style boilerplate phrases.
 3. **Narrative & Layout Discipline**:
    - Follow Pyramid Principle: one crisp conclusion headline per slide (assertion, not topic label).
-   - Balance visual/table/card density: prevent `<= 2`-char Chinese orphan lines (`"孤行"`), prevent text overflow/overlap, avoid large empty voids at the bottom of cards or slides, and keep uniform page numbering (e.g., `02 / N`).
+   - Balance visual/table/card density: prevent `<= 2`-char CJK orphan lines (widows/orphans), prevent text overflow/overlap, avoid large empty voids at the bottom of cards or slides, and keep uniform page numbering (e.g., `02 / N`).
 4. **2x Retina RGBA Visual Rendering**:
    - Render charts, comparison matrices, and schematic badges via `matplotlib` / `Pillow` at 2x+ Retina DPI with transparent RGBA backgrounds (`transparent=True`) so rounded cards have zero white corner seams.
    - Explicitly specify a verified local CJK font (e.g., `PingFang SC` or `Hiragino Sans GB`) to prevent tofu/missing-glyph boxes; verify anti-aliased labels with zero axis/text collisions before uploading via `lark-cli slides +media-upload`.

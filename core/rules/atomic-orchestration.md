@@ -33,7 +33,13 @@ The main coordinator agent performs **exactly three duties**:
 Use plain CEFR A1–B1 English slugs under 9 orthogonal prefixes:
 - `dev-*` (builders), `qa-*` (functional/E2E/simulation verification), `review-*` (read-only critics/security/compliance/bear-case auditors), `design-*` (system/API/DB/motion/IA/icon/monetization/game architects), `data-*` (analytics/modeling/A-B replay/perf/log forensics), `find-*` (primary research/OSS/links/style discovery), `note-*` (naming/de-AI editing/research memos/writing), `ops-*` (cloud/sanitization/ASO/video/demo/release ops), `team-*` (roster audit/build/sync).
 
-Three clean layers:
-- **Layer 1 · Standard Core (`core/`, `<prefix>-<role>`)**: Universal, product-agnostic, zero personal paths or secrets.
-- **Layer 1.5 · Vertical Packs (`packs/<pack>/`, `<prefix>-<pack>-<role>` or pack-scoped roles)**: Reusable domain packs with declared orthogonal pairs in `pack.json`.
-- **Layer 2 · Private Local Overlay (`overlay/`, never committed to public OSS)**: Project-specific repos, client context, and local host config.
+Three clean layers (**Public Core vs Private Overlay Physical Isolation**):
+- **Public Core (`core/`, `<prefix>-<role>`)**: Community OSS, product-agnostic, zero personal paths or private company/client names; mounts generic deterministic scripts portably via `${POBBOT_ATOMS_DIR:-.}/core/skills/<skill>/scripts/<script>`.
+- **Layer 1.5 · Vertical Packs (`packs/<pack>/`, `<prefix>-<pack>-<role>` or pack-scoped roles)**: Reusable domain packs with declared orthogonal pairs in `pack.json`; may reuse Public Core scripts downward.
+- **Private Overlay (`overlay/` or separate private vault `atoms/`, never committed to public OSS)**: Personal/company/product-specific atoms and repo-local `scripts/`. Allowed to reuse Public Core scripts downward; strictly barred from flowing upward into Public Core without passing the Abstraction Ladder and `pob-atoms check --strict-oss --json`.
+
+## 6. Deterministic Self-Evolution Loop (`agent-self-evolution`)
+- **Convert Recurring Pitfalls into Code**: Whenever a non-trivial pitfall escapes verification or a manual check repeats (`>= 2` times), NEVER patch with prose-only warnings alone. Classify it into the 7-class playbook (`contract`, `fsm`, `visual`, `platform`, `e2e`, `security`, `bloat`) and convert it into a repeatable `--json` CLI check or formal test harness.
+- **Role-Safe Evolution Split**:
+  - **Read-Only Atoms (`review-*`, `qa-*`, `data-*`, `design-*`, `team-audit`)** emit a structured **`Evolution Proposal`** (pitfall class, target layer, deterministic `--json` contract, red-green repro case, candidate bindings) without mutating agent definitions or production code.
+  - **Builder & Wiring Split**: **`dev-tool`** is the primary builder for deterministic skills, `--json` CLI scripts, and paired red-green adversarial tests (`evolve_toolbelt.py scaffold-skill` -> `validate-skill --run-tests --json`), while **`team-build`** exclusively wires validated receipts into `core/manifest.json`, `index.json`, and `agents/*.md` (harness-owning `qa-*` and `dev-*` handle app/repo-specific test harnesses when appropriate).

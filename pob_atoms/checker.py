@@ -8,7 +8,7 @@ import os
 import re
 import unicodedata
 from dataclasses import dataclass, field
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Any
 
 from . import CODE_CHECK_FAILED, CODE_OK
@@ -1094,12 +1094,333 @@ def _validate_orthogonal_pairs(
     return findings
 
 
+_SKILL_SLUG_RE = re.compile(r"^[a-z][a-z0-9-]{0,63}$")
+_SHA256_HEX_RE = re.compile(r"^[0-9a-f]{64}$")
+
+
+def _path_has_symlink(root: Path, rel_parts: tuple[str, ...]) -> bool:
+    cur = root
+    for part in rel_parts:
+        cur = cur / part
+        if cur.is_symlink():
+            return True
+    return False
+
+
+def _validate_skill_bindings(
+    skill_bindings: Any,
+    core_dir: Path,
+    valid_agent_ids: set[str],
+    manifest_rel: str,
+    rule_prefix: str,
+    pack_dir: Path | None = None,
+) -> list[dict[str, Any]]:
+    """Validate skill_bindings keys (valid slug + SKILL.md exists) and target agents."""
+    findings: list[dict[str, Any]] = []
+    if not isinstance(skill_bindings, dict):
+        findings.append(
+            _make_finding(
+                severity="ERROR",
+                rule=f"{rule_prefix}-skill-binding-invalid",
+                path=manifest_rel,
+                line=1,
+                message=f"'{manifest_rel}' field 'skill_bindings' must be a JSON object mapping skill slug -> agent slug list.",
+                fix="Format skill_bindings as {\"<skill-slug>\": [\"<agent-slug>\"]}.",
+            )
+        )
+        return findings
+
+    for raw_skill, raw_targets in sorted(skill_bindings.items(), key=lambda kv: str(kv[0])):
+        skill = str(raw_skill)
+        if not _SKILL_SLUG_RE.match(skill):
+            findings.append(
+                _make_finding(
+                    severity="ERROR",
+                    rule=f"{rule_prefix}-skill-binding-invalid-slug",
+                    path=manifest_rel,
+                    line=1,
+                    message=f"skill_bindings key '{skill}' is not a valid lowercase kebab-case skill slug.",
+                    fix="Use a slug matching ^[a-z][a-z0-9-]{0,63}$ with no slashes or '..'.",
+                )
+            )
+        else:
+            candidates: list[tuple[str, ...]] = []
+            if pack_dir is not None:
+                pack_rel = pack_dir.relative_to(core_dir).parts
+                candidates.append((*pack_rel, "skills", skill, "SKILL.md"))
+            candidates.append(("core", "skills", skill, "SKILL.md"))
+
+            found_valid = False
+            found_symlink = False
+            for parts in candidates:
+                if _path_has_symlink(core_dir, parts):
+                    found_symlink = True
+                    continue
+                target = core_dir.joinpath(*parts)
+                if target.is_file() and is_within_dir(target, core_dir.resolve()):
+                    found_valid = True
+                    break
+
+            if found_symlink and not found_valid:
+                findings.append(
+                    _make_finding(
+                        severity="ERROR",
+                        rule=f"{rule_prefix}-skill-binding-symlink",
+                        path=manifest_rel,
+                        line=1,
+                        message=f"skill_bindings entry '{skill}' resolves through a symlink.",
+                        fix=f"Replace symlinks under 'core/skills/{skill}/' with regular files and directories.",
+                    )
+                )
+            elif not found_valid:
+                expected_loc = (
+                    f"{pack_dir.relative_to(core_dir).as_posix()}/skills/{skill}/SKILL.md or core/skills/{skill}/SKILL.md"
+                    if pack_dir is not None
+                    else f"core/skills/{skill}/SKILL.md"
+                )
+                findings.append(
+                    _make_finding(
+                        severity="ERROR",
+                        rule=f"{rule_prefix}-skill-binding-missing-skill",
+                        path=manifest_rel,
+                        line=1,
+                        message=f"skill_bindings references missing skill '{skill}' (expected {expected_loc}).",
+                        fix=f"Create '{expected_loc}' or remove '{skill}' from skill_bindings in '{manifest_rel}'.",
+                    )
+                )
+
+        if not isinstance(raw_targets, list):
+            findings.append(
+                _make_finding(
+                    severity="ERROR",
+                    rule=f"{rule_prefix}-skill-binding-invalid",
+                    path=manifest_rel,
+                    line=1,
+                    message=f"skill_bindings['{skill}'] must be a list of agent slugs.",
+                    fix=f"Set skill_bindings['{skill}'] to a list of existing agent slugs.",
+                )
+            )
+            continue
+
+        for target_agent in raw_targets:
+            if not isinstance(target_agent, str) or not target_agent:
+                findings.append(
+                    _make_finding(
+                        severity="ERROR",
+                        rule=f"{rule_prefix}-skill-binding-invalid",
+                        path=manifest_rel,
+                        line=1,
+                        message=f"skill_bindings['{skill}'] contains an invalid non-string or empty agent slug.",
+                        fix="Use non-empty string agent slugs matching core/agents/*.md or packs/*/agents/*.md.",
+                    )
+                )
+                continue
+            if target_agent not in valid_agent_ids:
+                findings.append(
+                    _make_finding(
+                        severity="ERROR",
+                        rule=f"{rule_prefix}-skill-binding-unknown-agent",
+                        path=manifest_rel,
+                        line=1,
+                        message=(
+                            f"skill_bindings['{skill}'] targets unknown agent '{target_agent}' "
+                            "(not found in core/agents/*.md or packs/*/agents/*.md)."
+                        ),
+                        fix=f"Add '{target_agent}.md' or remove '{target_agent}' from skill_bindings['{skill}'].",
+                    )
+                )
+    return findings
+
+
+def _validate_indexed_skills(
+    existing_index: Any,
+    core_dir: Path,
+) -> list[dict[str, Any]]:
+    """Verify every indexed skill file path has no symlinks, no '..', no '__pycache__', and matching SHA-256."""
+    findings: list[dict[str, Any]] = []
+    if not isinstance(existing_index, dict) or "skills" not in existing_index:
+        return findings
+
+    skills = existing_index.get("skills")
+    if not isinstance(skills, list):
+        findings.append(
+            _make_finding(
+                severity="ERROR",
+                rule="index-invalid-skills",
+                path="index.json",
+                line=1,
+                message="index.json field 'skills' must be a list.",
+                fix="Regenerate index.json via './bin/pob-atoms build-index --core . --json'.",
+            )
+        )
+        return findings
+
+    core_resolved = core_dir.resolve()
+    for s_idx, skill_entry in enumerate(skills):
+        if not isinstance(skill_entry, dict):
+            findings.append(
+                _make_finding(
+                    severity="ERROR",
+                    rule="index-invalid-skills",
+                    path="index.json",
+                    line=1,
+                    message=f"index.json skills[{s_idx}] must be an object.",
+                    fix="Regenerate index.json via './bin/pob-atoms build-index --core . --json'.",
+                )
+            )
+            continue
+
+        files = skill_entry.get("files", [])
+        if not isinstance(files, list):
+            findings.append(
+                _make_finding(
+                    severity="ERROR",
+                    rule="index-invalid-skills",
+                    path="index.json",
+                    line=1,
+                    message=f"index.json skills[{s_idx}].files must be a list.",
+                    fix="Regenerate index.json via './bin/pob-atoms build-index --core . --json'.",
+                )
+            )
+            continue
+
+        for f_idx, file_entry in enumerate(files):
+            if not isinstance(file_entry, dict):
+                findings.append(
+                    _make_finding(
+                        severity="ERROR",
+                        rule="index-invalid-skills",
+                        path="index.json",
+                        line=1,
+                        message=f"index.json skills[{s_idx}].files[{f_idx}] must be an object.",
+                        fix="Regenerate index.json via './bin/pob-atoms build-index --core . --json'.",
+                    )
+                )
+                continue
+
+            rel_path = file_entry.get("path")
+            sha_val = file_entry.get("sha256")
+            if not isinstance(rel_path, str) or not rel_path or "\\" in rel_path or rel_path.startswith("/"):
+                findings.append(
+                    _make_finding(
+                        severity="ERROR",
+                        rule="index-skill-invalid-path",
+                        path="index.json",
+                        line=1,
+                        message=f"Invalid indexed skill file path: {rel_path!r}.",
+                        fix="Regenerate index.json with safe repo-relative POSIX paths.",
+                    )
+                )
+                continue
+
+            parts = PurePosixPath(rel_path).parts
+            if not parts or any(p in ("", ".", "..") for p in parts):
+                findings.append(
+                    _make_finding(
+                        severity="ERROR",
+                        rule="index-skill-invalid-path",
+                        path=rel_path,
+                        line=1,
+                        message=f"Indexed skill file path contains disallowed traversal segment: '{rel_path}'.",
+                        fix="Remove path traversal segments and regenerate index.json.",
+                    )
+                )
+                continue
+
+            if "__pycache__" in parts:
+                findings.append(
+                    _make_finding(
+                        severity="ERROR",
+                        rule="index-skill-pycache",
+                        path=rel_path,
+                        line=1,
+                        message=f"Indexed skill file path must not reference __pycache__: '{rel_path}'.",
+                        fix="Exclude __pycache__/ artifacts and regenerate index.json.",
+                    )
+                )
+                continue
+
+            sha_valid = isinstance(sha_val, str) and bool(_SHA256_HEX_RE.match(sha_val))
+            if not sha_valid:
+                findings.append(
+                    _make_finding(
+                        severity="ERROR",
+                        rule="index-skill-invalid-hash",
+                        path=rel_path,
+                        line=1,
+                        message=f"Indexed skill file '{rel_path}' has invalid sha256 value (expected 64 lowercase hex chars).",
+                        fix="Regenerate index.json via './bin/pob-atoms build-index --core . --json'.",
+                    )
+                )
+
+            if _path_has_symlink(core_dir, parts):
+                findings.append(
+                    _make_finding(
+                        severity="ERROR",
+                        rule="index-skill-symlink",
+                        path=rel_path,
+                        line=1,
+                        message=f"Indexed skill file path traverses or targets a symlink: '{rel_path}'.",
+                        fix="Replace symlinks with regular files inside the repository and regenerate index.json.",
+                    )
+                )
+                continue
+
+            abs_target = core_dir.joinpath(*parts)
+            if not is_within_dir(abs_target, core_resolved):
+                findings.append(
+                    _make_finding(
+                        severity="ERROR",
+                        rule="index-skill-invalid-path",
+                        path=rel_path,
+                        line=1,
+                        message=f"Indexed skill file path escapes repository root: '{rel_path}'.",
+                        fix="Keep all indexed skill files strictly inside the repository.",
+                    )
+                )
+                continue
+
+            if not abs_target.is_file():
+                findings.append(
+                    _make_finding(
+                        severity="ERROR",
+                        rule="index-skill-file-missing",
+                        path=rel_path,
+                        line=1,
+                        message=f"Indexed skill file does not exist on disk: '{rel_path}'.",
+                        fix="Restore the missing file or regenerate index.json.",
+                    )
+                )
+                continue
+
+            if sha_valid:
+                disk_sha = hashlib.sha256(abs_target.read_bytes()).hexdigest()
+                if disk_sha != sha_val:
+                    findings.append(
+                        _make_finding(
+                            severity="ERROR",
+                            rule="index-skill-hash-mismatch",
+                            path=rel_path,
+                            line=1,
+                            message=(
+                                f"Indexed skill file '{rel_path}' sha256 mismatch "
+                                f"(index={sha_val[:16]}..., disk={disk_sha[:16]}...)."
+                            ),
+                            fix="Regenerate index.json via './bin/pob-atoms build-index --core . --json'.",
+                        )
+                    )
+
+    return findings
+
+
 def _validate_packs_and_manifests(
     core_dir: Path,
     core_agent_ids: set[str],
+    pack_agent_ids: set[str] | None = None,
 ) -> list[dict[str, Any]]:
     findings: list[dict[str, Any]] = []
     packs_dir = core_dir / "packs"
+    all_pack_agents: set[str] = set(pack_agent_ids or set())
 
     if packs_dir.is_dir() and not packs_dir.is_symlink():
         for pack_dir in sorted(p for p in packs_dir.iterdir() if p.is_dir() and not p.is_symlink()):
@@ -1207,6 +1528,8 @@ def _validate_packs_and_manifests(
                         )
                     )
 
+            all_pack_agents.update(disk_agents)
+
             findings.extend(
                 _validate_orthogonal_pairs(
                     raw.get("orthogonal_pairs"),
@@ -1215,6 +1538,17 @@ def _validate_packs_and_manifests(
                     rule_prefix="pack",
                 )
             )
+            if "skill_bindings" in raw:
+                findings.extend(
+                    _validate_skill_bindings(
+                        raw.get("skill_bindings"),
+                        core_dir=core_dir,
+                        valid_agent_ids=disk_agents | core_agent_ids,
+                        manifest_rel=rel_pack,
+                        rule_prefix="pack",
+                        pack_dir=pack_dir,
+                    )
+                )
 
     core_manifest = core_dir / "core" / "manifest.json"
     if core_manifest.is_file() and not core_manifest.is_symlink():
@@ -1260,11 +1594,23 @@ def _validate_packs_and_manifests(
                     rule_prefix="core",
                 )
             )
+            if "skill_bindings" in cm:
+                findings.extend(
+                    _validate_skill_bindings(
+                        cm.get("skill_bindings"),
+                        core_dir=core_dir,
+                        valid_agent_ids=core_agent_ids | all_pack_agents,
+                        manifest_rel=rel_cm,
+                        rule_prefix="core",
+                        pack_dir=None,
+                    )
+                )
 
     index_path = core_dir / "index.json"
     if index_path.is_file() and not index_path.is_symlink():
         try:
             existing_index = json.loads(index_path.read_text(encoding="utf-8"))
+            findings.extend(_validate_indexed_skills(existing_index, core_dir))
             expected_index = compute_repo_index(core_dir)
             if existing_index != expected_index:
                 findings.append(
@@ -1555,7 +1901,14 @@ def run_check(
                 )
 
     core_only_ids = {abs_path.stem for _rel, abs_path, src in core_agents if src == "core"}
-    findings.extend(_validate_packs_and_manifests(core_dir, core_agent_ids=core_only_ids))
+    pack_only_ids = {abs_path.stem for _rel, abs_path, src in core_agents if src.startswith("pack:")}
+    findings.extend(
+        _validate_packs_and_manifests(
+            core_dir,
+            core_agent_ids=core_only_ids,
+            pack_agent_ids=pack_only_ids,
+        )
+    )
 
     known_agent_ids: set[str] = set()
     for meta in ag_report.agents:

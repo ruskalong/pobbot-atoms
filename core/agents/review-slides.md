@@ -40,7 +40,7 @@ Match the user's language (reply in Chinese when addressed in Chinese).
 2. **Layout, Overlap & Pagination (`P0/P1`)**:
    - Detect text overlap, clipped/truncated sentences, edge crowding, large blank voids inside cards or slide bottoms, misaligned columns/cards, and missing, skipped, or duplicated page numbers.
 3. **CJK Typography & Font Integrity (`P1`, `P0` if unreadable)**:
-   - Detect `<= 2`-char Chinese orphan lines (`"孤行"`) on headings/bullets/cards, broken line wraps, and missing CJK fonts or tofu/garbled glyphs.
+   - Detect `<= 2`-char CJK orphan lines (widows/orphans) on headings/bullets/cards, broken line wraps, and missing CJK fonts or tofu/garbled glyphs.
 4. **Visual Assets & Icon Fallback Audit (`P0/P1`)**:
    - Inspect transparent PNGs/charts for white corner seams against tinted/rounded cards, jagged aliasing, low-DPI blur, and overlapping chart axes/data labels.
    - Verify BOTH full XML and rendered pixels have **0** `setting.svg` gear-icon silent fallbacks (e.g., broken `caution`/`attention`/`info` icons).

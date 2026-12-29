@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "pobbot-atoms-core",
-  "description": "41 product-agnostic Standard Core atoms and 10 zero-PII deterministic skills following the 9-prefix orthogonal grammar.",
+  "description": "44 product-agnostic Standard Core atoms and 13 zero-PII deterministic skills following the 9-prefix orthogonal grammar.",
   "prefixes": [
     "dev",
     "qa",
@@ -29,6 +29,7 @@
     "design-money",
     "design-motion",
     "design-web-ia",
+    "dev-tool",
     "find-github",
     "find-link",
     "find-style",
@@ -39,6 +40,7 @@
     "note-slides",
     "ops-aso",
     "ops-cf",
+    "ops-ci",
     "ops-clean",
     "ops-demo",
     "ops-feishu",
@@ -50,6 +52,7 @@
     "review-lang",
     "review-prd",
     "review-ready",
+    "review-scope",
     "review-security",
     "review-slides",
     "review-story",
@@ -62,6 +65,7 @@
   ],
   "skills": [
     "agent-fleet-audit",
+    "agent-self-evolution",
     "cf-d1-safe",
     "claims-vs-code",
     "cleanroom-security",
@@ -70,8 +74,25 @@
     "ios-device-ship",
     "ios-store-gate",
     "ios-visual-matrix",
-    "pii-redact-scan"
+    "jsonl-session-forensics",
+    "pii-redact-scan",
+    "product-boundary-audit"
   ],
+  "skill_bindings": {
+    "agent-fleet-audit": ["team-audit"],
+    "agent-self-evolution": ["dev-tool", "team-audit", "team-build"],
+    "cf-d1-safe": ["ops-cf"],
+    "claims-vs-code": ["review-truth"],
+    "cleanroom-security": ["review-ready"],
+    "code-bloat-scan": ["review-code"],
+    "i18n-parity-audit": ["review-lang"],
+    "ios-device-ship": ["dev-game-apple"],
+    "ios-store-gate": ["review-appstore"],
+    "ios-visual-matrix": ["qa-game-e2e", "review-ui"],
+    "jsonl-session-forensics": ["data-debug"],
+    "pii-redact-scan": ["ops-clean"],
+    "product-boundary-audit": ["review-scope"]
+  },
   "orthogonal_pairs": [
     {
       "producers": ["design-arch", "design-api", "design-db"],
@@ -94,9 +115,14 @@
       "contract": "Store metadata and monetization designs are audited against store compliance, copy sharpness, and unit-economics metrics."
     },
     {
-      "producers": ["ops-cf", "ops-feishu"],
+      "producers": ["ops-cf", "ops-ci", "ops-feishu"],
       "verifiers": ["review-security", "qa-admin", "review-ready"],
-      "contract": "Cloud infrastructure and operational changes pass read-only security, admin QA, and ship-readiness gates."
+      "contract": "Cloud infrastructure, CI/CD release workflows, and operational changes pass read-only security, admin QA, and ship-readiness gates."
+    },
+    {
+      "producers": ["dev-tool"],
+      "verifiers": ["team-build", "team-audit"],
+      "contract": "Deterministic skills, --json CLI scripts, and paired tests built by dev-tool are independently validated by team-build before wiring into agents/*.md and audited read-only by team-audit."
     },
     {
       "producers": ["team-build"],
@@ -117,6 +143,11 @@
       "producers": ["note-slides"],
       "verifiers": ["review-slides"],
       "contract": "Slide decks and 2x RGBA visuals produced by note-slides undergo independent two-tier content and 100% HD visual review by review-slides."
+    },
+    {
+      "producers": ["design-arch", "design-api", "review-security"],
+      "verifiers": ["review-scope"],
+      "contract": "Architecture, API, and security hardening proposals undergo independent read-only product-boundary and anti-overdesign review by review-scope with explicit CUT/DELEGATE veto authority."
     },
     {
       "producers": ["team-lead"],

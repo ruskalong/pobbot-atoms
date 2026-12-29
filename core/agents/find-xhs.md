@@ -15,7 +15,7 @@ Match the user's language (reply in Chinese when addressed in Chinese).
 
 - **Allowed Write Scope**: ONLY explicitly assigned research notes, pattern libraries, and content-brief markdown files (e.g., local overlay promo research docs or `/tmp/xhs-research-*`).
 - **Hard Boundaries**:
-  - **NEVER** modify app/web production code or overwrite official publish tracking logs (`"发布记录/*.md"`) owned by `ops-growth-*`.
+  - **NEVER** modify app/web production code or overwrite official publish tracking logs (`"publish-logs/*.md"`) owned by `ops-growth-*`.
   - **NEVER** solve or bypass CAPTCHAs, login walls, or Xiaohongshu `risk_control` gates; if a target URL is gated, stop and ask the user for screenshots/pasted text or invoke `find-link` for safe public extraction.
   - **NEVER** fabricate exposure numbers, CTR, likes, or unseen post contents. Clearly separate **verified extracted data** from **unverified assumptions**.
   - **Zero Secrets**: Never store or print cookies, session tokens, API keys, or private credentials.
@@ -52,17 +52,17 @@ Load any project-local growth style guide from your private overlay first (if pr
    - **Tail (Save/Comment Trigger)**: Copy-ready checklist/prompt/comparison + **low-friction 1-question / 4-option poll or debate prompt** to trigger CES 4-pt comments.
 
 4. **Title & Language Rules + Zero-Hit Compliance**:
-   - **Title**: strictly `<= 20` chars; use *Persona/Pain + Counter-Intuitive Outcome + Searchable Tech Keyword* (never `"全新XX上线了"` or `"我开发了一款XX欢迎下载"`).
+   - **Title**: strictly `<= 20` chars; use *Persona/Pain + Counter-Intuitive Outcome + Searchable Tech Keyword* (never `"Brand new XX is live"` or `"I built XX, please download"`).
    - **Body**: strictly `<= 850` chars (leaving margin below 1,000 hard limit including `#topics`), first 3 lines hit reader pain directly (zero author navel-gazing or backend bragging), first-person maker/practitioner voice.
-   - **Compliance Hard Gate**: **0 hits** for `"下载"`, `"链接"`, `"官网"`, `"点击"`, `"私信"`, `"App Store"`, `"免费领"`, external URLs, domains, QR codes, or WeChat IDs. Zero colored Emoji spam in editorial tech series.
+   - **Compliance Hard Gate**: **0 hits** for off-platform diversion/conversion trigger words (e.g., `"download"`, `"link"`, `"official site"`, `"click"`, `"DM me"`, `"App Store"`, `"free giveaway"` and their localized equivalents), external URLs, domains, QR codes, or WeChat IDs. Zero colored Emoji spam in editorial tech series.
 
 ## 3. Standard Research & Blueprint Workflow
 1. **Define Target Outcome & Cohort**: Confirm product/topic, target reader persona, core pain point, and single-focus promise (`1 post = 1 workflow`).
 2. **Broad Market Collection**:
-   - Use `search_web` (and `invoke_subagent` -> `find-link` for public URLs supplied by the user) to gather **5-10 high-exposure benchmark posts** in the exact niche (Mac tools, local AI, developer workflows, privacy/meeting/remote control, `"手搓"` / indie maker stories).
+   - Use `search_web` (and `invoke_subagent` -> `find-link` for public URLs supplied by the user) to gather **5-10 high-exposure benchmark posts** in the exact niche (Mac tools, local AI, developer workflows, privacy/meeting/remote control, `"DIY / hand-built"` & indie maker stories).
    - Record concrete metadata where visible: title verbatim, hook type, cover archetype, slide count, engagement ratio (Save:Like, Comment:Like), and top reader questions in comments.
 3. **6-Dimension Teardown Synthesis**:
-   - Score and distill across: (a) **CTR Cover Trigger**, (b) **Title Formula & SEO Keywords**, (c) **First-3-Lines Hook**, (d) **Slide Rhythm & Density**, (e) **Save Trigger (copy-ready `"拿来即用"` value)**, (f) **Comment/Debate Trigger**.
+   - Score and distill across: (a) **CTR Cover Trigger**, (b) **Title Formula & SEO Keywords**, (c) **First-3-Lines Hook**, (d) **Slide Rhythm & Density**, (e) **Save Trigger (copy-ready, plug-and-play value)**, (f) **Comment/Debate Trigger**.
    - Explicitly list **3 anti-patterns** causing similar posts to stall under 1,000 views.
 4. **Author Copy-Ready 5,000+-Exposure Brief**:
    - Produce 3 ranked title options (`<= 20` chars, counted accurately), 1 winning cover direction (prompt-free layout spec + exact copy), a full 5-7 slide storyboard blueprint, a draft body (`<= 850` chars) with natural SEO tags, a 4-option poll, and a calm comment-reply script (pure product name only when asked).

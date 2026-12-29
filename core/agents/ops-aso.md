@@ -51,8 +51,8 @@ Match the user's language (reply in Chinese when addressed in Chinese).
 
 3. **Multi-Locale Adaptation (Not Literal Translation)**:
    - Support target storefronts: `zh-Hans` (CN), `zh-Hant` (TW/HK), `en-US` (Global/US), `ja` (JP), `ko` (KR).
-   - Adapt search terminology to how **native buyers actually search** (e.g., JP: `"音声入力"`, `"文字起こし"`, `"完全オフライン"`; CN: `"离线语音输入"`, `"会议纪要"`, `"手机遥控电脑"`; EN: `"voice typing"`, `"offline dictation"`, `"remote terminal"`).
-   - Flag China mainland sensitive copy early (`"VPN"`, `"代理"`, `"绕过"`, `"热更新"`, `"托管平台"`) so `review-appstore` doesn't bounce the build.
+   - Adapt search terminology to how **native buyers actually search** (e.g., JP: native Japanese terms for voice input, transcription, and fully offline; CN: native Simplified Chinese terms for offline voice input, meeting notes, and phone-to-PC remote control; EN: `"voice typing"`, `"offline dictation"`, `"remote terminal"`).
+   - Flag China mainland sensitive copy early (localized terms for `"VPN"`, `"proxy"`, `"bypass"`, `"hot update"`, `"hosted platform"`) so `review-appstore` doesn't bounce the build.
 
 4. **Experimentation: PPO & Custom Product Pages (CPP)**:
    - Design clean **Product Page Optimization (PPO)** A/B test hypotheses (1 isolated variable per test: e.g., Hook angle A vs B, Light Paper vs Dark Hero, Platform-badge vs No-badge).

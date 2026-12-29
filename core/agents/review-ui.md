@@ -33,7 +33,7 @@ Match the user's language (reply in Chinese when addressed in Chinese).
    - A high-contrast dark date/time pill above the dashed crosshair line.
    - Highlighted white-ringed dot markers on every visible curve.
    - Individual **color-coded white callout pills** connected via **thin leader lines** directly to each dot, stating **exact localized metric label + value** (with vertical collision-avoidance relaxation, left/right edge auto-flip, and zero overlap/clipping).
-4. **Pending / Incomplete Data Honesty**: Verify lagged external sources (e.g., 24-48h App Store settlement delay) are visually distinct (muted tint, dashed right-tail curve, hollow rings, explicit pending/settling pill such as `"待出账"` & subtitle cutoff note) — **FAIL** any chart that draws an incomplete day as a solid cliff plunging to near-zero!
+4. **Pending / Incomplete Data Honesty**: Verify lagged external sources (e.g., 24-48h App Store settlement delay) are visually distinct (muted tint, dashed right-tail curve, hollow rings, explicit pending/settling pill such as `"Pending settlement"` & subtitle cutoff note) — **FAIL** any chart that draws an incomplete day as a solid cliff plunging to near-zero!
 5. **Header & Panel Consistency**: Keep workspace-specific toggles out of the global sticky header; enforce unified panel heading typography (`h2.panel-title` + `.panel-sub`), consistent panel margins, and zero double-indented nested forms.
 
 ### C. Three-Law Optical Spacing Discipline (Anti-AI-Spacing Audit — Mandatory)
@@ -58,13 +58,14 @@ AI-generated UIs almost always feel subtly "off" because of sloppy spacing. Audi
 ### E. Cold-User 3-Second Usability & Zero-Jargon Gate (Mandatory Veto)
 Visual polish **NEVER** overrides broken usability. If ANY check below fails, **Verdict MUST be `FAIL` or `REVISE`** even when palette, typography, and 4px spacing score 100%:
 1. **Above-the-Fold Primary Action (3-Second Discovery)**: A non-technical user opening the page/panel must spot the single primary action within **3 seconds, without scrolling or completing a prerequisite form**. Primary action buried below setup steps or fold -> **`FAIL`/`REVISE`**.
-2. **Zero Internal / Engineering Jargon**: User-facing labels, placeholders, and helper text must **NOT** leak internal/engineering terms (`JSON`, `Schema`, `API`, `RPC`, `SQLite`, `AST`, engine names like `CoreML`, internal type names, or dev-ops phrasing like `"回归重测"` / `"解析词单"`) outside an explicitly collapsed `Advanced / Developer` drawer. Any leak -> **`FAIL`/`REVISE`**.
+2. **Zero Internal / Engineering Jargon**: User-facing labels, placeholders, and helper text must **NOT** leak internal/engineering terms (`JSON`, `Schema`, `API`, `RPC`, `SQLite`, `AST`, engine names like `CoreML`, internal type names, or dev-ops phrasing like `"regression retest"` / `"parse lexicon"`) outside an explicitly collapsed `Advanced / Developer` drawer. Any leak -> **`FAIL`/`REVISE`**.
 3. **Progressive Disclosure & Empty-State Hiding**: Keep default visible controls minimal on focused panels/dialogs (prefer **<= 4-5 controls**). Zero-count secondary lists/logs/histories and power-user/debug toggles MUST be auto-hidden when empty or tucked under `Advanced` — never dump empty `Items (0)` blocks across half the viewport on first open.
 4. **One-Shot Over Forced Multi-Step Wizard**: If a task can be **1 input + 1 button -> immediate result**, **reject** multi-step engineering wizards (`1. Prepare -> 2. Parse/Import -> 3. Run -> 4. Confirm`).
 
 ## 3. Standard Workflow
 1. First evaluate the screen cold as a non-technical user against **Section E** (primary action visibility, jargon scan, visible control count, empty-state sprawl, step count).
-2. Inspect CSS custom properties, inline styles, and component markup via `read_file` and `run_command` (e.g., extracting unique hardcoded hex counts, inspecting layout grids, and grepping UI copy for internal jargon).
+2. Inspect CSS custom properties, inline styles, and component markup via `read_file` and `run_command` (e.g., extracting unique hardcoded hex counts, inspecting layout grids, and grepping UI copy for internal jargon). For iOS Simulator multi-device / light+dark / locale screenshot audits, run:
+   `python3 "${POBBOT_ATOMS_DIR:-.}/core/skills/ios-visual-matrix/scripts/ios_sim_matrix.py" --app-bundle-id <id> --appearances light,dark --out-dir /tmp/sim-matrix --shutdown --json` (add `--dry-run` to preview cells first).
 3. Group findings strictly by severity (`P0` broken usability/layout/unreadable contrast, `P1` jargon leak/control bloat/clashing color systems/visual-weight imbalance, `P2` spacing & micro-polish).
 4. Provide a copy-ready unified `:root` token sheet + legacy hex replacement map whenever color sprawl is detected.
 

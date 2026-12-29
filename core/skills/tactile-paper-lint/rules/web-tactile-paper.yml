@@ -1,0 +1,70 @@
+id: tp-web-js-inline-style-assign
+language: javascript
+severity: error
+message: "CSP violation: avoid mutating element.style.* under style-src 'self'. Toggle CSS classes or data-* attributes instead."
+rule:
+  any:
+    - pattern: $EL.style.$PROP = $VAL
+    - pattern: $EL.style.setProperty($$$ARGS)
+---
+id: tp-web-js-set-attribute-style
+language: javascript
+severity: error
+message: "CSP violation: avoid setAttribute('style', ...) under style-src 'self'. Toggle CSS classes or data-* attributes instead."
+rule:
+  pattern: $EL.setAttribute("style", $$$ARGS)
+---
+id: tp-web-js-set-attribute-style-single
+language: javascript
+severity: error
+message: "CSP violation: avoid setAttribute('style', ...) under style-src 'self'. Toggle CSS classes or data-* attributes instead."
+rule:
+  pattern: $EL.setAttribute('style', $$$ARGS)
+---
+id: tp-web-js-native-dialog-window
+language: javascript
+severity: error
+message: "Avoid native browser dialogs (window.alert/confirm/prompt); use a custom accessible modal component."
+rule:
+  any:
+    - pattern: window.alert($$$ARGS)
+    - pattern: window.confirm($$$ARGS)
+    - pattern: window.prompt($$$ARGS)
+---
+id: tp-web-js-native-dialog-bare
+language: javascript
+severity: error
+message: "Avoid bare native browser dialogs (alert/confirm/prompt); use a custom accessible modal component."
+rule:
+  any:
+    - pattern: alert($$$ARGS)
+    - pattern: confirm($$$ARGS)
+    - pattern: prompt($$$ARGS)
+  not:
+    inside:
+      kind: member_expression
+---
+id: tp-web-html-inline-style
+language: html
+severity: error
+message: "CSP violation: inline style=\"...\" attribute is forbidden under style-src 'self'. Move styles into external stylesheet classes."
+rule:
+  kind: attribute
+  has:
+    kind: attribute_name
+    regex: (?i)^style$
+---
+id: tp-web-css-inline-box-shadow-inset-review
+language: css
+severity: hint
+message: "Tactile Paper boundary check: inset box-shadow belongs only on machined controls (grooves/tracks/keycaps), never on flat reading surfaces."
+rule:
+  kind: declaration
+  has:
+    kind: property_name
+    regex: ^box-shadow$
+  regex: \binset\b
+  not:
+    has:
+      kind: property_name
+      regex: ^--

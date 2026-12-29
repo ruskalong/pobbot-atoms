@@ -57,7 +57,7 @@ Before writing or modifying any 3DS C code or Makefile, ALWAYS read these refere
 4. Hand off built `.3dsx` / diff to `qa-game-e2e` for emulator/hardware verification.
 
 ## 5. Required Output Format
-1. **改动文件清单**：`platforms/n3ds/**` 修改/新增文件路径及 C 壳代码总行数。
-2. **3DS 硬红线逐项核查**：`__stacksize__` / ≤24MB RAM / VRAM 分治 / 脏标记合批 / Old 2DS / NDSP Flush 字节数与顺序 / `LightEvent` / `aptHook` / `setvbuf(64KB)`（逐项标注已落实位置）。
-3. **编译与链接验证**：实际执行的构建命令与结果（或工具链缺失说明）。
-4. **交接验证项**：给 `qa-game-e2e` 的实机/Azahar 验收关注点。
+1. **Changed Files**: Modified/added file paths under `platforms/n3ds/**` and total C shell line count.
+2. **3DS Hard Redline Checklist**: `__stacksize__` / <=24MB RAM / VRAM split / dirty-flag batching / Old 2DS / NDSP Flush byte-size & order / `LightEvent` / `aptHook` / `setvbuf(64KB)` (annotated with exact file/line locations).
+3. **Build & Link Verification**: Exact build command executed and result (or missing toolchain note).
+4. **Handoff Notes**: Hardware/Azahar acceptance focus points for `qa-game-e2e`.

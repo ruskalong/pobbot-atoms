@@ -1,0 +1,5 @@
+# ast-grep configuration for Tactile Paper UI linting
+# Run read-only:
+#   ast-grep scan -c sgconfig.yml <path>
+ruleDirs:
+  - rules

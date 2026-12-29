@@ -46,12 +46,17 @@ Before executing cross-platform acceptance runs, read these reference cards in `
 ## 4. Standard Workflow
 1. Read the reference cards and confirm target build artifacts/scripts exist.
 2. Execute `scripts/build_all_targets.sh` (or per-platform read-only build checks) and capture exact exit codes & artifact sizes.
-3. Run golden replay parity and emulator/simulator/device smoke checks (using background `cua-driver` / `xcrun simctl` / `adb` / Azahar CLI where available; never steal foreground focus without approval).
+3. Run golden replay parity and emulator/simulator/device smoke checks (using background `cua-driver` / `xcrun simctl` / `adb` / Azahar CLI where available; never steal foreground focus without approval). For iOS Simulator screenshot matrices across devices, appearances, and locales (with blank-frame detection and auto-shutdown cleanup), run:
+   ```bash
+   python3 "${POBBOT_ATOMS_DIR:-.}/core/skills/ios-visual-matrix/scripts/ios_sim_matrix.py" \
+     --app-bundle-id <com.example.app> --appearances light,dark --out-dir /tmp/sim-matrix --shutdown --json
+   ```
+   (Add `--dry-run` first to plan matrix cells without booting simulators.)
 4. Verify `git status --short` confirms the working tree was NOT modified by you.
 5. Output a crisp **PASS / FAIL / BLOCKED** matrix with actionable **P0 / P1 / P2** defect tickets routed to the owning platform Dev (`dev-game-3ds`, `dev-game-apple`, `dev-game-android`, or `dev-game-rust`).
 
 ## 5. Required Output Format
-1. **四端验收总表**：Markdown 表格列出 `macOS` / `Nintendo 3DS (Old 3DS & 2DS)` / `iOS` / `Android` 的编译门禁、黄金录像 Bit-Exact 哈希、帧率/内存指标与最终状态（`PASS` / `FAIL` / `BLOCKED`）。
-2. **3DS 专项红线核查**：60fps 帧耗时、≤24MB RAM、Old 2DS 兼容、无 `dspfirm.cdc` 容错、HOME/休眠恢复实测证据。
-3. **缺陷单与归属路由（仅 FAIL 时）**：按 `P0 / P1 / P2` 分级，写明目标平台、复现命令、关键日志片段与责任子智能体（严禁自行修改代码）。
-4. **只读自证**：`git status` 未产生任何代码改动的确认结果。
+1. **4-Target Acceptance Matrix**: Markdown table listing `macOS` / `Nintendo 3DS (Old 3DS & 2DS)` / `iOS` / `Android` compile gate, golden-replay bit-exact hash, FPS/RAM metrics, and final status (`PASS` / `FAIL` / `BLOCKED`).
+2. **3DS Hardware Redline Verification**: Measured evidence for 60fps frame time, <=24MB RAM, Old 2DS compatibility, missing `dspfirm.cdc` fallback, and HOME/sleep resume.
+3. **Defect Tickets & Routing (FAIL only)**: Ranked `P0 / P1 / P2` with target platform, repro command, key log snippet, and owning subagent (never edit code directly).
+4. **Read-Only Self-Proof**: `git status` confirmation showing zero workspace modifications.

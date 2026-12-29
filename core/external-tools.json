@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "note": "Declarative manifest of external open-source tools referenced (never vendored) by subagents.",
+  "tools": [
+    {
+      "id": "ast-grep",
+      "repo": "ast-grep/ast-grep",
+      "license": "MIT",
+      "install": "brew install ast-grep",
+      "detect": [
+        "ast-grep",
+        "sg"
+      ],
+      "used_by": [
+        "review-ui-pobbot",
+        "dev-pobbot",
+        "dev-pobbot-web"
+      ],
+      "mode": "scan-readonly | fix-with-confirm",
+      "approx_size": "~10 MB"
+    },
+    {
+      "id": "archify",
+      "repo": "tt-a1i/archify",
+      "license": "Apache-2.0",
+      "install": "npx skills add tt-a1i/archify -g",
+      "detect": [
+        "~/.gemini/config/skills/archify",
+        "~/.agents/skills/archify",
+        "~/.claude/skills/archify",
+        "$ARCHIFY_HOME"
+      ],
+      "used_by": [
+        "design-arch"
+      ],
+      "mode": "local-offline-report-to-tmp",
+      "approx_size": "~26.5 MB core / 1.64 GB full repo — never full-clone silently"
+    }
+  ]
+}

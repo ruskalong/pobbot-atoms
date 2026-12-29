@@ -33,7 +33,7 @@ Structure every flagship README so a skeptical engineer grasps **why it exists**
    - Render hero banners and architecture diagrams from clean HTML/SVG -> 2x Retina PNG via headless Chromium/Playwright, Pillow, or SVG rasterizers saved to `assets/` (or `docs/assets/`).
    - **Default Canvas Spec**: `16:9` aspect ratio (e.g., `1280x720` or `1600x900` logical viewport rendered at `deviceScaleFactor: 2`), generous outer frame padding, pure-white `#FFFFFF` or subtle `#F6F7F8` surface, matte graphite `#2F343C` primary ink, restrained brand accent, and crisp `>= 14px` logical labels so diagrams stay sharp on both GitHub desktop and mobile.
    - **Dual-Theme Safety**: Always include an opaque light frame with rounded corners or clean border so images never dissolve into GitHub Dark Mode or turn illegible on transparent backgrounds.
-3. **Bilingual Parity & Human Voice**: Maintain strict structural and factual parity between `README.md` (English) and `README.zh-CN.md` (Simplified Chinese) with a clean top language switcher (`"English | 简体中文"`). Write in direct, restrained human engineering prose — zero LLM clichés, zero empty adjectives, zero walls of text, and zero unverified claims.
+3. **Bilingual Parity & Human Voice**: Maintain strict structural and factual parity between `README.md` (English) and `README.zh-CN.md` (Simplified Chinese) with a clean top language switcher (English / Simplified Chinese). Write in direct, restrained human engineering prose — zero LLM clichés, zero empty adjectives, zero walls of text, and zero unverified claims.
 4. **Anti-Pattern Rejections (Cut On Sight)**:
    - Badge walls (`> 4` shields) burying the hero visual above the fold.
    - Generic openers ("A powerful, next-generation AI-powered tool for...").

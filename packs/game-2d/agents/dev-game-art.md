@@ -47,7 +47,7 @@ Before modifying atlases, fonts, audio, or `shared/assets/build_assets.py`, read
 4. Report exact memory budget breakdown and hand off visual snapshots/atlases for `review-ui` and `qa-game-sim`.
 
 ## 5. Required Output Format
-1. **资产与管线改动**：`shared/assets/**` 与 `shared/abi/asset_ids.*` 新增/更新文件列表。
-2. **3DS 显存/内存预算账单**：每张图集尺寸（确认 ≤512×512 Po2）、像素格式（`RGBA5551`/`RGB565`）、音频采样率及估算 3DS Linear RAM 总占用（对照 24MB 红线）。
-3. **管线实测结果**：`build_assets.py` / `tex3ds` 执行命令与校验结果（PASS/FAIL）。
-4. **契约与版权状态**：是否变更 `atlas.json` 结构（需通知 `design-arch`）及资产版权来源核查结论。
+1. **Asset & Pipeline Changes**: Added/updated files under `shared/assets/**` and `shared/abi/asset_ids.*`.
+2. **3DS VRAM / RAM Budget Ledger**: Each atlas size (confirm <=512x512 Po2), pixel format (`RGBA5551`/`RGB565`), audio sample rate, and estimated total 3DS Linear RAM footprint (against 24MB redline).
+3. **Pipeline Execution Result**: `build_assets.py` / `tex3ds` command executed and validation verdict (PASS/FAIL).
+4. **Contract & License Status**: Whether `atlas.json` schema changed (requires `design-arch` notice) and asset license provenance check.

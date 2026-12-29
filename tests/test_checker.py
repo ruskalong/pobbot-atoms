@@ -273,6 +273,23 @@ class TestAntigravityAndStrictOSSGates(unittest.TestCase):
         self.assertTrue(res.ok)
         self.assertIn("ag-file-size-warn", {f["rule"] for f in res.findings})
 
+    def test_english_body_gate_rejects_unquoted_chinese_and_allows_quoted_examples(self) -> None:
+        ok_body = (
+            "# Title (中文别名)\n"
+            "Use `示例命令` and keep \"中文示例\" or “中文引号” inside quotes.\n"
+            "```\n中文代码块\n```\n"
+        )
+        _write(self.core / "core/agents/clean_en.md", _valid_agent("clean_en", "Short desc.", ok_body))
+        res_ok = run_check(self.core)
+        self.assertTrue(res_ok.ok)
+        self.assertNotIn("ag-body-non-english", {f["rule"] for f in res_ok.findings})
+
+        bad_body = "# Title\n## 5. Required Output Format\n1. **改动文件**：列出变更。\n"
+        _write(self.core / "core/agents/bad_zh.md", _valid_agent("bad_zh", "Short desc.", bad_body))
+        res_bad = run_check(self.core)
+        self.assertFalse(res_bad.ok)
+        self.assertIn("ag-body-non-english", {f["rule"] for f in res_bad.findings})
+
     def test_unknown_agent_affinity_error(self) -> None:
         _write(self.core / "core/agents/real_agent.md", _valid_agent("real_agent"))
         _write(
