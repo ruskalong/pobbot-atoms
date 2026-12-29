@@ -353,7 +353,7 @@ def compute_repo_index(repo_root: Path) -> dict[str, Any]:
             atoms.append(
                 {
                     "slug": slug,
-                    "prefix": _extract_prefix(slug),
+                    "prefix": (meta.prefix if meta and meta.prefix else _extract_prefix(slug)),
                     "layer": "core",
                     "pack": None,
                     "read_only": meta.read_only if meta else True,
@@ -417,7 +417,7 @@ def compute_repo_index(repo_root: Path) -> dict[str, Any]:
                     atoms.append(
                         {
                             "slug": slug,
-                            "prefix": _extract_prefix(slug),
+                            "prefix": (meta.prefix if meta and meta.prefix else _extract_prefix(slug)),
                             "layer": "pack",
                             "pack": pack_name,
                             "read_only": meta.read_only if meta else True,

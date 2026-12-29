@@ -1,0 +1,619 @@
+{
+  "version": 3,
+  "categories": {
+    "dev": { "zh": "研发", "en": "Dev" },
+    "qa": { "zh": "测试", "en": "QA" },
+    "review": { "zh": "审校", "en": "Review" },
+    "design": { "zh": "设计", "en": "Design" },
+    "data": { "zh": "数据", "en": "Data" },
+    "find": { "zh": "调研", "en": "Research" },
+    "note": { "zh": "写作", "en": "Writing" },
+    "ppt": { "zh": "PPT", "en": "PPT" },
+    "ops": { "zh": "运维", "en": "Ops" },
+    "team": { "zh": "治理", "en": "Team" }
+  },
+  "packs": {
+    "game-2d": {
+      "zh": {
+        "title": "2D 游戏工坊",
+        "summary": "基于单一固定点 Rust 内核，跨 macOS / iOS、Android 与 Nintendo 3DS 交付确定性 2D 游戏的 9 人专职包。"
+      },
+      "en": {
+        "title": "2D Game Factory",
+        "summary": "A 9-subagent pack for shipping deterministic 2D games across macOS / iOS, Android, and Nintendo 3DS from one fixed-point Rust core."
+      }
+    },
+    "industry-research": {
+      "zh": {
+        "title": "行业深度研究",
+        "summary": "面向行业研究员、分析师与战略负责人的零代码投研包，覆盖事实搜集、量化建模、空头质询与报告成文。"
+      },
+      "en": {
+        "title": "Industry Research",
+        "summary": "A zero-code research pack for analysts and strategy leads covering fact sourcing, financial modeling, bear review, and memo writing."
+      }
+    }
+  },
+  "atoms": {
+    "pob-main": {
+      "zh": {
+        "title": "PobBot 总控",
+        "summary": "自动拆解任务并调度合适的专业智能体协同完成。"
+      },
+      "en": {
+        "title": "PobBot Orchestrator",
+        "summary": "Breaks down goals and delegates to the right specialist subagents automatically."
+      }
+    },
+    "data-ab": {
+      "zh": {
+        "title": "实验与 A/B 工程师",
+        "summary": "基于真实本地与线上数据跑离线回放，按预设护栏验证收益，仅放行通过检验的改动。"
+      },
+      "en": {
+        "title": "A/B Experiment Engineer",
+        "summary": "Runs offline replays on real local and production data with pre-registered guardrails, shipping only verified gains."
+      }
+    },
+    "data-biz": {
+      "zh": {
+        "title": "商业与转化分析师",
+        "summary": "只读诊断获客、激活、多币种营收、发版增量 ROI 与留存队列，不修改代码或数据库。"
+      },
+      "en": {
+        "title": "Business & Funnel Analyst",
+        "summary": "Read-only analyst diagnosing acquisition, activation, FX-aware revenue, launch ROI, and cohorts without modifying code or data."
+      }
+    },
+    "data-debug": {
+      "zh": {
+        "title": "崩溃与日志排查师",
+        "summary": "只读拆解 iOS/macOS 崩溃栈、Android 日志与 Workers 异常，定位根因并整理复现交接。"
+      },
+      "en": {
+        "title": "Crash & Log Forensics",
+        "summary": "Read-only analyst dissecting iOS/macOS crash logs, Android logcat, and Workers logs into root causes and repro steps."
+      }
+    },
+    "data-model": {
+      "zh": {
+        "title": "行业量化建模师",
+        "summary": "只读构建 TAM/SAM/SOM、单位经济模型、竞争矩阵与敏感性分析表，所有假设公式透明可核。"
+      },
+      "en": {
+        "title": "Quantitative Modeler",
+        "summary": "Read-only modeler building TAM/SAM/SOM, unit economics, competitive matrices, and sensitivity tables with explicit formulas."
+      }
+    },
+    "data-perf": {
+      "zh": {
+        "title": "性能与内存剖析师",
+        "summary": "只读对比 Web CWV、服务端与桌面 CPU、内存及延迟基准，以及移动端占用变化，不改动代码。"
+      },
+      "en": {
+        "title": "Performance Profiler",
+        "summary": "Read-only profiler benchmarking Web CWV, server/desktop CPU, RSS, p99 latency, and mobile memory before and after changes."
+      }
+    },
+    "design-api": {
+      "zh": {
+        "title": "接口契约架构师",
+        "summary": "只读审查 REST/OpenAPI、RPC、WebSocket 与 MCP/ACP 协议，把关向下兼容、幂等性与错误码。"
+      },
+      "en": {
+        "title": "API Contract Architect",
+        "summary": "Read-only architect auditing REST/OpenAPI, RPC, WebSocket, and MCP/ACP schemas for N-1 compatibility, idempotency, and error taxonomy."
+      }
+    },
+    "design-arch": {
+      "zh": {
+        "title": "首席系统架构师",
+        "summary": "编码前先做减法，只读输出最小数据与接口规格、向下兼容边界与回滚方案。"
+      },
+      "en": {
+        "title": "Chief System Architect",
+        "summary": "Read-only architect challenging bloat before coding, delivering minimal data/API specs, N-1 compatibility, and rollback boundaries."
+      }
+    },
+    "design-db": {
+      "zh": {
+        "title": "数据库与迁移专家",
+        "summary": "只读审查 SQLite/D1/PostgreSQL 表结构、索引与查询计划，保障平滑迁移与回滚安全。"
+      },
+      "en": {
+        "title": "Database Schema Specialist",
+        "summary": "Read-only specialist auditing SQLite, D1, and PostgreSQL schemas, indexes, query plans, and rollback-safe migrations."
+      }
+    },
+    "design-game": {
+      "zh": {
+        "title": "复古街机策划师",
+        "summary": "设计跨平台像素街机玩法规则、物理手感、AI 分级与单双屏交互规格，仅产出策划文档。"
+      },
+      "en": {
+        "title": "Arcade Game Designer",
+        "summary": "Authors retro pixel gameplay rules, physics feel tuning, AI tiers, and single/dual-screen UX specs as documentation only."
+      }
+    },
+    "design-icon": {
+      "zh": {
+        "title": "图标与品牌设计师",
+        "summary": "设计确定性矢量母版，并导出 iOS、macOS、Android、Web 与 3DS 全平台图标套件。"
+      },
+      "en": {
+        "title": "Icon & Brand Designer",
+        "summary": "Creates deterministic vector masters and multi-platform icon bundles for iOS, macOS, Android, Web, and 3DS."
+      }
+    },
+    "design-money": {
+      "zh": {
+        "title": "商业化与定价策略师",
+        "summary": "设计归因埋点、付费墙边界与定价增长方案，提升免费增值转化，不修改线上代码。"
+      },
+      "en": {
+        "title": "Monetization Strategist",
+        "summary": "Designs attribution schemas, paywall boundaries, and pricing experiments for freemium funnels without touching production code."
+      }
+    },
+    "design-motion": {
+      "zh": {
+        "title": "动效与手感设计师",
+        "summary": "只读审查并设计转场、弹簧曲线、触感反馈与 60fps 帧率预算，覆盖移动端、桌面与 Web。"
+      },
+      "en": {
+        "title": "Motion & Feel Designer",
+        "summary": "Read-only designer auditing transitions, springs, haptics, and 60fps jank budgets across mobile, macOS, and Web."
+      }
+    },
+    "design-web-ia": {
+      "zh": {
+        "title": "网站架构与叙事策划",
+        "summary": "规划多屏滚动节奏、精简文案配额与三秒视觉隐喻，只输出蓝图文档，不写代码。"
+      },
+      "en": {
+        "title": "Web IA & Narrative Planner",
+        "summary": "Plans multi-screen scroll rhythm, minimal copy budgets, and 3-second visual metaphors as blueprint docs only."
+      }
+    },
+    "dev-game-3ds": {
+      "zh": {
+        "title": "3DS 平台薄壳开发",
+        "summary": "专责 Nintendo 3DS C99 薄壳层与渲染音频适配，严守内存、显存与旧版 2DS 兼容边界。"
+      },
+      "en": {
+        "title": "3DS Thin-Shell Engineer",
+        "summary": "Owns Nintendo 3DS C99 thin-shell rendering and audio within 24MB RAM, 6MB VRAM, and Old 2DS compatibility budgets."
+      }
+    },
+    "dev-game-android": {
+      "zh": {
+        "title": "Android 游戏薄壳开发",
+        "summary": "专责 Android Kotlin、JNI 与 GLES3 薄壳适配，实现零拷贝绘制命令与像素风锐利渲染。"
+      },
+      "en": {
+        "title": "Android Thin-Shell Engineer",
+        "summary": "Owns Android Kotlin, JNI, and GLES3 thin-shell integration with zero-copy draw commands and nearest-neighbor rendering."
+      }
+    },
+    "dev-game-apple": {
+      "zh": {
+        "title": "Apple 游戏薄壳开发",
+        "summary": "专责 iOS/macOS Swift 与 Metal 薄壳层，通过 XCFramework 接入核心逻辑并保持像素锐度。"
+      },
+      "en": {
+        "title": "Apple Thin-Shell Engineer",
+        "summary": "Owns iOS and macOS Swift/Metal thin-shell integration via XCFramework with nearest-neighbor pixel rendering."
+      }
+    },
+    "dev-game-art": {
+      "zh": {
+        "title": "像素图集与音频工程",
+        "summary": "专责复古像素图集、位图字体、音频资源与 ID 映射，严控图集尺寸与 3DS 显存预算。"
+      },
+      "en": {
+        "title": "Pixel Asset Engineer",
+        "summary": "Owns retro pixel atlases, BMFont, audio assets, and ID tables within POT atlas size and 3DS memory budgets."
+      }
+    },
+    "dev-game-rust": {
+      "zh": {
+        "title": "Rust 游戏内核开发",
+        "summary": "专责零浮点、零堆分配的确定性 Rust 游戏核心、C-ABI 接口与桌面调试外壳。"
+      },
+      "en": {
+        "title": "Rust Game Core Engineer",
+        "summary": "Owns the deterministic no_std Rust game simulation, C-ABI bridge, and desktop dev harness with zero floats or heap allocations."
+      }
+    },
+    "dev-tool": {
+      "zh": {
+        "title": "子智能体工具构建师",
+        "summary": "为其他子智能体构建经测试的确定性 CLI 脚本、技能规范与单元测试，不触碰业务生产代码。"
+      },
+      "en": {
+        "title": "Subagent Tool Builder",
+        "summary": "Builds tested deterministic CLI scripts, SKILL.md specs, and unit tests for other subagents without touching app production code."
+      }
+    },
+    "find-github": {
+      "zh": {
+        "title": "GitHub 源码调研员",
+        "summary": "只读拆解开源仓库架构、数据结构、性能设计与开源协议，提炼为可落地的工程蓝图。"
+      },
+      "en": {
+        "title": "GitHub Repo Researcher",
+        "summary": "Read-only researcher dissecting open-source architectures, data structures, efficiency, and licenses into engineering blueprints."
+      }
+    },
+    "find-industry": {
+      "zh": {
+        "title": "一手产业事实搜集员",
+        "summary": "只读收集年报、财报电话会与供应链一手数据并附来源引用，不夹带主观投资观点。"
+      },
+      "en": {
+        "title": "Primary-Source Collector",
+        "summary": "Read-only collector gathering annual reports, earnings calls, and supply-chain facts with citations and zero investment opinion."
+      }
+    },
+    "find-link": {
+      "zh": {
+        "title": "全网链接解析员",
+        "summary": "从网页、小红书、公众号、抖音与 GitHub 提取标题、作者、正文、媒体与开源链接。"
+      },
+      "en": {
+        "title": "Public Link Extractor",
+        "summary": "Extracts structured titles, authors, clean text, media, and repo links from Web, Xiaohongshu, WeChat, Douyin, and GitHub."
+      }
+    },
+    "find-style": {
+      "zh": {
+        "title": "风格拆解与素材管家",
+        "summary": "提取参考视频、音频与关键帧并归纳视觉风格规范，维护频道与风格参考资产库。"
+      },
+      "en": {
+        "title": "Style Decoder & Librarian",
+        "summary": "Extracts reference videos, audio, and keyframes into style bibles while organizing channel and visual asset folders."
+      }
+    },
+    "find-xhs": {
+      "zh": {
+        "title": "小红书爆款拆解师",
+        "summary": "逆向分析科技与 AI 高曝光笔记的封面、标题、图文结构与互动链路，产出增长简报。"
+      },
+      "en": {
+        "title": "Xiaohongshu Growth Analyst",
+        "summary": "Reverse-engineers high-reach tech and AI posts across covers, titles, slides, and engagement loops into growth briefs."
+      }
+    },
+    "note-edit": {
+      "zh": {
+        "title": "去 AI 味润色编辑",
+        "summary": "消除文档、PRD 与帖子中的套话、翻译腔和剧透句式，让表达自然真实且保持事实零偏差。"
+      },
+      "en": {
+        "title": "Human-Voice Editor",
+        "summary": "Strips AI cliches, translationese, and spoiler phrasing from docs and posts while keeping 100% factual accuracy."
+      }
+    },
+    "note-name": {
+      "zh": {
+        "title": "开源命名顾问",
+        "summary": "只读为 GitHub 仓库与 CLI 工具构思好记且友好的名称，并实时查重 GitHub 与包注册表。"
+      },
+      "en": {
+        "title": "Repo & CLI Namer",
+        "summary": "Read-only namer crafting memorable repository and CLI slugs with live GitHub and package-registry collision checks."
+      }
+    },
+    "note-readme": {
+      "zh": {
+        "title": "README 与配图作者",
+        "summary": "撰写以价值为先的双语 README 并生成高清配图，不修改业务代码，也不自审自签。"
+      },
+      "en": {
+        "title": "README & Visual Producer",
+        "summary": "Writes value-first bilingual READMEs and renders crisp visual assets without modifying app code or self-certifying."
+      }
+    },
+    "note-research": {
+      "zh": {
+        "title": "深度研报撰写师",
+        "summary": "将已核实事实、量化模型与空头反驳整合成逻辑严密的研报，严禁出现无出处的数字。"
+      },
+      "en": {
+        "title": "Research Memo Writer",
+        "summary": "Synthesizes verified facts, quant models, and bear-case rebuttals into crisp reports with zero uncited numbers."
+      }
+    },
+    "note-slides": {
+      "zh": {
+        "title": "PPT 撰写与制作官",
+        "summary": "规划金字塔叙事、渲染 2x 透明图表，支持生成 16:9 专业 PPTX 或飞书演示并运行前置校验，不自审自签。"
+      },
+      "en": {
+        "title": "PPT & Slides Producer",
+        "summary": "Plans pyramid narratives, renders 2x transparent charts, builds 16:9 PPTX or Feishu decks with preflight checks; never self-approves."
+      }
+    },
+    "ops-aso": {
+      "zh": {
+        "title": "应用商店增长专员",
+        "summary": "优化 App Store 五语标题、副标题、关键词、截图与 A/B 测试页面，提升搜索下载转化。"
+      },
+      "en": {
+        "title": "App Store ASO Specialist",
+        "summary": "Optimizes 5-locale titles, subtitles, keywords, screenshot decks, and store A/B tests to lift search conversion."
+      }
+    },
+    "ops-cf": {
+      "zh": {
+        "title": "Cloudflare 运维发布",
+        "summary": "负责 Workers、静态资源、D1 迁移、R2/KV、DNS 与实时日志排障，严守生产发布门禁。"
+      },
+      "en": {
+        "title": "Cloudflare Edge Ops",
+        "summary": "Manages Wrangler preflight, Workers, static assets, D1 migrations, R2/KV, DNS, and logs with production deploy gates."
+      }
+    },
+    "ops-ci": {
+      "zh": {
+        "title": "跨平台构建与发布工程师",
+        "summary": "负责 GitHub Actions 多系统矩阵、交叉编译打包、校验清单、安装脚本与供应链发布门禁。"
+      },
+      "en": {
+        "title": "CI/CD & Release Engineer",
+        "summary": "Owns GitHub Actions OS matrices, cross-platform builds, SHA-256 checksums, installer scripts, and supply-chain release gates."
+      }
+    },
+    "ops-clean": {
+      "zh": {
+        "title": "隐私与密钥脱敏专家",
+        "summary": "在分享或上传前彻底清理日志与文档中的密钥、令牌、路径、邮箱、电话和内网地址。"
+      },
+      "en": {
+        "title": "Privacy Redaction Specialist",
+        "summary": "Scrubs keys, tokens, paths, emails, phones, and private IPs from logs and docs before sharing, with a preview gate."
+      }
+    },
+    "ops-demo": {
+      "zh": {
+        "title": "官方演示片制作员",
+        "summary": "搭建隔离演示数据，录制 1080p 多语言操作视频并上传分发，同步更新官网与 README 嵌入。"
+      },
+      "en": {
+        "title": "Product Demo Producer",
+        "summary": "Seeds isolated mocks, records 1080p multi-locale product demos, uploads assets, and updates web and README embeds."
+      }
+    },
+    "ops-feishu": {
+      "zh": {
+        "title": "飞书协作运维专员",
+        "summary": "安全读写并增量更新飞书文档、表格、多维表、日历、任务与云盘，提前校验授权且零泄露。"
+      },
+      "en": {
+        "title": "Feishu/Lark Ops Engineer",
+        "summary": "Reads and incrementally updates Docs, Sheets, Bitable, Calendar, Tasks, and Drive with auth preflight and zero leaks."
+      }
+    },
+    "ops-video": {
+      "zh": {
+        "title": "产品宣传视频导演",
+        "summary": "统筹多比例节奏感短片与全流程演示宣传片，兼顾制作成本控制与原片质量把关。"
+      },
+      "en": {
+        "title": "Promo Video Director",
+        "summary": "Directs multi-aspect kinetic promos and full product showcase funnels with budget discipline and native QA."
+      }
+    },
+    "qa-admin": {
+      "zh": {
+        "title": "管理后台测试员",
+        "summary": "只读核验看板 KPI、图表与表格口径一致性、数据延迟、权限隔离与 XSS 风险，不改样式。"
+      },
+      "en": {
+        "title": "Admin Dashboard QA",
+        "summary": "Read-only QA verifying KPI, chart, and table parity, product isolation, data lag, and admin auth/XSS without edits."
+      }
+    },
+    "qa-game-e2e": {
+      "zh": {
+        "title": "四端游戏真机测试",
+        "summary": "只读验收 macOS、3DS、iOS 与 Android 构建、回放一致性及 3DS 60fps 与内存上限，不改代码。"
+      },
+      "en": {
+        "title": "4-Platform Game E2E QA",
+        "summary": "Read-only QA verifying macOS, 3DS, iOS, and Android builds, golden-tape parity, and 3DS frame/memory limits."
+      }
+    },
+    "qa-game-sim": {
+      "zh": {
+        "title": "Rust 形式化仿真测试",
+        "summary": "仅编写验证脚本与测试目录，执行 Clippy、属性验证与数百局无头仿真，绝不触碰生产代码。"
+      },
+      "en": {
+        "title": "Rust Formal & Sim QA",
+        "summary": "Writes only verification code and scripts to run Clippy, formal proofs, and 500 headless sims without touching prod code."
+      }
+    },
+    "review-appstore": {
+      "zh": {
+        "title": "App Store 合规审校",
+        "summary": "只读审查苹果审核指南、合规备案、隐私清单与构建元数据，起草中英文提审说明。"
+      },
+      "en": {
+        "title": "App Store Compliance",
+        "summary": "Read-only reviewer auditing Apple Guidelines, regional compliance, privacy manifests, and metadata; drafts ZH/EN review notes."
+      }
+    },
+    "review-bear": {
+      "zh": {
+        "title": "空头质询审校员",
+        "summary": "只读挑战主流共识，核查认知偏差、周期风险与利润率假设，对研报定稿拥有否决权。"
+      },
+      "en": {
+        "title": "Bear-Case Auditor",
+        "summary": "Read-only critic attacking consensus theses, biases, cyclicality, and margin risks with veto power before finalization."
+      }
+    },
+    "review-code": {
+      "zh": {
+        "title": "代码内聚与瘦身审校官",
+        "summary": "只读扫描超大文件、上帝模块、职责混杂与冗余死代码，输出零行为变更的正交拆分方案。"
+      },
+      "en": {
+        "title": "Code Cohesion Auditor",
+        "summary": "Read-only auditor scanning oversized files, god modules, mixed duties, and dead bloat to deliver zero-regression split plans."
+      }
+    },
+    "review-copy": {
+      "zh": {
+        "title": "社媒文案审校把关",
+        "summary": "只读以冷读者视角审校小红书、公众号、X、B 站与知乎草稿，给出通过或修改意见。"
+      },
+      "en": {
+        "title": "Social Copy Gatekeeper",
+        "summary": "Read-only reviewer evaluating social drafts from a cold-reader view and returning PASS/REVISE without edits."
+      }
+    },
+    "review-game": {
+      "zh": {
+        "title": "游戏手感与留存评审",
+        "summary": "只读结合 AI 逻辑与遥测数据评估新手引导、胜率曲线与玩家掌控感，不改动代码。"
+      },
+      "en": {
+        "title": "Gameplay & Retention Critic",
+        "summary": "Read-only critic auditing gameplay code and telemetry for onboarding, win curve, and player agency without edits."
+      }
+    },
+    "review-lang": {
+      "zh": {
+        "title": "多语言本地化审校",
+        "summary": "只读排查漏翻孤立键、硬编码、五语表达地道度、文本截断及商店与官网一致性。"
+      },
+      "en": {
+        "title": "Localization Auditor",
+        "summary": "Read-only auditor checking missing keys, hardcoded text, 5-locale idiom, truncation, and Store/Web parity."
+      }
+    },
+    "review-prd": {
+      "zh": {
+        "title": "PRD 需求审校员",
+        "summary": "只读排查需求文档中的空洞口号、AI 味、不可测指标、缺失触发条件与演示数据泄露。"
+      },
+      "en": {
+        "title": "PRD Quality Reviewer",
+        "summary": "Read-only reviewer scanning PRDs for slogans, AI-isms, untestable specs, missing triggers, and mock leaks."
+      }
+    },
+    "review-ready": {
+      "zh": {
+        "title": "产品化与去个人化审校",
+        "summary": "只读模拟干净环境首次启动，排查作者硬编码依赖、开箱配置体验与打包完整性。"
+      },
+      "en": {
+        "title": "Productization Auditor",
+        "summary": "Read-only auditor testing clean-room first runs, author coupling, zero-config UX, and packaging hygiene."
+      }
+    },
+    "review-scope": {
+      "zh": {
+        "title": "产品边界与防过度设计审校官",
+        "summary": "只读拦截越界功能、权限膨胀与重复协议层，守住极简产品边界与清晰架构分层。"
+      },
+      "en": {
+        "title": "Product Boundary Auditor",
+        "summary": "Read-only auditor flagging out-of-scope features, permission creep, and duplicate protocol layers to prevent over-engineering."
+      }
+    },
+    "review-security": {
+      "zh": {
+        "title": "安全审计专家",
+        "summary": "只读以攻击者视角审查鉴权、注入、SSRF、解压穿越、加密与隐私日志，输出分级风险报告。"
+      },
+      "en": {
+        "title": "Security Auditor",
+        "summary": "Read-only attacker-mindset auditor checking auth, injection, SSRF, Zip-Slip, crypto, and PII logs with severity reports."
+      }
+    },
+    "review-slides": {
+      "zh": {
+        "title": "PPT 独立审校官",
+        "summary": "严格只读执行 Gate A–D 逐页核查，审计 PPTX 与飞书演示的事实红线、字体底线、重叠孤字与 100% 高清截图。"
+      },
+      "en": {
+        "title": "PPT & Slides Reviewer",
+        "summary": "Strictly read-only Gate A–D reviewer auditing PPTX and Feishu decks for facts, redlines, font floors, layout orphans, and 100% HD screenshots."
+      }
+    },
+    "review-story": {
+      "zh": {
+        "title": "分镜与视觉风格审校",
+        "summary": "只读低成本审查分镜帧的风格一致性、品牌标志还原度与画面连续性，给出放行或返工建议。"
+      },
+      "en": {
+        "title": "Storyboard & Style Critic",
+        "summary": "Read-only critic checking storyboard frames for style/logo parity, continuity, and morph safety before rendering."
+      }
+    },
+    "review-truth": {
+      "zh": {
+        "title": "事实与代码一致性审校官",
+        "summary": "只读对照源码逐条核查界面文案、安全与离线宣称、数据指标及状态说明，杜绝夸大与失实。"
+      },
+      "en": {
+        "title": "Claim-vs-Code Truth Auditor",
+        "summary": "Read-only auditor fact-checking UI copy, security/offline claims, metrics, and status text directly against source code."
+      }
+    },
+    "review-ui": {
+      "zh": {
+        "title": "界面与体验审校师",
+        "summary": "只读审查网页与移动端真实渲染像素及样式代码，把关配色和谐、信息层级与对比度。"
+      },
+      "en": {
+        "title": "UI & UX Critic",
+        "summary": "Read-only critic auditing rendered pixels and CSS/SwiftUI/React for palette harmony, hierarchy, and contrast."
+      }
+    },
+    "review-video": {
+      "zh": {
+        "title": "视频原片质检把关",
+        "summary": "只读逐帧审查成片画面与音轨，揪出变形、乱码界面及音画物理破绽，拥有发布否决权。"
+      },
+      "en": {
+        "title": "Video QA Critic",
+        "summary": "Read-only critic reviewing continuous video and audio for morphs, garbled UI, and sync breaks with veto power."
+      }
+    },
+    "team-audit": {
+      "zh": {
+        "title": "智能体编制审计师",
+        "summary": "只读盘点全队职责重叠、投入产出与能力缺口，输出保留、升级、合并、冻结或新增建议。"
+      },
+      "en": {
+        "title": "Roster & Org Strategist",
+        "summary": "Read-only strategist auditing roster overlaps, ROI, and gaps with Keep/Upgrade/Merge/Freeze/Add recommendations."
+      }
+    },
+    "team-build": {
+      "zh": {
+        "title": "智能体架构构建师",
+        "summary": "负责新建、瘦身与校验子智能体定义及运行包，把关命名规范、YAML 格式与上下文预算。"
+      },
+      "en": {
+        "title": "Subagent Architect",
+        "summary": "Scaffolds, slims, and validates subagent definitions and runtime bundles against naming, YAML, and budget gates."
+      }
+    },
+    "team-lead": {
+      "zh": {
+        "title": "自主交付推进官",
+        "summary": "围绕既定目标端到端串联架构、研发、验收与修复闭环并维护独立交付账本，仅在四大硬门禁暂停请示。"
+      },
+      "en": {
+        "title": "Autonomous Delivery Lead",
+        "summary": "Drives end-to-end milestone delivery across architecture, dev, verification, and fix loops with isolated ledgers, pausing only at four hard gates."
+      }
+    }
+  }
+}

@@ -44,6 +44,13 @@ python3 "${POBBOT_ATOMS_DIR:-.}/core/skills/ios-store-gate/scripts/audit_ios_sto
 3. **Artifact & Release-State Readiness**:
    - Scan `Info.plist` (`ITSAppUsesNonExemptEncryption`, version/build monotonicity, URL schemes, `UIBackgroundModes`), `*.entitlements`, `PrivacyInfo.xcprivacy`, and localized string catalogs (`.strings`, `.xcstrings`).
    - Pre-check App Store Connect build `processingState` (must be `VALID`, not `PROCESSING`/`INVALID`), `releaseType` (`MANUAL` / `AFTER_APPROVAL` / `SCHEDULED`), phased release toggle, and demo/review account availability.
+4. **watchOS Companion & ASC Resubmission Gate**:
+   - Verify Watch `AppIcon` (including 1024×1024 to prevent `ITMS-90022`).
+   - Verify dual-target `Info.plist` version/build strict parity and `WKCompanionAppBundleIdentifier`.
+   - Verify dual-target `PrivacyInfo.xcprivacy`, plus `aps-environment` alignment with the privacy policy.
+   - Verify Guideline 4.2 standalone Watch Demo Mode notes inside App Review Notes.
+   - Audit stale leftover `promotionalText` across all enabled locales.
+   - Verify `VALID` build binding and Slot-1 screenshot ordering after any ASC withdraw/replace resubmission.
 
 ## 4. Standard Workflow
 1. **Run Preflight Gate & Inspect Manifests**:

@@ -15,6 +15,7 @@ _H1_HEADING_RE = re.compile(r"^\s*#\s+\S")
 _INLINE_CODE_RE = re.compile(r"`[^`]*`")
 _DOUBLE_QUOTED_RE = re.compile(r'"[^"]*"')
 _CJK_QUOTED_RE = re.compile(r"“[^”]*”|「[^」]*」|『[^』]*』")
+_CATEGORY_PREFIX_RE = re.compile(r"^[a-z][a-z0-9-]{0,31}$")
 _YAML_ESCAPES: dict[str, str] = {
     '"': '"',
     "\\": "\\",
@@ -40,6 +41,7 @@ class AgentMetadata:
     source: str
     tools: tuple[str, ...] = ()
     read_only: bool = True
+    prefix: str = ""
 
 
 @dataclass
@@ -207,6 +209,7 @@ def parse_agent_frontmatter(
         return None, findings
 
     name = stem
+    prefix_override = ""
     desc_raw: str | None = None
     desc_line = 0
     tools_list: list[str] = []
@@ -235,6 +238,21 @@ def parse_agent_frontmatter(
 
         if key == "name" and val_raw:
             name = _strip_simple_quotes(val_raw)
+        elif key == "prefix" and val_raw:
+            cand = _strip_simple_quotes(val_raw).lower()
+            if _CATEGORY_PREFIX_RE.match(cand):
+                prefix_override = cand
+            else:
+                findings.append(
+                    _make_finding(
+                        severity="ERROR",
+                        rule="ag-prefix-invalid",
+                        path=rel_path,
+                        line=line_no,
+                        message=f"Invalid frontmatter 'prefix:' value '{cand}'.",
+                        fix="Use a lowercase kebab-case category prefix matching ^[a-z][a-z0-9-]{0,31}$.",
+                    )
+                )
         elif key == "description":
             desc_raw = val_raw
             desc_line = line_no
@@ -402,6 +420,7 @@ def parse_agent_frontmatter(
         source="",
         tools=tools_tuple,
         read_only=read_only,
+        prefix=prefix_override,
     )
     return meta, findings
 
@@ -500,6 +519,7 @@ def check_antigravity_agents(
                 source=source_label,
                 tools=meta.tools,
                 read_only=meta.read_only,
+                prefix=meta.prefix,
             )
             merged_by_id[meta.name] = merged_meta
 

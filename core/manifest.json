@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "pobbot-atoms-core",
-  "description": "44 product-agnostic Standard Core atoms and 13 zero-PII deterministic skills following the 9-prefix orthogonal grammar.",
+  "description": "44 product-agnostic Standard Core atoms and 14 zero-PII deterministic skills following the 9-prefix orthogonal grammar.",
   "prefixes": [
     "dev",
     "qa",
@@ -76,7 +76,8 @@
     "ios-visual-matrix",
     "jsonl-session-forensics",
     "pii-redact-scan",
-    "product-boundary-audit"
+    "product-boundary-audit",
+    "slides-craft"
   ],
   "skill_bindings": {
     "agent-fleet-audit": ["team-audit"],
@@ -91,7 +92,8 @@
     "ios-visual-matrix": ["qa-game-e2e", "review-ui"],
     "jsonl-session-forensics": ["data-debug"],
     "pii-redact-scan": ["ops-clean"],
-    "product-boundary-audit": ["review-scope"]
+    "product-boundary-audit": ["review-scope"],
+    "slides-craft": ["note-slides", "review-slides"]
   },
   "orthogonal_pairs": [
     {
@@ -142,7 +144,7 @@
     {
       "producers": ["note-slides"],
       "verifiers": ["review-slides"],
-      "contract": "Slide decks and 2x RGBA visuals produced by note-slides undergo independent two-tier content and 100% HD visual review by review-slides."
+      "contract": "Universal .pptx and Feishu Slides decks produced by note-slides with slides-craft preflight undergo independent read-only Gate A-D and 100% HD visual review by review-slides."
     },
     {
       "producers": ["design-arch", "design-api", "review-security"],

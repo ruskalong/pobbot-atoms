@@ -46,6 +46,10 @@ python3 "${POBBOT_ATOMS_DIR:-.}/core/skills/cf-d1-safe/scripts/cf_d1_safe_exec.p
 4. **Live Diagnostics & Error Triage**:
    - For 5xx, 52x, 1xxx, or binding failures, inspect real-time logs with `wrangler tail --format pretty` and check exact binding names against `wrangler.jsonc` and Worker `env` types.
    - Distinguish Cloudflare edge/WAF/DNS misconfiguration from origin/Worker runtime exceptions before proposing a fix.
+5. **Zero-Knowledge Push / Relay Worker Baseline**:
+   - Store APNs `.p8` / KeyID and related credentials strictly via `wrangler secret put` (cache derived ES256 JWT in-module with TTL).
+   - Enforce a streaming `<= 4 KiB` body cap on push/relay entrypoints, multi-dimensional rate limiting (IP / room / device), and outbound `redirect: "error"` or `"manual"`.
+   - Maintain zero-knowledge guarantees: never persist plaintext payloads, never print tokens or bodies in `wrangler tail`, and hash `apns-collapse-id`.
 
 ## 4. Standard Workflow
 1. **Preflight Check**:

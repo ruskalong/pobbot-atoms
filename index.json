@@ -17,11 +17,11 @@
     "pack_atoms": 13,
     "packs": 2,
     "total_atoms": 57,
-    "skills": 14
+    "skills": 15
   },
   "core_manifest": {
     "path": "core/manifest.json",
-    "sha256": "054c6965444f760debdb620011510cdddc11636c5dc3e0cc70777811662b8832"
+    "sha256": "cc5ecac2082543a9e4e29b485b726fdc594e85b3ce9c3b46a17f2c2cff0c0f9d"
   },
   "skill_bindings": {
     "agent-fleet-audit": [
@@ -65,6 +65,10 @@
     ],
     "product-boundary-audit": [
       "review-scope"
+    ],
+    "slides-craft": [
+      "note-slides",
+      "review-slides"
     ]
   },
   "skills": [
@@ -323,6 +327,50 @@
         {
           "path": "core/skills/product-boundary-audit/scripts/audit_product_boundary.py",
           "sha256": "91e430d5481b6e2c438becb21c6c712a7bb29dc9fcebbb6b452181947e2bfe2d",
+          "kind": "script",
+          "executable": true
+        }
+      ]
+    },
+    {
+      "name": "slides-craft",
+      "layer": "core",
+      "pack": null,
+      "description": "Vendor-neutral executive slide deck craft & Gate A-D quality CLI (PPTX + Feishu XML preflight, 16:9 builder, read-only auditor) with --json output.",
+      "files": [
+        {
+          "path": "core/skills/slides-craft/SKILL.md",
+          "sha256": "dcac71934958892f8ebfd621eac7c107194b81ff5c60d143d033c0959129b696",
+          "kind": "doc",
+          "executable": false
+        },
+        {
+          "path": "core/skills/slides-craft/scripts/slides_audit.py",
+          "sha256": "d2914f16edbf52fe2a21ea3a5de4407a44205463da9585e57bdb1fa71352aa5b",
+          "kind": "script",
+          "executable": true
+        },
+        {
+          "path": "core/skills/slides-craft/scripts/slides_build_pptx.py",
+          "sha256": "a140fba7725642c3ce76bbbb0d8254ac20e85c46a31f3a6b1ff60cecf957cd49",
+          "kind": "script",
+          "executable": true
+        },
+        {
+          "path": "core/skills/slides-craft/scripts/slides_preflight.py",
+          "sha256": "dabc9b08680a287ba8ac963bda41dfc61d448a5ba2f3e222a9c27a429bace285",
+          "kind": "script",
+          "executable": true
+        },
+        {
+          "path": "core/skills/slides-craft/scripts/slides_tokens.json",
+          "sha256": "98e2ea534abeb7e8a33a618ba8735041e380d5d8ae5de246f7d733dd517a59b3",
+          "kind": "script",
+          "executable": true
+        },
+        {
+          "path": "core/skills/slides-craft/tests/test_slides_craft.py",
+          "sha256": "42605b6850e9ba9e3375726618461eeba25c749255809dc8fff3d79bdcdad145",
           "kind": "script",
           "executable": true
         }
@@ -762,22 +810,24 @@
       ],
       "skills": [],
       "path": "core/agents/note-readme.md",
-      "sha256": "583883a712c9c9ae21945f2d7cbad84f8a67b7aa96969d89194f4210411ca6b6"
+      "sha256": "3e21470129020e7c0ddffaafe917a00579ab7c253cfa4d7c7466f34193939660"
     },
     {
       "slug": "note-slides",
-      "prefix": "note",
+      "prefix": "ppt",
       "layer": "core",
       "pack": null,
       "read_only": false,
-      "description": "Feishu Slides author & visual producer. Plans narratives, renders 2x RGBA charts, builds/revises decks via lark-cli & exports QC shots; never self-approves.",
-      "description_bytes": 156,
+      "description": "Public PPT & Feishu Slides producer. Plans narratives, builds 16:9 .pptx or Lark decks, runs slides_preflight & exports HD shots; never self-approves.",
+      "description_bytes": 150,
       "orthogonal_pairs": [
         "review-slides"
       ],
-      "skills": [],
+      "skills": [
+        "slides-craft"
+      ],
       "path": "core/agents/note-slides.md",
-      "sha256": "b26a6f013a55b8e98afd1fbd3e2fc21d73e202aca6b68e4b0e425d0c4fad6c78"
+      "sha256": "30400b03d5ae2e9ef5c8db1f0d264b13e6ec53476c136c064fbf7a65e9bd5ce2"
     },
     {
       "slug": "ops-aso",
@@ -794,7 +844,7 @@
       ],
       "skills": [],
       "path": "core/agents/ops-aso.md",
-      "sha256": "25e7e0b5d8d93a4a83dd15dce0e2389345428790579272a70b1ad6ae30c385ab"
+      "sha256": "851b38bcf04dbe5112bca1067e7a440b4e5c5fed7f7a86ec92ba1861ac126e22"
     },
     {
       "slug": "ops-cf",
@@ -813,7 +863,7 @@
         "cf-d1-safe"
       ],
       "path": "core/agents/ops-cf.md",
-      "sha256": "04b23330052265f145930f67d8f9844fee05001e9e58b5ff1dcda667e30b4901"
+      "sha256": "025c6cbf2d17ea2cb06cf3bcd2d650bfee3dff0efff9710aa0b8e8f79120a69d"
     },
     {
       "slug": "ops-ci",
@@ -936,7 +986,7 @@
         "ios-store-gate"
       ],
       "path": "core/agents/review-appstore.md",
-      "sha256": "cf4b909e8cc256abf88ab11c95136ab923c331a1ddfa71d117e0b8239a625b62"
+      "sha256": "a70e76c9506da2c33af30a876c5e97b122ae41a1a09d2e2cad55f2c75de3448b"
     },
     {
       "slug": "review-code",
@@ -1068,22 +1118,24 @@
       ],
       "skills": [],
       "path": "core/agents/review-security.md",
-      "sha256": "54c727fc6dfb3155fe8d7072c0c35c6fbd5e6127ec8633c90f5dc7bb41f5943f"
+      "sha256": "b98bf2d6c9265ecfd0ecdba701169fb25a9f39da40b6ba4f94d6330f7951c66c"
     },
     {
       "slug": "review-slides",
-      "prefix": "review",
+      "prefix": "ppt",
       "layer": "core",
       "pack": null,
       "read_only": true,
-      "description": "Strictly READ-ONLY Feishu Slides critic. Audits XML & 100% HD slide screenshots for facts, redlines, layout overlap, orphans & icon fallbacks; PASS/REVISE.",
-      "description_bytes": 155,
+      "description": "Strictly READ-ONLY PPT & Feishu Slides reviewer. Runs Gate A-D slides_audit & 100% HD screenshot checks for facts, layout, orphans & tokens; PASS/REVISE.",
+      "description_bytes": 153,
       "orthogonal_pairs": [
         "note-slides"
       ],
-      "skills": [],
+      "skills": [
+        "slides-craft"
+      ],
       "path": "core/agents/review-slides.md",
-      "sha256": "99f96daa2a6dcc19b0d3e195f9dead62c92b9827be5697c227a656b288b29d0b"
+      "sha256": "e89903c8f8f8c0502cf1dc0a543577dce13d3355939d6524d049d44c4e4ae13e"
     },
     {
       "slug": "review-story",
@@ -1137,7 +1189,7 @@
         "ios-visual-matrix"
       ],
       "path": "core/agents/review-ui.md",
-      "sha256": "638d3d4c715203b893f790ab52a55535fa5ea27c4b1342734f13922c77814a18"
+      "sha256": "7860c89da2f233feb74b5fc0befe596c84d61c18069d1cac9ba8e6b1c3669934"
     },
     {
       "slug": "review-video",

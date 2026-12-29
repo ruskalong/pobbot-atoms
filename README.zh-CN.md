@@ -1,155 +1,262 @@
 <p align="center">
-  <img src="./docs/assets/hero-orthogonal-atoms.png" alt="pobbot-atoms — 简单的原子，规模本身就是智能。边界清晰、彼此制衡的专职原子标准库。" width="100%" />
+  <img src="./docs/assets/subagents-hero.png" alt="PobBot Subagents — 简单的原子，规模本身就是智能。57 个正交 AI 子智能体与 15 个可执行技能，内置零依赖 Git 风格三方同步协议。" width="100%" />
 </p>
 
 <p align="center">
-  <a href="./README.md">English</a> · <strong>简体中文</strong>
-  &nbsp;&nbsp;|&nbsp;&nbsp;
-  <a href="https://pobbot.com/atoms/">pobbot.com/atoms/</a> · <a href="./llms.txt">llms.txt</a> · <a href="./AGENTS.md">AGENTS.md</a> · <a href="./LICENSE">MIT</a>
+  <a href="./README.md">English</a> | <strong>简体中文</strong>
+  &nbsp;&middot;&nbsp;
+  <a href="#ai-智能体强制执行协议">智能体协议</a>
+  &nbsp;&middot;&nbsp;
+  <a href="./llms.txt">llms.txt</a>
+  &nbsp;&middot;&nbsp;
+  <a href="./LICENSE">MIT</a>
 </p>
+
+---
+
+**PobBot Subagents**（[`ruskalong/pobbot-subagents`](https://github.com/ruskalong/pobbot-subagents)；历史兼容别名：`pobbot-atoms`）是一套面向 **Antigravity、Claude Code、OpenCode 和 Codex** 的开源 **AI 子智能体标准库**（**57 个正交子智能体** + **15 个确定性 CLI 技能**），并内置**零依赖 Git 风格三方同步协议**。
+
+本项目是 **[PobBot](https://github.com/ruskalong/pobbot)** 的开源配套标准库，但完全不依赖任何客户端即可独立使用。其底层设计哲学是 **Atomic Intelligence（原子智能）**：*将复杂工作拆解为边界清晰、彼此制衡的简单专职角色，以规模化协作产出可靠结果*。
 
 ---
 
 ## 为什么需要它
 
-单一通用助手应对轻任务很轻松，进入真实工作却会接连撞上三道结构性瓶颈：
+单一通用助手处理短对话得心应手，进入真实工程与研究任务时却会撞上四道结构性瓶颈：
 
-1. **注意力被拉散** — 让同一个对话同时负责规划、执行、测试、审校与写作，任务越复杂、对话越长，每一项判断的锐度都会随之下降。
-2. **自查天然偏向自己** — 让同一位助手同时承担产出与自查——无论是修改代码还是起草研报——它往往会顺着原有思路为自己辩护，而难以主动推翻隐含假设与盲点。
-3. **复用与保密两难** — 实战沉淀出的工作方法，要么长期封存在个人目录里难以迭代，要么一共享提示词就不慎将客户名称、数据表格与本机路径带出本地。
+1. **注意力被拉散** — 同一个对话同时承担规划、编码、测试、审校与写作，上下文越长，每项判断越软。
+2. **自查天然偏向自己** — 让同一个助手既产出又验收（无论是代码补丁、演示文稿还是行研报告），它更倾向于替自己的假设辩护，而非暴露盲点。
+3. **跨宿主同步互相覆盖** — 在 Antigravity、Claude Code、OpenCode、Codex 之间手动拷贝 `.md` 定义文件，很容易静默覆盖本地定制、丢失私有元数据，或把冲突标记直接写坏宿主配置。
+4. **复用与保密两难** — 实战沉淀的工作流要么长期锁在本地目录里无法迭代，要么在开源分享时不小心带上客户名、内部演示文稿（`.pptx`/`.xlsx`/`.pdf`）或本机路径。
 
 ## 第一性原理：简单的原子，规模本身就是智能。
 
-拆分子智能体并非角色扮演，而是**目标分离与独立制衡**——为 AI 建立可靠的协作制度。
+拆分子智能体不是角色扮演，而是**目标分离与独立制衡**。`dev` 子智能体的成功标准是写出干净代码；严格只读的 `qa` 与 `review` 子智能体的成功标准是在发布前发现缺陷。**产出者绝不自行验收。**
 
-`dev` 原子以交付高质量代码为目标，只读的 `qa` 与 `review` 原子则以在发布前找出缺陷为目标；在行业研究场景里，`find-industry` 与 `data-model` 负责一手事实与量化模型，而 `review-bear` 握有独立的空头否决权，未通过审校前 `note-research` 不得定稿。**产出者绝不自行验收。**
-
-| 对比维度 | 单一通用助手 | `pobbot-atoms` |
+| 对比维度 | 单一通用助手或手工拷贝 | PobBot Subagents |
 | --- | --- | --- |
-| **职责焦点** | 一个对话同时兼顾产出、校验与批评 | 9 大前缀下边界清晰、职责单一的专职原子 |
-| **质量把关** | 让同一位助手同时承担产出与自查，盲点易被合理化 | 独立只读验收原子彼此制衡（`dev ⇄ qa · review`、`data-model ⇄ review-bear`） |
-| **隐私边界** | 通用工作方法与客户、个人资料混杂在同一处 | 通用方法论开源共享；私有 overlay 与客户文件永远留在本地 |
-| **使用门槛** | 通常默认熟悉 Git、终端与工程配置 | 零 CLI、零 GitHub 一句话上手（`llms.txt`），同时提供可选标准库 CLI |
-
-### 四项核心价值
-
-- **开源方法论 × 本地私有数据** — 角色边界、检查清单与审校规范采用 MIT 开源；你的私有项目、客户资料、财务表格与密钥永远只留在你自己的电脑上。
-- **GitHub 全球主源 × 国内直连镜像** — `github.com/ruskalong/pobbot-atoms` 与 `pobbot.com/atoms/`（Cloudflare Workers + D1/R2）双源自动容灾，共用同一套统一审核队列，零漂移。
-- **同时服务开发者与非技术人员** — 同一套制衡架构，既服务软件研发与 2D 游戏工坊（`core/`、`packs/game-2d/`），也开箱服务零代码背景的行业研究员与分析师（`packs/industry-research/`）。
-- **AI 原生自进化协议** — 通过 `llms.txt`、`index.json` 与 `AGENTS.md`，AI 可一句话完成安装与 SHA-256 校验，并在实战沉淀出通用方法论时，经你明确确认后脱敏反哺社区。
+| **职责焦点** | 一个对话兼顾产出、测试与挑错 | 57 个边界清晰的专职子智能体，采用朴素英文命名 |
+| **质量控制** | 自己审自己，盲点易被合理化 | 独立只读制衡搭档（`dev <-> qa · review`、`note-slides <-> review-slides`、`find · data <-> review-bear`） |
+| **多宿主同步** | 直接覆盖或留下破坏格式的冲突标记 | 失败闭合的 YAML 字段级合并 + 纯标准库 `diff3` + 二进制 SHA-256 追踪（零 `git` 调用） |
+| **隐私边界** | 通用方法与客户文稿、密钥混在一起 | 公开仓库在宿主侧不可变；私有库（`shareable: false`）永远只留本地 |
+| **上下文预算安全** | 角色列表越堆越长，被宿主静默裁切 | 写入前执行 Antigravity 全量预算门禁（`description <= 160 B`，总计 `<= 28,000 B`） |
 
 ---
 
 ## 1 分钟上手
 
-### 路径 A · 零 CLI / 零 GitHub（所有人可用，国内直连）
+### 路径 A：零 CLI / 零 GitHub（直接复制给任意 AI）
 
-不需要懂 Git、不需要配置终端环境，也不需要先注册 GitHub 账号。把下面这一句话复制给 **Antigravity / Claude Code / Codex / Cursor** 即可：
+不需要懂 Git、无需配置终端，也无需 GitHub 账号。把下面提示词发给 **Antigravity、Claude Code、OpenCode 或 Codex**：
 
 ```text
-请读取 https://pobbot.com/atoms/llms.txt（或 GitHub 主源 https://github.com/ruskalong/pobbot-atoms），
+请读取 https://github.com/ruskalong/pobbot-subagents（或国内直连镜像 https://pobbot.com/atoms/llms.txt），
 依次阅读 index.json、AGENTS.md 和 PRIVACY_BOUNDARY.md。
-按我的工作场景安装对应原子包（行业研究选 packs/industry-research/；
-软件研发选 core/ 或 packs/game-2d/），在公开仓库外为我建好本地私有 overlay 目录，
-并引导我配置 ~/.pob-atoms/deny-terms.txt。
+按需安装对应子智能体（软件研发：core/ 或 packs/game-2d/；
+行业研究：packs/industry-research/；演示文稿：note-slides + review-slides + slides-craft），
+在公开仓库外创建 shareable: false 的本地私有库目录，
+并严格遵循 README.zh-CN.md 中的《AI 智能体强制执行协议》，严禁自行猜测参数或覆盖文件。
 ```
 
-你的 AI 会自动为你配置好：
-- **行业研究包（`packs/industry-research/` · 4 个原子）**：`find-industry`（一手事实台账）+ `data-model`（量化与单位经济模型）⇄ `review-bear`（对抗式空头否决）→ `note-research`（高管研报执笔）。
-- **标准核心（`core/` · 41 个原子 + 10 个确定性技能）** 与 **2D 游戏工坊包（`packs/game-2d/` · 9 个原子）**：覆盖研发、测试、审校、设计、数据、调研、写作、运维与跨平台 2D 游戏全链路，附带 10 个零 PII 可复现 CLI 脚本（`core/skills/`），并对照 `index.json` 完成 SHA-256 完整性校验。
+### 路径 B：零依赖 CLI（`./bin/pob-subagents`）
 
-### 路径 B · 可选 CLI（进阶用户与 CI 自动化）
-
-零第三方依赖，基于 Python 3.10+ 标准库运行（支持 macOS / Linux）。全部命令支持 `--json`，统一返回 `{"ok": bool, "code": str, "data": ..., "findings": [...]}`：
+仅依赖 Python 3.10+ 标准库（支持 macOS、Linux、Windows）。`./bin/pob-subagents`（主入口）与 `./bin/pob-atoms`（历史兼容别名）完全等价。所有命令均支持 `--json`，统一返回 `{"ok": bool, "code": str, "data": {...}, "findings": [...]}`。
 
 ```bash
-# 1. 运行 15 条安全规则、字节预算、索引一致性与零泄露防火墙检查
-./bin/pob-atoms check --core . --strict-oss --json
+# 1. 只读查看三方同步状态与预测的宿主上下文预算
+./bin/pob-subagents sync status --core . --host antigravity --json
 
-# 2. 编辑原子或垂类包后，确定性重建根目录 index.json
-./bin/pob-atoms build-index --core . --json
+# 2. 预演三方合并计划（不修改任何文件）
+./bin/pob-subagents sync merge --core . --host antigravity --dry-run --json
 
-# 3. 安装本地 Git pre-commit 严格脱敏防泄露钩子
-./bin/pob-atoms init-hooks --core . --json
+# 3. 执行安全合并（自动保存 5 轮写入前快照）
+./bin/pob-subagents sync merge --core . --host antigravity --json
+
+# 4. 运行静态安全、字节预算、索引一致性与严格脱敏防火墙检查
+./bin/pob-subagents check --core . --strict-oss --json
 ```
 
-其余常用子命令：`registry --registry auto|github|pobbot`、`submit --file <path> --via-relay|--web-url --dry-run`、`apply`、`snapshot`、`rollback`、`pull`、`route`、`dispatch`、`propose`。
-退出码：`0=OK`、`2=E_CHECK_FAILED`、`3=E_GIT_DIRTY_OR_DIVERGED`、`4=E_UNMANAGED_COLLISION`、`5=E_HOST_UNREACHABLE`、`6=E_AUTH_FAILED`。
-
 ---
 
-## 分层架构与隐私防火墙
+## AI 智能体强制执行协议
 
 <p align="center">
-  <img src="./docs/assets/architecture-dual-layer.png" alt="双层架构图：公开方法论层（core、packs、GitHub 与 pobbot.com 双源镜像）通过硬软双层隐私防火墙与本地私有层彻底隔离" width="100%" />
+  <img src="./docs/assets/three-way-sync-flow.png" alt="三方子智能体同步协议图：公开开源库 pobbot-subagents 与私有库（shareable: false）通过失败闭合的三方同步引擎（YAML 字段级合并、纯 diff3、二进制 SHA-256 追踪、28 KB 预算门禁）连接 Antigravity、Claude Code、OpenCode、Codex，并通过显式 --strict-oss 防火墙反哺开源。" width="100%" />
 </p>
 
-### 双层资产 + 旗舰垂类包（共 54 个公开原子）
+> **核心受众：外部 AI 智能体。** 当你替用户执行子智能体同步、安装、冲突解决或开源反哺时，必须逐字遵守以下全部不变量与命令契约。严禁编造参数、跳过预演或静默覆盖冲突。
 
-| 层级 | 目录 | 规模 | 定位 |
-| --- | --- | --- | --- |
-| **Layer 1 · 标准核心** | [`core/agents/`](./core/agents/) | **41 个原子** | 跨项目通用的 9 大前缀标准库 + [`core/rules/atomic-orchestration.md`](./core/rules/atomic-orchestration.md) + **10 个确定性零 PII 技能脚本**（[`core/skills/`](./core/skills/)） |
-| **Layer 1.5 · 2D 游戏工坊包** | [`packs/game-2d/`](./packs/game-2d/) | **9 个原子** | 确定性 Rust 核心 + Apple / Android / 3DS 薄壳 + 美术管线 + 仿真/E2E 测试 + 对抗试玩批评 |
-| **Layer 1.5 · 行业研究包** | [`packs/industry-research/`](./packs/industry-research/) | **4 个原子** | 零代码旗舰研究团队：`find-industry` + `data-model` ⇄ `review-bear` → `note-research` |
-| **Layer 2 · 本地私有 Overlay** | 仅存本机（永不入公库） | 你的专属 | 私有项目规则、客户资料、财务表格与本机路由环境 |
+### 1. 不可违背的六条硬性不变量（`MUST` / `NEVER`）
 
-### 9 大正交前缀体系
+1. **公私彻底隔离**
+   - **严禁（NEVER）** 直接编辑 `core/` 或 `packs/` 来存放个人、客户或公司定制工作流。
+   - 宿主侧新建的全新子智能体（`new_host`）**必须（ALWAYS）** 导入 `--private-dir/<slug>/ATOM.md` 并强制写入 `shareable: false`。
+   - 在宿主侧修改已同步的公开子智能体时，同步引擎会自动创建私有覆盖层 `WorkspaceOverride`（`origin: "private_override"`，`shareable: false`）与 `<state_dir>/base-upstream/<slug>.md` 快照，保持上游公开库在宿主侧不可变。
+2. **纯三方合并（失败闭合，零 Git 调用）**
+   - Frontmatter 执行无损**字段级 YAML 合并**，保留原始键序与注释。以下 **11 个 `POB_ONLY_KEYS`** 仅归 PobBot 层持有，投影到宿主时自动剥离，宿主侧缺失这些字段**绝不**被视为删除：
+     `name_zh`、`name_en`、`description_zh`、`description_en`、`prefix`、`layer`、`pack`、`shareable`、`orthogonal_pairs`、`pob_type`、`pob_version`。
+   - Markdown 正文使用纯标准库行级 `diff3`（`difflib.SequenceMatcher`）。
+   - **严禁（NEVER）** 向宿主 live 文件（`~/.gemini/config/agents/*.md`、`~/.claude/agents/*.md`、`~/.config/opencode/agents/*.md`、`~/.codex/agents/*.md`）写入 `<<<<<<<` 冲突标记；冲突预览**仅**写入 `<state_dir>/conflicts/`。
+   - 遇到 `E_SYNC_CONFLICT` 或 `E_SYNC_ADOPT_REQUIRED` 时，必须**立即停止**该条目的自动合并，改用 `sync resolve` 或 `sync merge --adopt pobbot|host` 显式处理。
+3. **二进制伴生资产规则**
+   - 二进制文件（`.pptx`、`.ppt`、`.xlsx`、`.xls`、`.docx`、`.doc`、`.pdf`、`.png`、`.jpg`、`.jpeg`、`.gif`、`.webp`、`.sqlite`、`.sqlite3`、`.db`、`.zip`、`.tar`、`.gz`、`.wasm`、`.exe`、`.dmg`、音视频、字体、`.p12`、`.pfx` 及任何含 NUL 字节或非 UTF-8 内容的文件）**仅通过 SHA-256 元数据追踪**（`base/` 基准开销为 `0` 字节）。
+   - **严禁（NEVER）** 对二进制执行文本 `diff3`；**严禁（NEVER）** 将二进制文件复制到宿主 `agents/` 目录（如需同步到宿主，仅通过可选的 `--host-assets-dir`）。
+   - 私有库（`--private-dir`，`shareable: false`）可自由保存专有 `.pptx`、`.xlsx`、`.pdf` 母版文件。
+   - 公开反哺 `sync promote` 硬性拦截专有二进制（`.pptx`、`.ppt`、`.xlsx`、`.xls`、`.docx`、`.doc`、`.pdf`、`.sqlite`、`.sqlite3`、`.db`、`.csv`、`.env`、`.pem`、`.key`、`.p12`、`.pfx`、`.zip`、`.tar`、`.gz`、`.7z`、`.rar`、`.exe`、`.dmg`、`.pkg`），并对允许的开源图片（`.png`、`.svg`、`.webp`）设置 **`<= 1 MiB`（`1,048,576 B`）** 上限。开源场景优先使用代码生成模板（如 `core/skills/slides-craft/scripts/slides_build_pptx.py` + JSON 设计令牌）。
+4. **宿主上下文预算门禁（写入前强校验）**
+   - `--host antigravity` 会在写入任何文件前校验**完整投影后的宿主目录**：单行双引号英文 `description` 目标 `<= 160 B`（`> 180 B` 硬失败），全量 `- <name>: <description>\n` 索引 **`<= 28,000 B`**。超限立即以 `E_HOST_BUDGET_EXCEEDED` 失败闭合，零部分写入。
+5. **安全删除、软链拦截、排他锁与可回滚**
+   - 删除操作统一执行**软归档**至 `_archive/<run_id>/`，避免误删不可恢复。
+   - 在宿主侧删除公开子智能体**绝不**删除 `--core`；状态文件会标记 `detached_on_host: true` 防止僵尸重建（宿主手动重新创建同名文件会自动清除该标记）。
+   - 受管目录内出现任何符号链接立即以 `E_SYNC_SYMLINK_REJECTED` 拦截。
+   - 写入命令持有非阻塞排他文件锁（`<state_dir>/sync.lock`），竞争时返回 `E_SYNC_LOCKED`。
+   - 每次写入型 `merge`（及 `resolve`）均会在 `<state_dir>/snapshots/` 的 **5 轮环形快照池**保存写入前字节快照，可通过 `sync rollback` 字节级无损回滚。
+6. **严格开源反哺闸门（必须人工确认）**
+   - 将私有子智能体改进反哺到 `ruskalong/pobbot-subagents` 时，**必须**通过 `sync promote <slug> --upstream-repo <dir>`（自动剥离 `POB_ONLY_KEYS`，校验 9 前缀命名、英文正文、不可见字符、安全扫描、`deny-terms.txt`、二进制防火墙与 28 KB 预算），再执行 `./bin/pob-subagents check --core <dir> --strict-oss --json` 确认 `error_count == 0`。
+   - **严禁（NEVER）** 在未经人类审阅脱敏 Diff 并明确批准前执行 `git push`、发起 PR 或向中转站提交数据。
 
-为什么恰好是 **9 个前缀**——既不是模糊的两个标签（「执行」与「检查」），也不是五十个彼此重叠的岗位头衔？因为真实的专业协作可以自然拆解为 **4 个职责象限**，各自拥有清晰的优化目标与写入权限：
+### 2. 宿主适配器与默认路径
 
-- **取证与定型（`find · data · design`）** — 先采集一手证据、用数据与模型验证，再锁定最小边界，避免未经推敲就仓促开工。
-- **构建与交付（`dev · note · ops`）** — 在窄而互斥的写入范围内专注落地：工程代码、清晰文稿与研报，或部署与发布运维。
-- **独立把关（`qa · review`）** — 严格只读的制衡搭档：`qa` 用真实测试与仿真证明行为；`review` 对安全、视觉质感、文案或投资逻辑握有对抗式否决权。
-- **编制自治理（`team`）** — 持续巡检职责重叠、裁剪范围膨胀并守住上下文预算，让原子队列越用越精炼而非越堆越重。
-
-| 前缀 | 权限模式 | 单一目标 | 制衡搭档（`⇄`） | 真实示例（研发 & 行研） |
-| --- | --- | --- | --- | --- |
-| **`find`** | 只读 | 在形成结论前采集一手事实、开源参照与原始信号 | `data · note` | `find-github`、`find-industry` |
-| **`data`** | 只读 | 度量业务与性能指标、排障归因并搭建量化模型 | `design · find · review` | `data-perf`、`data-model` |
-| **`design`** | 限定写入（方案） | 在动工前确定架构、接口、数据结构与体验边界 | `review · data` | `design-arch`、`design-game` |
-| **`dev`** | 限定写入（代码） | 严格在指定写路径内编写与修改生产代码 | `qa · review` | `dev-game-rust`、`dev-game-apple` |
-| **`note`** | 限定写入（文稿） | 将核实后的事实提炼为高管研报、README 与命名 | `find · review` | `note-readme`、`note-research` |
-| **`ops`** | 限定写入（运维） | 负责部署、打包、清理与外部平台发布运维 | `qa · review` | `ops-cf`、`ops-clean` |
-| **`qa`** | 只读（生产代码） | 通过单测、仿真与端到端实测证明真实运行表现 | `dev · ops` | `qa-game-sim`、`qa-game-e2e` |
-| **`review`** | 只读 | 对安全、视觉、文案或研究逻辑行使独立对抗式否决 | `dev · design · data` | `review-security`、`review-bear` |
-| **`team`** | 编制治理 | 审计原子重叠、裁剪越界职责并守护上下文预算 | `其余 8 大前缀` | `team-audit`、`team-build` |
-
-#### 朴素英文命名律与上下文预算纪律
-
-- **严格 `<prefix>-<role>` 语法**：通用标准核心采用清晰的两段式命名（如 `review-security`、`data-perf`、`note-readme`），垂类包按需增加场景段（如 `dev-game-rust`）。
-- **朴素日常英文词**：用最直观的基础词锚定立场与权限，无论全球人类读者还是 AI 调度器，看一眼名字就能在 1 秒内判断它该做什么、能改什么，杜绝生僻缩写与内部黑话。
-- **上下文预算铁律**：单条原子描述严格控制在 `<= 160 B`，整支队列路由清单总计 `<= 28 KB`，从机制上避免队列扩充后被宿主系统静默裁切。
-
-### 硬 + 软双层隐私防火墙
-
-> **方法论与原子结构开源；个人隐私、客户名称与真实业务数据永远只留在本地。**
-
-- **本地自定义敏感词库（`~/.pob-atoms/deny-terms.txt`）**：每行写一个公司名、客户名、项目代号或个人标识（`chmod 600`，永不提交到任何仓库）。`--strict-oss` 会自动加载并对大小写不敏感匹配执行硬拦截。
-- **机械门禁**：顶层目录白名单、`.gitignore` 锁死 `overlay/`、`data/`、`clients/`、`private/`、`notes/` 及原始数据/密钥文件（`*.env*`、`*.sqlite*`、`*.csv`、`*.xlsx`、`*.pdf`、`*.pem`、`*.key`）、15 条静态安全扫描、隐私泄露检测与 Antigravity `<subagents>` 字节预算（单条描述 `<= 160 B`，总计 `<= 28,000 B`）。
-- **人工确认闸门**：任何反哺提交前，AI 必须先按抽象阶梯（[`PRIVACY_BOUNDARY.md`](./PRIVACY_BOUNDARY.md)）剥离业务上下文、向你展示完整脱敏 Diff，并等待你明确批准。
-
-### 三档零门槛反哺通道
-
-实战中沉淀出更锐利的审校规则或新垂类包？按最顺手的方式反哺社区：
-
-| 档位 | 适用人群 | 提交方式 |
+| `--host` 取值 | 默认宿主 Agents 目录 | 预算门禁 |
 | --- | --- | --- |
-| **Tier 1 · GitHub PR** | 习惯使用 `gh` 的开发者 | 按 `.github/PULL_REQUEST_TEMPLATE.md` 提交标准 Fork/分支 PR |
-| **Tier 2 · 免 GitHub 中转通道** | 零代码用户与国内直连场景 | 人工确认脱敏 JSON 后提交至 `POST https://pobbot.com/api/atoms/submit`（服务端二次校验，审核通过后同步发布至镜像与 GitHub） |
-| **Tier 3 · 2 分钟引导配置** | 希望获得个人 GitHub 主页署名 | 见 [`docs/CONTRIBUTE_NO_GIT.md`](./docs/CONTRIBUTE_NO_GIT.md)：用 `gh auth login --web` 8 位验证码或 `pob-atoms submit --web-url` 预填网页链接一键提交 |
+| `antigravity` *(默认)* | `~/.gemini/config/agents` | 开启（`desc <= 160 B` 告警 / `180 B` 拦截，总计 `<= 28,000 B`） |
+| `claude-code` | `~/.claude/agents` | 关闭（仍校验 UTF-8 与软链） |
+| `opencode` | `~/.config/opencode/agents` | 关闭（仍校验 UTF-8 与软链） |
+| `codex` | `~/.codex/agents` | 关闭（仍校验 UTF-8 与软链） |
+
+默认私有库目录：`~/.local/share/pob-atoms/private`。默认状态目录：`$XDG_STATE_HOME/pob-atoms/host-sync/<host>`（macOS 默认：`~/Library/Application Support/pob-atoms/host-sync/<host>`；Linux 默认：`~/.local/state/pob-atoms/host-sync/<host>`）。
+
+### 3. 标准 5 步智能体执行流程
+
+请严格按以下顺序调用（AI 智能体务必始终附带 `--json`）：
+
+```bash
+# 第 1 步：只读检查同步状态与预测的宿主预算
+./bin/pob-subagents sync status --core . --host antigravity --json
+
+# 第 2 步：预演合并计划（若 code != "OK"，立即停下排查）
+./bin/pob-subagents sync merge --core . --host antigravity --dry-run --json
+
+# 第 3 步：执行三方合并（自动写入 5 轮环形快照）
+./bin/pob-subagents sync merge --core . --host antigravity --json
+
+# 第 4 步：若返回 E_SYNC_CONFLICT 或 E_SYNC_ADOPT_REQUIRED：
+#   4a) 查看三方 unified diff
+./bin/pob-subagents sync diff <slug> --core . --host antigravity --json
+#   4b) 显式解决冲突（语义不明确时先请示人类）
+./bin/pob-subagents sync resolve <slug> --keep pobbot|host|upstream|local --core . --host antigravity --json
+#       （若为二进制伴生资产冲突，追加：--asset <relative/path>）
+#       （若为首次同步双方分叉，重跑 merge 并显式指定：--adopt pobbot|host）
+
+# 第 5 步：仅当需要将脱敏后的通用方法反哺公开仓库时：
+./bin/pob-subagents sync promote <slug> --upstream-repo <oss_repo> --dry-run --json
+./bin/pob-subagents sync promote <slug> --upstream-repo <oss_repo> --json
+./bin/pob-subagents check --core <oss_repo> --strict-oss --json
+# 确认 ok == true 且 error_count == 0 后，向人类展示 Diff 并请求批准再提交 PR/push。
+```
+
+### 4. CLI 完整命令速查（`pob-subagents` / `pob-atoms`）
+
+| 命令 | 精确参数 | 作用 |
+| --- | --- | --- |
+| `sync status` | `[--core] [--private-dir] [--host] [--host-dir] [--host-assets-dir] [--state-dir] [--json]` | 查看 12 态同步状态、未解决冲突与预测宿主预算。 |
+| `sync diff [slug]` | 同上通用同步参数 | 输出 `pobbot_vs_host`、`base_vs_pobbot` 与 `base_vs_host` 三组 diff。 |
+| `sync merge` | 通用参数 + `[--dry-run] [--adopt pobbot\|host] [--slug <slug>]` | 执行 YAML 字段合并 + 正文 `diff3` + 二进制 SHA-256 同步并存快照。 |
+| `sync resolve <slug>` | 通用参数 + `--keep pobbot\|host\|upstream\|local [--asset <rel>]` | 显式解决 Markdown 或二进制伴生资产冲突（存快照）。 |
+| `sync promote <slug>` | `--upstream-repo <dir> [--private-dir] [--dry-run] [--deny-terms <file>] [--json]` | 经由 strict-oss、二进制防火墙与预算门禁将私有角色晋升至开源仓库。 |
+| `sync rollback [run_id]` | 同上通用同步参数（默认最近一轮） | 字节级恢复写入前文件、`state.json`、`base/`、`base-upstream/` 与 `conflicts/`。 |
+| `check` | `[--config] [--core] [--overlay] [--strict-oss] [--deny-terms] [--json]` | 运行静态安全、Antigravity 预算、索引一致性与严格脱敏扫描。 |
+| `build-index` | `[--core] [--json]` | 确定性重建根目录 `index.json`。 |
+| `init-hooks` | `[--core] [--json]` | 安装本地 Git `pre-commit` 严格脱敏防泄露钩子。 |
+| `submit` | `--file <rel> [--core] [--via-relay] [--web-url] [--handle] [--title] [--rationale] [--counterpart] [--relay-url] [--deny-terms] [--dry-run] [--json]` | 生成脱敏中转提交包或预填 GitHub 网页 PR 链接。 |
+| `registry` | `[--registry auto\|github\|pobbot] [--json]` | 检测双源容灾主源（`github` 或 `pobbot.com/atoms/`）。 |
+| `apply` / `pull` / `snapshot` / `rollback` / `route` / `dispatch` / `propose` | 详见 `./bin/pob-subagents <cmd> --help` | 多机队列物化、SSH/WS 路由派单与提案分支。 |
+
+### 5. 退出码与机器可读错误码表
+
+| 退出码 | 错误码 | 含义与智能体标准动作 |
+| --- | --- | --- |
+| `0` | `OK` | 成功，零错误、零未解决冲突。 |
+| `1` | `E_SYNC_CONFLICT` | 存在未解决的正文、Frontmatter、删改、上游或二进制冲突；先 `sync diff --json`，再 `sync resolve`。 |
+| `1` | `E_SYNC_ADOPT_REQUIRED` | 首次同步发现双方无共同基线且内容分叉；显式使用 `--adopt pobbot\|host` 或 `sync resolve`。 |
+| `1` | `E_SYNC_LOCKED` | 另一个进程正持有 `sync.lock`；等待后重试，切勿强删锁文件。 |
+| `1` | `E_HOST_BUDGET_EXCEEDED` | 预测的 Antigravity 队列超过 `28,000 B`（或单条描述 `> 180 B`）；精简描述或分离角色。 |
+| `1` | `E_SYNC_INVALID_INPUT` | 非法 slug、路径穿越（`..`）、不支持的 `--host`/`--keep`/`--adopt`、非 UTF-8 或含 NUL 字节的 `.md`。 |
+| `1` | `E_SYNC_SYMLINK_REJECTED` | 受管目录或状态/锁路径中检测到符号链接；替换为普通文件。 |
+| `1` | `E_SYNC_PROMOTE_BLOCKED` | `sync promote` 被脱敏扫描、敏感词库、9 前缀规则、专有二进制、超 `1 MiB` 图片或预算门禁拦截。 |
+| `1` | `E_SYNC_ROLLBACK_ERROR` | 找不到快照目录、非法 `run_id` 或快照清单不完整。 |
+| `1` | `E_SYNC_IO_ERROR` | 锁文件打开失败或 `state.json` 损坏；排查权限或从快照回滚。 |
+| `2` | `E_CHECK_FAILED` | 静态门禁（`check --strict-oss`）失败；逐项修复 `findings[]`。 |
+| `3` | `E_GIT_DIRTY`、`E_GIT_DIVERGED`、`E_GIT_DIRTY_OR_DIVERGED` | 队列 Git 仓库存在未提交改动或分叉。 |
+| `4` | `E_UNMANAGED_COLLISION` | `apply` 检测到未受管同名文件（确认后再显式传 `--adopt`）。 |
+| `5` | `E_HOST_UNREACHABLE`、`E_HOST_BOOTSTRAP_REQUIRED` | 远端主机不可达或待初始化。 |
+| `6` | `E_AUTH_FAILED` | 鉴权失败。 |
+
+### 6. 12 态路由与合并真值表
+
+| # | 状态（`status`） | Base / PobBot / Host | 确定性动作 |
+| --- | --- | --- | --- |
+| T1 | `clean` | 相同 / 相同 / 相同 | 无操作。 |
+| T2 | `new_pobbot` | 无 / 有 / 无 | 剥离 `POB_ONLY_KEYS` 后写入宿主，并保存 `base/`。 |
+| T3 | `new_host` | 无 / 无 / 有 | 导入 `--private-dir/<slug>/ATOM.md`（强制 `shareable: false`），并保存 `base/`。 |
+| T4 | `both_new_identical` | 无 / 同* / 同* | 自动采纳，保存 `base/`（*指剥离宿主不可见字段后完全一致）。 |
+| T5 | `both_new_divergent` | 无 / 异 / 异 | 失败闭合（`E_SYNC_ADOPT_REQUIRED`），需显式传 `--adopt pobbot\|host`。 |
+| T6 | `ff_pobbot_to_host` | 有 / 已改 / 未改 | 投影并快进到宿主，更新 `base/`。 |
+| T7 | `ff_host_to_pobbot` | 有 / 未改 / 已改 | 合并回私有层（`shareable: false`，保留 `POB_ONLY_KEYS`）；公开角色自动派生 `private_override` + `base-upstream/`。 |
+| T8 | `three_way_clean` | 有 / 已改 / 已改（不重叠） | 无损 YAML 字段合并 + 纯 `diff3`；同时更新私有层、投影后的宿主与 `base/`。 |
+| T9 | `three_way_conflict` | 有 / 已改 / 已改（重叠） | **停止**（`E_SYNC_CONFLICT`）；仅将冲突预览写入 `<state_dir>/conflicts/`，绝不动 live 宿主。 |
+| T10 | `deleted_on_pobbot` | 有 / 无 / 未改 | 软归档宿主文件至 `_archive/<run_id>/`，清理 base 与状态。 |
+| T11 | `deleted_on_host` | 有 / 未改 / 无 | 公开角色标记 `detached_on_host: true`（绝不删 `--core`）；纯私有角色软归档私有目录。 |
+| T12 | `both_deleted` | 有 / 无 / 无 | 清理过期 base 与状态条目。 |
+
+引擎同时输出以下衍生状态：`modify_delete_conflict`（一侧删除一侧修改 -> `E_SYNC_CONFLICT`）、`upstream_update_clean`（上游开源更新已自动三方合入 `private_override`）、`upstream_conflict`（上游开源更新与本地覆盖层冲突 -> `E_SYNC_CONFLICT`）、`detached_on_host`（防僵尸重建锁）、`binary_ff`（伴生二进制 SHA-256 快进）、`binary_conflict`（伴生二进制冲突 -> `E_SYNC_CONFLICT`，需用 `--asset` 解决）。
 
 ---
 
-## 核心文档与本地校验
+## 内置公开队列（57 个子智能体与 15 个可执行技能）
 
-- **AI 入口与索引**：[`llms.txt`](./llms.txt) · [`index.json`](./index.json) · [`AGENTS.md`](./AGENTS.md)
-- **安全与贡献规范**：[`PRIVACY_BOUNDARY.md`](./PRIVACY_BOUNDARY.md) · [`docs/CONTRIBUTE_NO_GIT.md`](./docs/CONTRIBUTE_NO_GIT.md) · [`schemas/`](./schemas/)
+以下数量直接核验自 [`index.json`](./index.json)（全量 `max description_bytes = 160 B`）：
+
+| 层级 | 目录 | 规模 | 内容 |
+| --- | --- | --- | --- |
+| **Layer 1 · 标准核心** | [`core/agents/`](./core/agents/) | **44 个子智能体** | 覆盖 9 大核心前缀（`dev`、`qa`、`review`、`design`、`data`、`find`、`note`、`ops`、`team`）及中立通用的演示文稿双角色（`note-slides` + `review-slides`）。 |
+| **Layer 1.5 · `game-2d` 垂类包** | [`packs/game-2d/`](./packs/game-2d/) | **9 个子智能体** | `design-game`、`dev-game-rust`（`no_std` 核心）、`dev-game-apple`、`dev-game-android`、`dev-game-3ds`、`dev-game-art`、`qa-game-sim`、`qa-game-e2e`、`review-game`。 |
+| **Layer 1.5 · `industry-research` 垂类包** | [`packs/industry-research/`](./packs/industry-research/) | **4 个子智能体** | 零代码行研团队：`find-industry` + `data-model` <-> `review-bear`（空头否决）-> `note-research`。 |
+| **可执行技能工具箱** | [`core/skills/`](./core/skills/) | **15 个技能** | 纯 `--json` 确定性脚本与规则包，通过 `skill_bindings` 与子智能体绑定。 |
+
+### 重点工具型技能速览
+
+| 技能（`core/skills/<name>`） | 绑定子智能体 | 核心能力 |
+| --- | --- | --- |
+| **`slides-craft`** | `note-slides`、`review-slides` | **中立通用 PPT 制作 + 审校双角色**：16:9 `.pptx` 生成器（`slides_build_pptx.py`，标准库 OOXML 或 `python-pptx`，支持 `--tokens` 换肤）、飞书/Lark XML 与 `.pptx` 作者自检（`slides_preflight.py`），以及严格只读 Gate A-D 审计器（`slides_audit.py`，强制 100% 高清截图覆盖）。 |
+| **`agent-self-evolution`** | `dev-tool`、`team-audit`、`team-build` | 7 类踩坑转确定性脚本方法论与 CLI（`evolve_toolbelt.py`），把重复人工检查固化为带测试工具。 |
+| **`product-boundary-audit`** | `review-scope` | 确定性防过度设计审计器，检测跨仓耦合、权限膨胀、重型模型残留、重复保姆层及违反 Non-Goals。 |
+| **`jsonl-session-forensics`** | `data-debug` | 模式无关的 JSONL 会话日志取证工具（`summary`、`timeline`、`anomalies`、`correlate`），自动脱敏密钥。 |
+| **`agent-fleet-audit`** | `team-audit` | 子智能体队列静态审计器，校验 YAML、字节预算、9 前缀命名、只读权限漂移与 PII/路径泄露。 |
+| **`claims-vs-code`** | `review-truth` | 对照源码证据核查 README/界面声明（离线、无遥测、免费、开源、体积与延迟）。 |
+| **`cleanroom-security`** | `review-ready` | 隔离洁净室安全审计，探测 `O_NOFOLLOW` 软链逃逸、硬编码个人路径、密钥文件与 `env -i` 冒烟启动。 |
+| **`code-bloat-scan`** | `review-code` | 多语言大文件/长函数/职责混杂扫描器，输出确定性拆分建议。 |
+| **`pii-redact-scan`** | `ops-clean` | 密钥、高熵串、个人隐私、家目录路径与内网 IP 扫描器，支持预览与原子脱敏。 |
+| **`cf-d1-safe`** | `ops-cf` | Cloudflare D1 SQL 预检、分级、快照与防误删执行器，输出行变更回执。 |
+| **`i18n-parity-audit`** | `review-lang` | 核查 Apple `.xcstrings`、JSON 语言包与 Android `strings.xml` 的缺失键、格式漂移与文本膨胀。 |
+| **`ios-store-gate` / `ios-visual-matrix` / `ios-device-ship`** | `review-appstore`、`qa-game-e2e`、`review-ui`、`dev-game-apple` | App Store 上架合规检查、多机型模拟器截图矩阵与无线真机安装校验。 |
+| **`tactile-paper-lint`** | *(AST 规则包)* | 面向 SwiftUI 与 Web 的 Tactile Paper UI、CSP 安全与 Reduce Motion `ast-grep` 规则集。 |
+
+---
+
+## 边界、非目标与隐私姿态
+
+- **非目标（Non-Goals）**：本仓库是**角色标准库、技能工具箱与同步引擎**，不是 Agent 运行时，不是大模型中转代理，也绝不用于存放公司内部模板、专有 `.pptx`/`.xlsx` 文件、密钥或客户数据。
+- **隐私防火墙**：请在 `~/.pob-atoms/deny-terms.txt`（`chmod 600`，每行一个雇主/客户/代号）维护本地敏感词库。`check --strict-oss` 与 `sync promote` 会自动加载并与 `.gitignore`、顶层白名单共同拦截。详见 [`PRIVACY_BOUNDARY.md`](./PRIVACY_BOUNDARY.md)。
+- **三档反哺通道**：（1）标准 GitHub PR；（2）免 GitHub 中转提交 `POST https://pobbot.com/api/atoms/submit`；（3）通过 `./bin/pob-subagents submit --web-url` 生成预填网页 PR 链接（见 [`docs/CONTRIBUTE_NO_GIT.md`](./docs/CONTRIBUTE_NO_GIT.md)）。
+
+## 本地校验与开源协议
 
 ```bash
 python3 -m unittest discover -s tests -q
-./bin/pob-atoms check --core . --strict-oss --json
+./bin/pob-subagents check --core . --strict-oss --json
 ```
 
-## 开源协议
+核心文件：[`llms.txt`](./llms.txt) · [`index.json`](./index.json) · [`AGENTS.md`](./AGENTS.md) · [`PRIVACY_BOUNDARY.md`](./PRIVACY_BOUNDARY.md) · [`schemas/`](./schemas/)
 
-[MIT](./LICENSE)
+基于 [MIT License](./LICENSE) 开源。

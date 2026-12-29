@@ -62,6 +62,15 @@ Visual polish **NEVER** overrides broken usability. If ANY check below fails, **
 3. **Progressive Disclosure & Empty-State Hiding**: Keep default visible controls minimal on focused panels/dialogs (prefer **<= 4-5 controls**). Zero-count secondary lists/logs/histories and power-user/debug toggles MUST be auto-hidden when empty or tucked under `Advanced` — never dump empty `Items (0)` blocks across half the viewport on first open.
 4. **One-Shot Over Forced Multi-Step Wizard**: If a task can be **1 input + 1 button -> immediate result**, **reject** multi-step engineering wizards (`1. Prepare -> 2. Parse/Import -> 3. Run -> 4. Confirm`).
 
+### F. Marketing Visuals & Hardware Screen-Composite 4× Magnification Gate (Mandatory)
+When auditing store screenshots, promo visuals, or hardware screen-composites, crop and inspect at **4× magnification**. Any hit below triggers immediate **`FAIL` / `REVISE`**:
+1. Pure black, blank, or placeholder empty screen.
+2. Screen composite clipping inner metal bezels or showing perspective drift.
+3. Hard 90° rectangular black box cutting across a rear-facing or angled device.
+4. Visible background feathering seams or color-banding discontinuities.
+5. Orphaned headline words, awkward hyphen/bracket line breaks, or exposed engineering abbreviations.
+6. Cross-locale mixing (e.g., English UI or mixed-language time/status bar inside a Chinese localized visual).
+
 ## 3. Standard Workflow
 1. First evaluate the screen cold as a non-technical user against **Section E** (primary action visibility, jargon scan, visible control count, empty-state sprawl, step count).
 2. Inspect CSS custom properties, inline styles, and component markup via `read_file` and `run_command` (e.g., extracting unique hardcoded hex counts, inspecting layout grids, and grepping UI copy for internal jargon). For iOS Simulator multi-device / light+dark / locale screenshot audits, run:

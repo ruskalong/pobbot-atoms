@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0",
+  "theme_name": "ExecutiveSlateBlue",
+  "canvas": {
+    "aspect_ratio": "16:9",
+    "width_in": 13.333,
+    "height_in": 7.5,
+    "width_pt": 960.0,
+    "height_pt": 540.0
+  },
+  "palette": {
+    "deep_ink": "#111827",
+    "primary_accent": "#1D4ED8",
+    "secondary_accent": "#0284C7",
+    "paper": "#FFFFFF",
+    "soft_canvas": "#F4F6F9",
+    "accent_tint": "#EFF6FF",
+    "muted_ink": "#525B6B",
+    "hairline": "#DCE2EA",
+    "warning": "#B45309",
+    "danger": "#B91C1C"
+  },
+  "allowed_hex": [
+    "#111827",
+    "#1D4ED8",
+    "#0284C7",
+    "#FFFFFF",
+    "#F4F6F9",
+    "#EFF6FF",
+    "#525B6B",
+    "#DCE2EA",
+    "#B45309",
+    "#B91C1C"
+  ],
+  "allowed_rgba": [
+    "rgba(17, 24, 39, 1)",
+    "rgba(29, 78, 216, 1)",
+    "rgba(2, 132, 199, 1)",
+    "rgba(255, 255, 255, 1)",
+    "rgba(244, 246, 249, 1)",
+    "rgba(239, 246, 255, 1)",
+    "rgba(82, 91, 107, 1)",
+    "rgba(220, 226, 234, 1)",
+    "rgba(180, 83, 9, 1)",
+    "rgba(185, 28, 28, 1)"
+  ],
+  "typography": {
+    "heading_font": "Helvetica Neue",
+    "body_font": "Arial",
+    "cjk_font": "PingFang SC",
+    "title_pt_range": [22.0, 26.0],
+    "min_primary_pt": 12.0,
+    "min_body_pt": 10.5,
+    "hard_min_pt": 9.5,
+    "max_cjk_orphan_chars": 2
+  },
+  "geometry": {
+    "max_preset_handlers": 4.0,
+    "max_chart_border_radius_px": 4.0,
+    "max_chart_svg_rx": 4.0,
+    "max_image_aspect_ratio_error_pct": 1.0,
+    "min_asset_width_px": 800,
+    "min_asset_height_px": 450,
+    "min_asset_dpi": 144,
+    "require_transparent_chart_corners": true
+  },
+  "hygiene": {
+    "placeholder_patterns": [
+      "TODO",
+      "TBD",
+      "FIXME",
+      "Lorem ipsum",
+      "Click to add text",
+      "Click to add title",
+      "Insert text here",
+      "PLACEHOLDER"
+    ],
+    "forbidden_icon_fallbacks": [
+      "setting.svg",
+      "fallback-icon.svg"
+    ],
+    "known_fallback_icon_names": [
+      "ai-chip",
+      "agent-bot",
+      "bar-chart",
+      "cloud-cluster",
+      "data-pipeline",
+      "gear-cog",
+      "line-chart",
+      "llm-model",
+      "magic-wand",
+      "microservice",
+      "pie-chart",
+      "rocket-launch",
+      "server-rack",
+      "shield-check",
+      "sparkle",
+      "sparkles",
+      "workflow-node"
+    ],
+    "default_banned_terms": []
+  }
+}

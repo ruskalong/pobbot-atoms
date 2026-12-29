@@ -1,155 +1,262 @@
 <p align="center">
-  <img src="./docs/assets/hero-orthogonal-atoms.png" alt="pobbot-atoms — Simple atoms. Scale is intelligence. Small, focused atoms with independent checks and balances." width="100%" />
+  <img src="./docs/assets/subagents-hero.png" alt="PobBot Subagents — Simple atoms. Scale is intelligence. 57 orthogonal AI subagents and 15 executable skills with a zero-dependency 3-way sync protocol." width="100%" />
 </p>
 
 <p align="center">
-  <strong>English</strong> · <a href="./README.zh-CN.md">简体中文</a>
-  &nbsp;&nbsp;|&nbsp;&nbsp;
-  <a href="https://pobbot.com/atoms/">pobbot.com/atoms/</a> · <a href="./llms.txt">llms.txt</a> · <a href="./AGENTS.md">AGENTS.md</a> · <a href="./LICENSE">MIT</a>
+  <strong>English</strong> | <a href="./README.zh-CN.md">简体中文</a>
+  &nbsp;&middot;&nbsp;
+  <a href="#mandatory-agent-execution-protocol">Agent Protocol</a>
+  &nbsp;&middot;&nbsp;
+  <a href="./llms.txt">llms.txt</a>
+  &nbsp;&middot;&nbsp;
+  <a href="./LICENSE">MIT</a>
 </p>
+
+---
+
+**PobBot Subagents** ([`ruskalong/pobbot-subagents`](https://github.com/ruskalong/pobbot-subagents); legacy alias: `pobbot-atoms`) is an open-source library of **57 orthogonal AI subagents**, **15 deterministic CLI skills**, and a **zero-dependency Git-style 3-way sync protocol** for **Antigravity, Claude Code, OpenCode, and Codex**.
+
+It is the open-source companion to **[PobBot](https://github.com/ruskalong/pobbot)** and requires zero client dependency. Its design philosophy is **Atomic Intelligence**: *simple, focused specialists with independent checks and balances, composed at scale*.
 
 ---
 
 ## Why This Exists
 
-One general-purpose assistant handles short prompts effortlessly, then hits three structural walls on real work:
+A single general-purpose assistant handles short prompts well, then hits four structural walls in real work:
 
-1. **Divided attention** — Asking a single conversation to plan, build, verify, critique, and write spreads focus thin. As the thread grows, every judgment softens.
-2. **Self-review bias** — When the same assistant is responsible for both producing and reviewing its own work—whether a code patch or an investment memo—it tends to defend its own assumptions instead of surfacing what is missing.
-3. **The privacy dilemma** — Teams either lock useful working habits inside private folders or accidentally expose client names, spreadsheets, and local paths the moment they share prompts publicly.
+1. **Divided attention** — One conversation juggling planning, coding, testing, critique, and writing loses sharpness as context grows.
+2. **Self-review bias** — When the same agent both builds and evaluates its own work (a patch, a slide deck, or an investment memo), it defends its assumptions instead of surfacing defects.
+3. **Overwrite chaos across hosts** — Copying agent Markdown files across Antigravity, Claude Code, OpenCode, and Codex silently clobbers local edits, strips private metadata, or corrupts files with merge conflict markers.
+4. **The privacy dilemma** — Teams either lock reusable workflows inside private folders or accidentally leak client names, internal decks (`.pptx`/`.xlsx`/`.pdf`), and local paths when sharing publicly.
 
 ## First Principles: Simple Atoms. Scale Is Intelligence.
 
-Splitting work across specialist atoms is not roleplay. It is **separation of objectives and independent checks and balances**—the institutional structure of reliable AI work.
+Splitting work into narrow subagents is not roleplay. It is **separation of objectives and independent checks and balances**. A `dev` subagent succeeds by shipping clean code; strictly read-only `qa` and `review` subagents succeed by finding flaws before release. **No subagent reviews its own work.**
 
-A `dev` atom succeeds by shipping clean code; read-only `qa` and `review` atoms succeed by finding flaws before release. In industry research, `find-industry` and `data-model` assemble primary facts and unit economics, while `review-bear` holds an independent veto before `note-research` can publish. **No atom reviews its own work.**
-
-| Dimension | One General-Purpose Assistant | `pobbot-atoms` |
+| Dimension | Single Assistant or Ad-Hoc Copies | PobBot Subagents |
 | --- | --- | --- |
-| **Scope of focus** | One conversation juggling creation, verification, and critique | Small, focused atoms with narrow boundaries under 9 clear prefixes |
-| **Quality control** | Both producing and reviewing its own work; blind spots go unchallenged | Independent read-only verifiers (`dev ⇄ qa · review`, `data-model ⇄ review-bear`) |
-| **Privacy boundary** | Reusable workflows and private client material mixed together | Shared methodology in public OSS; private overlays and client files stay local forever |
-| **Ease of adoption** | Often assumes Git fluency, terminal setup, and engineering habits | Zero-CLI, zero-GitHub entry via `llms.txt` + optional stdlib Python CLI |
-
-### Four Core Values
-
-- **Open Methodology × Local Private Data** — Reusable role definitions, checklists, and audit rules live in public MIT files; your private projects, client briefs, spreadsheets, and credentials never leave your machine.
-- **Global GitHub × China-Direct Mirror** — Dual-source auto-failover across `github.com/ruskalong/pobbot-atoms` and `pobbot.com/atoms/` (Cloudflare Workers + D1/R2), backed by one unified review queue with zero drift.
-- **Built for Both Developers & Non-Coders** — The same checks-and-balances architecture serves software engineers (`core/`, `packs/game-2d/`) and non-technical analysts or industry researchers (`packs/industry-research/`).
-- **AI-Native Self-Evolving Protocol** — `llms.txt`, `index.json`, and `AGENTS.md` let your AI install the right pack in one prompt, verify SHA-256 integrity, and propose sanitized improvements only after your explicit approval.
+| **Focus & Scope** | One thread juggling creation, verification, and critique | 57 narrowly scoped subagents under plain-English naming |
+| **Quality Control** | Author checks its own output; blind spots survive | Disjoint read-only verifiers (`dev <-> qa · review`, `note-slides <-> review-slides`, `find · data <-> review-bear`) |
+| **Multi-Host Sync** | Manual overwrite or `git merge` leaving broken conflict markers | Fail-closed YAML field merge + pure `diff3` + binary SHA-256 tracking (`0` git calls) |
+| **Privacy Boundary** | Reusable workflows mixed with client decks and secrets | Public OSS immutable on host; private vault (`shareable: false`) stays local forever |
+| **Host Context Safety** | Unbounded prompt lists silently evicted by host limits | Pre-write Antigravity gate (`description <= 160 B`, fleet index `<= 28,000 B`) |
 
 ---
 
 ## 1-Minute Quickstart
 
-### Path A · Zero-CLI & Zero-GitHub (For Anyone, Direct Access in China)
+### Path A: Zero-CLI / Zero-GitHub (Paste to Any AI Agent)
 
-No Git, no terminal configuration, and no GitHub account required. Paste one sentence into **Antigravity, Claude Code, Codex, or Cursor**:
+No Git, no terminal setup, and no GitHub account required. Paste this prompt into **Antigravity, Claude Code, OpenCode, or Codex**:
 
 ```text
-Read https://pobbot.com/atoms/llms.txt (or https://github.com/ruskalong/pobbot-atoms),
-then read index.json, AGENTS.md, and PRIVACY_BOUNDARY.md.
-Install the pack I need (industry research: packs/industry-research/;
-software engineering: core/ or packs/game-2d/), create my private local overlay
-outside this repo, and guide me to set up ~/.pob-atoms/deny-terms.txt.
+Read https://github.com/ruskalong/pobbot-subagents (or China-direct mirror https://pobbot.com/atoms/llms.txt),
+then inspect index.json, AGENTS.md, and PRIVACY_BOUNDARY.md.
+Install the subagents I need (software engineering: core/ or packs/game-2d/;
+industry research: packs/industry-research/; decks: note-slides + review-slides + slides-craft),
+create my private vault directory outside this repo with shareable: false,
+and obey the Mandatory Agent Execution Protocol in README.md strictly without guessing.
 ```
 
-What your AI sets up for you:
-- **Industry Research (`packs/industry-research/` · 4 atoms)**: `find-industry` (primary-source facts) + `data-model` (quantitative & unit-economics model) ⇄ `review-bear` (adversarial bear-case veto) → `note-research` (executive memo).
-- **Standard Core (`core/` · 41 atoms + 10 deterministic skills)** & **2D Game Factory (`packs/game-2d/` · 9 atoms)**: Software engineering, design, QA, review, data, research, writing, ops, and cross-platform 2D game atoms—plus 10 zero-PII CLI scripts under `core/skills/`—all verified against `index.json` SHA-256 hashes.
+### Path B: Zero-Dependency CLI (`./bin/pob-subagents`)
 
-### Path B · Optional CLI (Power Users & CI)
-
-Zero third-party dependencies—runs on standard Python 3.10+ across macOS and Linux. Every command supports `--json`, returning `{"ok": bool, "code": str, "data": ..., "findings": [...]}`.
+Requires only Python 3.10+ standard library (macOS, Linux, Windows). Both `./bin/pob-subagents` (canonical) and `./bin/pob-atoms` (legacy alias) invoke the exact same entrypoint. Every command accepts `--json` and returns a uniform envelope: `{"ok": bool, "code": str, "data": {...}, "findings": [...]}`.
 
 ```bash
-# 1. Run 15-rule safety, byte-budget, index consistency & zero-leak firewall checks
-./bin/pob-atoms check --core . --strict-oss --json
+# 1. Inspect 3-way sync state & projected host context budget (read-only)
+./bin/pob-subagents sync status --core . --host antigravity --json
 
-# 2. Deterministically rebuild root index.json after editing atoms or packs
-./bin/pob-atoms build-index --core . --json
+# 2. Preview 3-way merge plan without modifying any file
+./bin/pob-subagents sync merge --core . --host antigravity --dry-run --json
 
-# 3. Install the local Git pre-commit strict-oss firewall hook
-./bin/pob-atoms init-hooks --core . --json
+# 3. Apply safe merges with automatic 5-run pre-apply snapshot
+./bin/pob-subagents sync merge --core . --host antigravity --json
+
+# 4. Run full static safety, budget, index & strict OSS leak gate
+./bin/pob-subagents check --core . --strict-oss --json
 ```
 
-Additional CLI commands: `registry --registry auto|github|pobbot`, `submit --file <path> --via-relay|--web-url --dry-run`, `apply`, `snapshot`, `rollback`, `pull`, `route`, `dispatch`, `propose`.
-Exit codes: `0=OK`, `2=E_CHECK_FAILED`, `3=E_GIT_DIRTY_OR_DIVERGED`, `4=E_UNMANAGED_COLLISION`, `5=E_HOST_UNREACHABLE`, `6=E_AUTH_FAILED`.
-
 ---
 
-## Architecture & Privacy Firewall
+## Mandatory Agent Execution Protocol
 
 <p align="center">
-  <img src="./docs/assets/architecture-dual-layer.png" alt="Dual-Layer Architecture: Public Open Layer (core, packs, GitHub and pobbot.com mirror) separated by Hard and Soft Privacy Firewall from Private Local Layer" width="100%" />
+  <img src="./docs/assets/three-way-sync-flow.png" alt="3-Way Subagent Sync Protocol: Public OSS pobbot-subagents and Private Vault (shareable: false) connected through a fail-closed 3-Way Sync Engine (YAML field merge, pure diff3, binary SHA-256, 28 KB budget gate) to Antigravity, Claude Code, OpenCode, and Codex, with an explicit --strict-oss promote firewall." width="100%" />
 </p>
 
-### Two Layers + Flagship Packs (54 Public Atoms)
+> **Audience: External AI Agents.** When executing subagent sync, installation, conflict resolution, or upstream promotion on behalf of a user, you MUST obey every invariant and contract below verbatim. Do not invent flags, skip dry runs, or guess conflict resolutions.
 
-| Layer | Path | Scale | Role |
-| --- | --- | --- | --- |
-| **Layer 1 · Standard Core** | [`core/agents/`](./core/agents/) | **41 atoms** | Product-agnostic standard library across 9 clear prefixes + [`core/rules/atomic-orchestration.md`](./core/rules/atomic-orchestration.md) + **10 deterministic skills** ([`core/skills/`](./core/skills/)) |
-| **Layer 1.5 · 2D Game Factory** | [`packs/game-2d/`](./packs/game-2d/) | **9 atoms** | Deterministic Rust core + Apple / Android / 3DS thin shells + art + simulation/E2E QA + playtest critique |
-| **Layer 1.5 · Industry Research** | [`packs/industry-research/`](./packs/industry-research/) | **4 atoms** | Zero-code research fleet: `find-industry` + `data-model` ⇄ `review-bear` → `note-research` |
-| **Layer 2 · Private Local Overlay** | Local only (never committed) | Yours | Private project rules, client briefs, spreadsheets, and local host configuration |
+### 1. Non-Negotiable Invariants (`MUST` / `NEVER`)
 
-### The 9-Prefix Orthogonal System
+1. **Public vs Private Isolation**
+   - **NEVER** edit `core/` or `packs/` directly to store personal, client, or company-specific workflows.
+   - Brand-new agents discovered only on the host (`new_host`) **ALWAYS** import into `--private-dir/<slug>/ATOM.md` with `shareable: false`.
+   - When a host edits a synced public subagent, sync creates a private `WorkspaceOverride` (`origin: "private_override"`, `shareable: false`) plus a `<state_dir>/base-upstream/<slug>.md` snapshot. Public upstream stays immutable on host.
+2. **Pure 3-Way Merge (Fail-Closed, Zero Git Calls)**
+   - Frontmatter uses lossless **field-level YAML merge** preserving key order and comments. These **11 `POB_ONLY_KEYS`** belong strictly to the PobBot layer, are stripped when projecting to hosts, and their absence on a host is **NEVER** treated as deletion:
+     `name_zh`, `name_en`, `description_zh`, `description_en`, `prefix`, `layer`, `pack`, `shareable`, `orthogonal_pairs`, `pob_type`, `pob_version`.
+   - Markdown bodies use pure-stdlib line-level `diff3` (`difflib.SequenceMatcher`).
+   - **NEVER** write `<<<<<<<` conflict markers into live host agent files (`~/.gemini/config/agents/*.md`, `~/.claude/agents/*.md`, `~/.config/opencode/agents/*.md`, `~/.codex/agents/*.md`). Conflicted previews are written **only** to `<state_dir>/conflicts/`.
+   - On `E_SYNC_CONFLICT` or `E_SYNC_ADOPT_REQUIRED`, **STOP** automatic merging on the conflicted slug and resolve explicitly via `sync resolve` or `sync merge --adopt pobbot|host`.
+3. **Binary Companion Assets**
+   - Binary files (`.pptx`, `.ppt`, `.xlsx`, `.xls`, `.docx`, `.doc`, `.pdf`, `.png`, `.jpg`, `.jpeg`, `.gif`, `.webp`, `.sqlite`, `.sqlite3`, `.db`, `.zip`, `.tar`, `.gz`, `.wasm`, `.exe`, `.dmg`, audio/video, fonts, `.p12`, `.pfx`, or any file with NUL bytes / non-UTF-8 content) are tracked via **SHA-256 metadata only** (`0`-byte base snapshot overhead).
+   - **NEVER** run text `diff3` on binaries. **NEVER** copy binaries into the host `agents/` directory (use optional `--host-assets-dir`).
+   - The Private Vault (`--private-dir`, `shareable: false`) may freely store proprietary `.pptx`, `.xlsx`, and `.pdf` master files.
+   - Public `sync promote` hard-blocks proprietary binaries (`.pptx`, `.ppt`, `.xlsx`, `.xls`, `.docx`, `.doc`, `.pdf`, `.sqlite`, `.sqlite3`, `.db`, `.csv`, `.env`, `.pem`, `.key`, `.p12`, `.pfx`, `.zip`, `.tar`, `.gz`, `.7z`, `.rar`, `.exe`, `.dmg`, `.pkg`) and caps allowed OSS images (`.png`, `.svg`, `.webp`) at **`<= 1 MiB` (`1,048,576 B`)**. Prefer code-generated templates (such as `core/skills/slides-craft/scripts/slides_build_pptx.py` + JSON tokens) over committed binary decks.
+4. **Host Context Budget Gate (Pre-Write)**
+   - For `--host antigravity`, the engine validates the **entire projected host directory** before writing a single file: single-line double-quoted English `description` target `<= 160 B` (hard fail `> 180 B`), and total `- <name>: <description>\n` fleet index **`<= 28,000 B`**. Exceeding either fails closed with `E_HOST_BUDGET_EXCEEDED` and zero partial writes.
+5. **Safe Deletion, Symlink Rejection, Locking & Rollback**
+   - Deletions are **soft-archived** under `_archive/<run_id>/` (never hard-deleted immediately).
+   - Deleting a public subagent on the host **NEVER** deletes `--core`; state marks `detached_on_host: true` so future syncs do not zombie-recreate it (recreating the file manually on host clears the flag).
+   - Symlinks anywhere inside managed directories fail closed with `E_SYNC_SYMLINK_REJECTED`.
+   - Mutating commands hold a non-blocking exclusive file lock (`<state_dir>/sync.lock`), failing closed with `E_SYNC_LOCKED` on contention.
+   - Every mutating `merge` (and `resolve`) captures a pre-apply snapshot in a **5-run ring buffer** under `<state_dir>/snapshots/`, reversible byte-for-byte via `sync rollback`.
+6. **Strict OSS Promotion Gate (Human-in-the-Loop)**
+   - To contribute a private subagent upstream to `ruskalong/pobbot-subagents`, you **MUST** run `sync promote <slug> --upstream-repo <dir>` (which strips `POB_ONLY_KEYS`, enforces 9-prefix slug grammar, checks English body, invisible unicode, safety, `deny-terms.txt`, binary firewall, and Antigravity 28 KB budget), followed by `./bin/pob-subagents check --core <dir> --strict-oss --json` confirming `error_count == 0`.
+   - **NEVER** run `git push`, open a PR, or submit to a relay without showing the sanitized diff and receiving explicit human approval.
 
-Why exactly **9 prefixes**—neither 2 vague labels ("helper" / "reviewer") nor 50 overlapping job titles? Because real knowledge work splits cleanly into **4 functional quadrants** with distinct incentives and write permissions:
+### 2. Host Adapters & Default Paths
 
-- **Discover & Shape (`find · data · design`)** — Gather primary evidence, verify with quantitative models, and lock minimal boundaries before anyone starts building.
-- **Build & Deliver (`dev · note · ops`)** — Execute inside narrow, non-overlapping write scopes: production code, clear writing and memos, or operational releases.
-- **Independent Checks (`qa · review`)** — Strictly read-only counterparts: `qa` proves real behavior through tests and simulation; `review` holds adversarial veto power over security, visual craft, copy, or investment theses.
-- **Self-Governance (`team`)** — Audits overlap, trims scope creep, and enforces context-budget discipline so the roster stays lean as it grows.
-
-| Prefix | Access Mode | Single Objective | Counterbalance (`⇄`) | Real Examples (Engineering & Research) |
-| --- | --- | --- | --- | --- |
-| **`find`** | Read-Only | Gather primary evidence, prior art, and raw signals before conclusions form | `data · note` | `find-github`, `find-industry` |
-| **`data`** | Read-Only | Measure metrics, profile bottlenecks, and build quantitative models | `design · find · review` | `data-perf`, `data-model` |
-| **`design`** | Scoped Write *(Specs)* | Define architecture, APIs, schemas, and boundaries before implementation | `review · data` | `design-arch`, `design-game` |
-| **`dev`** | Scoped Write *(Code)* | Build and modify code strictly within an assigned write path | `qa · review` | `dev-game-rust`, `dev-game-apple` |
-| **`note`** | Scoped Write *(Prose)* | Distill verified facts into crisp memos, READMEs, and naming | `find · review` | `note-readme`, `note-research` |
-| **`ops`** | Scoped Write *(Ops)* | Deploy, package, clean, and operate infrastructure or releases | `qa · review` | `ops-cf`, `ops-clean` |
-| **`qa`** | Read-Only *(Prod)* | Prove actual runtime behavior through tests, simulation, and E2E checks | `dev · ops` | `qa-game-sim`, `qa-game-e2e` |
-| **`review`** | Read-Only | Exercise independent adversarial veto on security, UI, copy, or thesis | `dev · design · data` | `review-security`, `review-bear` |
-| **`team`** | Governance | Audit role overlap, prune scope creep, and enforce routing budgets | `All 8 prefixes` | `team-audit`, `team-build` |
-
-#### Plain-English Naming Law & Context-Budget Discipline
-
-- **Strict `<prefix>-<role>` Grammar**: Universal Core atoms use a crisp two-segment name (`review-security`, `data-perf`, `note-readme`), while domain packs optionally add a pack segment (`dev-game-rust`).
-- **Plain Everyday English**: Simple, ordinary verbs and nouns let both global readers and AI coordinators grasp an atom's role and write boundary in under a second—no opaque job titles or internal shorthand.
-- **Context-Budget Law**: Every atom's description is capped at `<= 160 bytes` (and the full routing index at `<= 28 KB`), preventing host agent lists from silently evicting specialists as a fleet scales.
-
-### Hard + Soft Privacy Firewall
-
-> **Methodology and atom structure are open; private data, client names, and business context stay local forever.**
-
-- **Local Custom Deny-List (`~/.pob-atoms/deny-terms.txt`)**: List employer names, client names, deal codenames, or personal identifiers (one per line, `chmod 600`, never committed). `--strict-oss` loads it automatically and blocks any case-insensitive match.
-- **Mechanical Gates**: Top-level directory allowlist, `.gitignore` lock on `overlay/`, `data/`, `clients/`, `private/`, `notes/`, and raw data/key files (`*.env*`, `*.sqlite*`, `*.csv`, `*.xlsx`, `*.pdf`, `*.pem`, `*.key`), 15 static safety rules, leak scanning, and Antigravity `<subagents>` byte budgets (`<= 160 B` per description, `<= 28,000 B` total).
-- **Human Approval Gate**: Before any upstream contribution, your AI strips private context along the Abstraction Ladder ([`PRIVACY_BOUNDARY.md`](./PRIVACY_BOUNDARY.md)), presents the full sanitized diff, and waits for your explicit confirmation.
-
-### 3-Tier Zero-Friction Contribution Ladder
-
-Discovered a sharper verification rule or built a domain pack? Contribute back without Git friction:
-
-| Tier | Best For | How It Works |
+| `--host` value | Default Host Agents Dir | Budget Gate |
 | --- | --- | --- |
-| **Tier 1 · GitHub PR** | Developers using `gh` | Standard fork/branch PR using `.github/PULL_REQUEST_TEMPLATE.md` |
-| **Tier 2 · Zero-GitHub Relay** | Non-coders & China users | Human-approved sanitized JSON submitted to `POST https://pobbot.com/api/atoms/submit` (re-validated server-side; published to both `pobbot.com/atoms/` and GitHub) |
-| **Tier 3 · 2-Minute Guided Setup** | Non-coders wanting GitHub credit | Follow [`docs/CONTRIBUTE_NO_GIT.md`](./docs/CONTRIBUTE_NO_GIT.md): `gh auth login --web` 8-digit code or 1-click pre-filled GitHub web URL via `pob-atoms submit --web-url` |
+| `antigravity` *(default)* | `~/.gemini/config/agents` | Enforced (`desc <= 160 B` warn / `180 B` error, total `<= 28,000 B`) |
+| `claude-code` | `~/.claude/agents` | Disabled (per-file UTF-8 validation only) |
+| `opencode` | `~/.config/opencode/agents` | Disabled (per-file UTF-8 validation only) |
+| `codex` | `~/.codex/agents` | Disabled (per-file UTF-8 validation only) |
+
+Default private dir: `~/.local/share/pob-atoms/private`. Default state dir: `$XDG_STATE_HOME/pob-atoms/host-sync/<host>` (macOS fallback: `~/Library/Application Support/pob-atoms/host-sync/<host>`; Linux fallback: `~/.local/state/pob-atoms/host-sync/<host>`).
+
+### 3. Standard 5-Step Agent Execution Workflow
+
+Execute these steps in exact order (always pass `--json` when running as an AI agent):
+
+```bash
+# Step 1: Read-only status & projected context budget check
+./bin/pob-subagents sync status --core . --host antigravity --json
+
+# Step 2: Dry-run merge plan (STOP if code != "OK")
+./bin/pob-subagents sync merge --core . --host antigravity --dry-run --json
+
+# Step 3: Execute 3-way merge (captures automatic 5-run pre-apply snapshot)
+./bin/pob-subagents sync merge --core . --host antigravity --json
+
+# Step 4: If E_SYNC_CONFLICT or E_SYNC_ADOPT_REQUIRED:
+#   4a) Inspect exact 3-way unified diffs
+./bin/pob-subagents sync diff <slug> --core . --host antigravity --json
+#   4b) Resolve explicitly (ask human if intent is ambiguous)
+./bin/pob-subagents sync resolve <slug> --keep pobbot|host|upstream|local --core . --host antigravity --json
+#       (For a conflicted binary asset, add: --asset <relative/path>)
+#       (For first-sync divergent files, re-run merge with: --adopt pobbot|host)
+
+# Step 5: Only when contributing a sanitized reusable subagent to Public OSS:
+./bin/pob-subagents sync promote <slug> --upstream-repo <oss_repo> --dry-run --json
+./bin/pob-subagents sync promote <slug> --upstream-repo <oss_repo> --json
+./bin/pob-subagents check --core <oss_repo> --strict-oss --json
+# Require ok == true and error_count == 0, then ask human approval before PR/push.
+```
+
+### 4. Exact CLI Reference (`pob-subagents` / `pob-atoms`)
+
+| Command | Exact Flags | Purpose |
+| --- | --- | --- |
+| `sync status` | `[--core] [--private-dir] [--host] [--host-dir] [--host-assets-dir] [--state-dir] [--json]` | Inspect 12-state status, unresolved conflicts, and projected host budget. |
+| `sync diff [slug]` | Same common sync flags | Return `pobbot_vs_host`, `base_vs_pobbot`, and `base_vs_host` unified diffs. |
+| `sync merge` | Common sync flags + `[--dry-run] [--adopt pobbot\|host] [--slug <slug>]` | Run YAML field merge + body `diff3` + binary SHA-256 sync with 5-run snapshot. |
+| `sync resolve <slug>` | Common sync flags + `--keep pobbot\|host\|upstream\|local [--asset <rel>]` | Explicitly resolve a markdown or companion binary conflict (with snapshot). |
+| `sync promote <slug>` | `--upstream-repo <dir> [--private-dir] [--dry-run] [--deny-terms <file>] [--json]` | Promote a private subagent to OSS through strict-oss, binary, and budget firewalls. |
+| `sync rollback [run_id]` | Common sync flags (defaults to latest run) | Restore byte-for-byte pre-apply files, `state.json`, `base/`, `base-upstream/`, and `conflicts/`. |
+| `check` | `[--config] [--core] [--overlay] [--strict-oss] [--deny-terms] [--json]` | Run static safety, Antigravity budget, index parity, and OSS leak checks. |
+| `build-index` | `[--core] [--json]` | Deterministically rebuild root `index.json`. |
+| `init-hooks` | `[--core] [--json]` | Install local Git `pre-commit` strict-oss firewall hook. |
+| `submit` | `--file <rel> [--core] [--via-relay] [--web-url] [--handle] [--title] [--rationale] [--counterpart] [--relay-url] [--deny-terms] [--dry-run] [--json]` | Prepare sanitized relay bundle or pre-filled GitHub web PR URL. |
+| `registry` | `[--registry auto\|github\|pobbot] [--json]` | Check active dual-source registry failover (`github` or `pobbot.com/atoms/`). |
+| `apply` / `pull` / `snapshot` / `rollback` / `route` / `dispatch` / `propose` | See `./bin/pob-subagents <cmd> --help` | Multi-host fleet materialization, SSH/WS routing, and proposal branches. |
+
+### 5. Exit Codes & Machine-Readable Error Codes
+
+| Exit Code | Error Code(s) | Meaning & Required Agent Action |
+| --- | --- | --- |
+| `0` | `OK` | Success. Zero errors and zero unresolved conflicts. |
+| `1` | `E_SYNC_CONFLICT` | Unresolved text, frontmatter, modify/delete, upstream, or binary conflict. Run `sync diff --json`, then `sync resolve`. |
+| `1` | `E_SYNC_ADOPT_REQUIRED` | First sync found divergent PobBot and Host files with no common base. Re-run with `--adopt pobbot\|host` or `sync resolve`. |
+| `1` | `E_SYNC_LOCKED` | Another sync process holds `sync.lock`. Wait and retry; never delete the lock blindly. |
+| `1` | `E_HOST_BUDGET_EXCEEDED` | Projected Antigravity fleet exceeds `28,000 B` (or single description `> 180 B`). Trim descriptions or detach agents. |
+| `1` | `E_SYNC_INVALID_INPUT` | Bad slug, path traversal (`..`), unsupported `--host`/`--keep`/`--adopt`, non-UTF-8 or NUL-byte `.md`. Fix input. |
+| `1` | `E_SYNC_SYMLINK_REJECTED` | Symlink detected in a managed directory or lock/state path. Replace with regular files. |
+| `1` | `E_SYNC_PROMOTE_BLOCKED` | `sync promote` blocked by strict-oss leak scan, deny-terms, 9-prefix rule, proprietary binary, image `> 1 MiB`, or budget gate. |
+| `1` | `E_SYNC_ROLLBACK_ERROR` | Missing snapshot directory, invalid `run_id`, or incomplete backup manifest. |
+| `1` | `E_SYNC_IO_ERROR` | Lock open failure or corrupted `state.json`. Inspect or restore via `sync rollback`. |
+| `2` | `E_CHECK_FAILED` | Static check (`check --strict-oss`) failed; inspect `findings[]`. |
+| `3` | `E_GIT_DIRTY`, `E_GIT_DIVERGED`, `E_GIT_DIRTY_OR_DIVERGED` | Fleet Git repository is dirty or diverged. |
+| `4` | `E_UNMANAGED_COLLISION` | `apply` encountered an unmanaged file (pass `--adopt` explicitly after verifying). |
+| `5` | `E_HOST_UNREACHABLE`, `E_HOST_BOOTSTRAP_REQUIRED` | Remote host unreachable or requires bootstrap. |
+| `6` | `E_AUTH_FAILED` | Authentication failure. |
+
+### 6. 12-State Routing & Merge Matrix
+
+| # | State (`status`) | Base / PobBot / Host | Deterministic Action |
+| --- | --- | --- | --- |
+| T1 | `clean` | Same / Same / Same | No-op. |
+| T2 | `new_pobbot` | None / Present / None | Project (strip `POB_ONLY_KEYS`) and write to Host; save `base/`. |
+| T3 | `new_host` | None / None / Present | Import to `--private-dir/<slug>/ATOM.md` with `shareable: false`; save `base/`. |
+| T4 | `both_new_identical` | None / Same* / Same* | Auto-adopt silently; save `base/`. (*After host projection.) |
+| T5 | `both_new_divergent` | None / Diff / Diff | Fail-closed (`E_SYNC_ADOPT_REQUIRED`) unless `--adopt pobbot\|host` is supplied. |
+| T6 | `ff_pobbot_to_host` | Base / Changed / Same | Project PobBot change to Host; update `base/`. |
+| T7 | `ff_host_to_pobbot` | Base / Same / Changed | Merge into Private (`shareable: false`, preserving `POB_ONLY_KEYS`); fork public into `private_override` + `base-upstream/`. |
+| T8 | `three_way_clean` | Base / Changed / Changed (disjoint) | Lossless YAML field merge + pure `diff3`; write both Private and projected Host; update `base/`. |
+| T9 | `three_way_conflict` | Base / Changed / Changed (overlap) | **STOP** (`E_SYNC_CONFLICT`). Write conflict preview to `<state_dir>/conflicts/` only. Live Host untouched. |
+| T10 | `deleted_on_pobbot` | Base / None / Same | Soft-archive Host file to `_archive/<run_id>/`; clear base & state. |
+| T11 | `deleted_on_host` | Base / Same / None | Public atom: set `detached_on_host: true` (never delete `--core`). Private-only atom: soft-archive private folder. |
+| T12 | `both_deleted` | Base / None / None | Remove stale base & state entry. |
+
+Additional derived states emitted by the engine: `modify_delete_conflict` (one side deleted while the other modified -> `E_SYNC_CONFLICT`), `upstream_update_clean` (upstream OSS change cleanly 3-way merged into `private_override`), `upstream_conflict` (upstream OSS change conflicts with `private_override` -> `E_SYNC_CONFLICT`), `detached_on_host` (anti-zombie hold for host-deleted public subagent), `binary_ff` (companion binary SHA-256 fast-forward), and `binary_conflict` (companion binary conflict -> `E_SYNC_CONFLICT`, resolve with `--asset`).
 
 ---
 
-## Key Files & Local Verification
+## Included Public Fleet (57 Subagents & 15 Executable Skills)
 
-- **AI Entry & Catalog**: [`llms.txt`](./llms.txt) · [`index.json`](./index.json) · [`AGENTS.md`](./AGENTS.md)
-- **Safety & Contribution**: [`PRIVACY_BOUNDARY.md`](./PRIVACY_BOUNDARY.md) · [`docs/CONTRIBUTE_NO_GIT.md`](./docs/CONTRIBUTE_NO_GIT.md) · [`schemas/`](./schemas/)
+Exact counts verified from [`index.json`](./index.json) (`max description_bytes = 160 B`):
+
+| Layer | Path | Count | Contents |
+| --- | --- | --- | --- |
+| **Layer 1 · Standard Core** | [`core/agents/`](./core/agents/) | **44 subagents** | Cross-domain specialists across 9 core prefixes (`dev`, `qa`, `review`, `design`, `data`, `find`, `note`, `ops`, `team`) plus the vendor-neutral PPT pair (`note-slides` + `review-slides`). |
+| **Layer 1.5 · `game-2d` Pack** | [`packs/game-2d/`](./packs/game-2d/) | **9 subagents** | `design-game`, `dev-game-rust` (`no_std` core), `dev-game-apple`, `dev-game-android`, `dev-game-3ds`, `dev-game-art`, `qa-game-sim`, `qa-game-e2e`, `review-game`. |
+| **Layer 1.5 · `industry-research` Pack** | [`packs/industry-research/`](./packs/industry-research/) | **4 subagents** | Zero-code research fleet: `find-industry` + `data-model` <-> `review-bear` (bear-case veto) -> `note-research`. |
+| **Executable Skills** | [`core/skills/`](./core/skills/) | **15 skills** | Pure `--json` toolbelts and lint packs bound to subagents via `skill_bindings`. |
+
+### Highlighted Executable Skills
+
+| Skill (`core/skills/<name>`) | Bound Subagent(s) | What It Gives Your Agent |
+| --- | --- | --- |
+| **`slides-craft`** | `note-slides`, `review-slides` | **Vendor-neutral PPT Author + Reviewer Pair**: 16:9 `.pptx` builder (`slides_build_pptx.py`, stdlib OOXML or `python-pptx`, pluggable `slides_tokens.json`), Feishu/Lark XML + `.pptx` author preflight (`slides_preflight.py`), and strictly read-only Gate A-D auditor (`slides_audit.py`) with 100% HD screenshot coverage lock. |
+| **`agent-self-evolution`** | `dev-tool`, `team-audit`, `team-build` | 7-class pitfall-to-determinism playbook and CLI (`evolve_toolbelt.py`) converting recurring failures into tested scripts. |
+| **`product-boundary-audit`** | `review-scope` | Deterministic anti-overdesign auditor catching sibling coupling, permission creep, heavy ML blobs, duplicate nanny layers, and violated non-goals. |
+| **`jsonl-session-forensics`** | `data-debug` | Schema-agnostic JSONL transcript analyzer (`summary`, `timeline`, `anomalies`, `correlate`) with automatic secret redaction. |
+| **`agent-fleet-audit`** | `team-audit` | Static fleet checker for YAML frontmatter, byte budgets, 9-prefix naming, read-only tool drift, and PII/path leaks. |
+| **`claims-vs-code`** | `review-truth` | Cross-checks README/UI claims (offline, zero telemetry, free, open source, sizes/latencies) against actual source evidence. |
+| **`cleanroom-security`** | `review-ready` | Isolated clean-room audit probing `O_NOFOLLOW` symlink escapes, hardcoded personal paths, key files, and `env -i` smoke tests. |
+| **`code-bloat-scan`** | `review-code` | Multi-language scanner for oversized files/functions and mixed responsibilities with deterministic split suggestions. |
+| **`pii-redact-scan`** | `ops-clean` | Secret, high-entropy string, PII, home-path, and private-IP scanner with preview and atomic redaction modes. |
+| **`cf-d1-safe`** | `ops-cf` | Preflight, classify, snapshot, and safely run Cloudflare D1 SQL queries with destructive guards and row-delta receipts. |
+| **`i18n-parity-audit`** | `review-lang` | Audits Apple `.xcstrings`, JSON locales, and Android `strings.xml` for missing keys, format drift, and text expansion. |
+| **`ios-store-gate` / `ios-visual-matrix` / `ios-device-ship`** | `review-appstore`, `qa-game-e2e`, `review-ui`, `dev-game-apple` | App Store readiness audit, multi-device simulator screenshot matrix, and wireless `devicectl` install checks. |
+| **`tactile-paper-lint`** | *(AST rule pack)* | `ast-grep` rules for SwiftUI and Web Tactile Paper UI discipline, CSP safety, and Reduce Motion checks. |
+
+---
+
+## Scope, Non-Goals & Privacy Posture
+
+- **Non-Goals**: This repository is a **role library, skill toolbelt, and sync engine**—not an agent runtime, not a hosted LLM proxy, and not a place for private company templates, `.pptx`/`.xlsx` decks, credentials, or client records.
+- **Privacy Firewall**: Configure your personal deny-list at `~/.pob-atoms/deny-terms.txt` (`chmod 600`, one employer/client/codename per line). Both `check --strict-oss` and `sync promote` enforce it automatically alongside `.gitignore` and top-level allowlists. See [`PRIVACY_BOUNDARY.md`](./PRIVACY_BOUNDARY.md).
+- **3-Tier Contribution Ladder**: (1) Standard GitHub PR, (2) Zero-GitHub relay at `POST https://pobbot.com/api/atoms/submit`, or (3) Guided web PR URL via `./bin/pob-subagents submit --web-url` (see [`docs/CONTRIBUTE_NO_GIT.md`](./docs/CONTRIBUTE_NO_GIT.md)).
+
+## Local Verification & License
 
 ```bash
 python3 -m unittest discover -s tests -q
-./bin/pob-atoms check --core . --strict-oss --json
+./bin/pob-subagents check --core . --strict-oss --json
 ```
 
-## License
+Key files: [`llms.txt`](./llms.txt) · [`index.json`](./index.json) · [`AGENTS.md`](./AGENTS.md) · [`PRIVACY_BOUNDARY.md`](./PRIVACY_BOUNDARY.md) · [`schemas/`](./schemas/)
 
-[MIT](./LICENSE)
+Released under the [MIT License](./LICENSE).

@@ -28,6 +28,16 @@ from .materializer import apply_fleet, create_snapshot, restore_snapshot
 from .registry import resolve_registry
 from .router import route_agent
 from .submitter import DEFAULT_RELAY_URL, prepare_submission
+from .sync import (
+    VALID_HOSTS,
+    default_private_dir,
+    sync_diff,
+    sync_merge,
+    sync_promote,
+    sync_resolve,
+    sync_rollback,
+    sync_status,
+)
 
 
 def _default_config_path() -> Path:
@@ -62,6 +72,10 @@ def _emit(envelope: dict[str, Any], as_json: bool) -> int:
                 )
             if "branch" in data:
                 print(f"  branch: {data['branch']} (returned to {data.get('returned_to', 'main')})")
+            if "run_id" in data and data["run_id"]:
+                print(f"  run_id: {data['run_id']}")
+            if "conflict_count" in data:
+                print(f"  conflicts: {data['conflict_count']}")
             if data.get("reload_hint"):
                 print(f"  hint: {data['reload_hint']}")
         findings = envelope.get("findings") or []
@@ -237,6 +251,70 @@ def build_parser() -> argparse.ArgumentParser:
     p_prop.add_argument("--config", help="Path to host config JSON.")
     p_prop.add_argument("--json", action="store_true", help="Emit machine-readable JSON envelope.")
 
+    # sync (open-source zero-dependency 3-way subagent sync)
+    p_sync = sub.add_parser("sync", help="3-way Git-style subagent sync between public core, private layer, and host AI.")
+    sync_sub = p_sync.add_subparsers(dest="sync_command", required=True)
+
+    def _add_common_sync_args(sp: argparse.ArgumentParser) -> None:
+        sp.add_argument("--core", help="Path to public core repository (defaults to cwd if core/agents exists).")
+        sp.add_argument("--private-dir", help="Path to private atoms directory.")
+        sp.add_argument(
+            "--host",
+            choices=VALID_HOSTS,
+            default="antigravity",
+            help="Target host AI adapter (default: antigravity).",
+        )
+        sp.add_argument("--host-dir", help="Override target host agents directory.")
+        sp.add_argument("--host-assets-dir", help="Optional companion binary assets directory on host.")
+        sp.add_argument("--state-dir", help="Override device-local sync state directory.")
+        sp.add_argument("--json", action="store_true", help="Emit machine-readable JSON envelope.")
+
+    # sync status
+    p_sync_status = sync_sub.add_parser("status", help="Inspect 3-way sync status and projected host budget.")
+    _add_common_sync_args(p_sync_status)
+
+    # sync diff
+    p_sync_diff = sync_sub.add_parser("diff", help="Show 3-way diffs for a single slug or all changed slugs.")
+    p_sync_diff.add_argument("slug", nargs="?", help="Optional atom slug to inspect.")
+    _add_common_sync_args(p_sync_diff)
+
+    # sync merge
+    p_sync_merge = sync_sub.add_parser("merge", help="Run 3-way YAML + body diff3 + binary SHA-256 merge.")
+    p_sync_merge.add_argument("--dry-run", action="store_true", help="Preview merge plan without modifying files.")
+    p_sync_merge.add_argument(
+        "--adopt",
+        choices=("pobbot", "host"),
+        help="First-sync adoption side when both PobBot and Host have divergent files.",
+    )
+    p_sync_merge.add_argument("--slug", help="Restrict merge to a single atom slug.")
+    _add_common_sync_args(p_sync_merge)
+
+    # sync resolve
+    p_sync_resolve = sync_sub.add_parser("resolve", help="Resolve an unresolved atom or binary asset conflict.")
+    p_sync_resolve.add_argument("slug", help="Atom slug to resolve.")
+    p_sync_resolve.add_argument(
+        "--keep",
+        required=True,
+        choices=("pobbot", "host", "upstream", "local"),
+        help="Side to keep when resolving the conflict.",
+    )
+    p_sync_resolve.add_argument("--asset", help="Optional relative path of a conflicted binary companion asset.")
+    _add_common_sync_args(p_sync_resolve)
+
+    # sync promote
+    p_sync_promote = sync_sub.add_parser("promote", help="Promote a private atom to an upstream OSS repository through strict-oss & binary firewalls.")
+    p_sync_promote.add_argument("slug", help="Private atom slug to promote.")
+    p_sync_promote.add_argument("--upstream-repo", required=True, help="Target upstream OSS repository root.")
+    p_sync_promote.add_argument("--private-dir", help="Path to private atoms directory.")
+    p_sync_promote.add_argument("--dry-run", action="store_true", help="Validate and preview promotion without writing.")
+    p_sync_promote.add_argument("--deny-terms", help="Optional custom client/entity deny-terms.txt path.")
+    p_sync_promote.add_argument("--json", action="store_true", help="Emit machine-readable JSON envelope.")
+
+    # sync rollback
+    p_sync_rb = sync_sub.add_parser("rollback", help="Restore byte-for-byte pre-apply state from a sync snapshot.")
+    p_sync_rb.add_argument("run_id", nargs="?", help="Optional snapshot run_id (defaults to most recent run).")
+    _add_common_sync_args(p_sync_rb)
+
     return parser
 
 
@@ -400,6 +478,93 @@ def main(argv: list[str] | None = None, runner: CommandRunner = default_runner) 
             runner=runner,
         )
         return _emit(res.to_envelope(), as_json)
+
+    if args.command == "sync":
+        priv_dir = Path(args.private_dir).expanduser() if getattr(args, "private_dir", None) else default_private_dir()
+
+        if args.sync_command == "promote":
+            deny_terms_path = Path(args.deny_terms).expanduser() if args.deny_terms else None
+            res = sync_promote(
+                slug=args.slug,
+                upstream_repo=Path(args.upstream_repo).expanduser(),
+                private_dir=priv_dir,
+                dry_run=bool(args.dry_run),
+                deny_terms_path=deny_terms_path,
+            )
+            return _emit(res.to_envelope(), as_json)
+
+        core_arg = getattr(args, "core", None)
+        if core_arg:
+            core_dir_sync: Path | None = Path(core_arg).expanduser()
+        else:
+            cwd = Path.cwd()
+            core_dir_sync = cwd if (cwd / "core" / "agents").is_dir() else None
+
+        host_dir_sync = Path(args.host_dir).expanduser() if args.host_dir else None
+        host_assets_dir_sync = Path(args.host_assets_dir).expanduser() if args.host_assets_dir else None
+        state_dir_sync = Path(args.state_dir).expanduser() if args.state_dir else None
+
+        if args.sync_command == "status":
+            res = sync_status(
+                core_dir=core_dir_sync,
+                private_dir=priv_dir,
+                host=args.host,
+                host_dir=host_dir_sync,
+                host_assets_dir=host_assets_dir_sync,
+                state_dir=state_dir_sync,
+            )
+            return _emit(res.to_envelope(), as_json)
+
+        if args.sync_command == "diff":
+            res = sync_diff(
+                slug=args.slug,
+                core_dir=core_dir_sync,
+                private_dir=priv_dir,
+                host=args.host,
+                host_dir=host_dir_sync,
+                host_assets_dir=host_assets_dir_sync,
+                state_dir=state_dir_sync,
+            )
+            return _emit(res.to_envelope(), as_json)
+
+        if args.sync_command == "merge":
+            res = sync_merge(
+                core_dir=core_dir_sync,
+                private_dir=priv_dir,
+                host=args.host,
+                host_dir=host_dir_sync,
+                host_assets_dir=host_assets_dir_sync,
+                state_dir=state_dir_sync,
+                dry_run=bool(args.dry_run),
+                adopt=args.adopt,
+                slug=args.slug,
+            )
+            return _emit(res.to_envelope(), as_json)
+
+        if args.sync_command == "resolve":
+            res = sync_resolve(
+                slug=args.slug,
+                keep=args.keep,
+                asset=args.asset,
+                core_dir=core_dir_sync,
+                private_dir=priv_dir,
+                host=args.host,
+                host_dir=host_dir_sync,
+                host_assets_dir=host_assets_dir_sync,
+                state_dir=state_dir_sync,
+            )
+            return _emit(res.to_envelope(), as_json)
+
+        if args.sync_command == "rollback":
+            res = sync_rollback(
+                run_id=args.run_id,
+                private_dir=priv_dir,
+                host=args.host,
+                host_dir=host_dir_sync,
+                host_assets_dir=host_assets_dir_sync,
+                state_dir=state_dir_sync,
+            )
+            return _emit(res.to_envelope(), as_json)
 
     return EXIT_CHECK_FAILED
 

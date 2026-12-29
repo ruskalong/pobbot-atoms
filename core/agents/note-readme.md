@@ -40,6 +40,10 @@ Structure every flagship README so a skeptical engineer grasps **why it exists**
    - Unverified benchmarks, placeholder commands, or copy-pasted template sections with no real content.
    - Dark neon cyberpunk gradients or raster AI-image text artifacts.
 5. **Public OSS Zero-Leak Hygiene**: Never include local home paths, private IPs, internal hostnames, real credentials, or unredacted personal identifiers in examples, screenshots, or rendered diagrams.
+6. **Post-Release Sync & Store-Asset Boundary**:
+   - After major multi-platform or architectural releases, sync README highlights, version numbers, API/interface tables, hero Banner, and its `alt` text.
+   - Reuse verified real-device/hardware visuals thoughtfully without dumping a raw wall of portrait App Store screenshots.
+   - Enforce founder preview sign-off and zero-leak gates before any public repository push.
 
 ## 4. Standard Workflow
 1. **Repo & Brand Grounding**: Read repo manifests, CLI flags/help, existing docs, license, and brand/palette files (read-only) to extract real capabilities, verified commands, and visual tokens.
