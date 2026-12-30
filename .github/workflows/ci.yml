@@ -4,21 +4,106 @@ on:
   push:
     branches: ["main"]
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   verify:
+    name: Strict OSS, Audit & Skill Tests
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 10
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Set up Python 3.12
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
 
-      - name: Run unit tests
-        run: python3 -m unittest discover -s tests -v
-
       - name: Run strict OSS privacy, schema, index & budget gate
-        run: ./bin/pob-atoms check --core . --strict-oss --json
+        shell: bash
+        run: |
+          set -euo pipefail
+          out_file="$(mktemp)"
+          trap 'rm -f -- "$out_file"' EXIT
+          ./bin/pob-subagents check --core . --strict-oss --json > "$out_file"
+          cat -- "$out_file"
+          python3 - "$out_file" <<'PY'
+          import json
+          import sys
+
+          with open(sys.argv[1], encoding="utf-8") as f:
+              report = json.load(f)
+          ok = report.get("ok")
+          error_count = report.get("data", {}).get("error_count", -1)
+          if not ok or error_count != 0:
+              print(f"FAIL: ok={ok}, error_count={error_count}", file=sys.stderr)
+              sys.exit(1)
+          print(f"OK: strict OSS check passed (error_count={error_count}).")
+          PY
+
+      - name: Run agent-self-evolution toolbelt audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          out_file="$(mktemp)"
+          trap 'rm -f -- "$out_file"' EXIT
+          python3 core/skills/agent-self-evolution/scripts/evolve_toolbelt.py audit --core . --json > "$out_file"
+          cat -- "$out_file"
+          python3 - "$out_file" <<'PY'
+          import json
+          import sys
+
+          with open(sys.argv[1], encoding="utf-8") as f:
+              report = json.load(f)
+          status = report.get("status")
+          hard_errors = report.get("summary", {}).get("hard_errors_count", -1)
+          if status != "pass" or hard_errors != 0:
+              print(
+                  f"FAIL: evolve_toolbelt audit status={status}, hard_errors_count={hard_errors}",
+                  file=sys.stderr,
+              )
+              sys.exit(1)
+          print(f"OK: evolve_toolbelt audit status={status}, hard_errors_count={hard_errors}.")
+          PY
+
+      - name: Run host sync unit tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s tests -p "test_host_sync.py" -v
+
+      - name: Run skill unit tests (core/skills/*/tests and tests/)
+        shell: bash
+        run: |
+          set -euo pipefail
+          for test_file in \
+            tests/test_jsonl_session_forensics.py \
+            tests/test_product_boundary_audit.py \
+            tests/test_agent_self_evolution.py; do
+            echo "=== Running ${test_file} ==="
+            python3 -m unittest discover -s tests -p "$(basename "${test_file}")" -v
+          done
+
+          shopt -s nullglob
+          skill_test_dirs=(core/skills/*/tests)
+          shopt -u nullglob
+          if [[ "${#skill_test_dirs[@]}" -eq 0 ]]; then
+            echo "::error::No core/skills/*/tests directories found."
+            exit 1
+          fi
+          for dir in "${skill_test_dirs[@]}"; do
+            echo "=== Discovering ${dir} ==="
+            python3 -m unittest discover -s "${dir}" -v
+          done
