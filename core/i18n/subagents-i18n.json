@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "categories": {
     "dev": { "zh": "研发", "en": "Dev" },
     "qa": { "zh": "测试", "en": "QA" },
@@ -163,6 +163,16 @@
       "en": {
         "title": "Motion & Feel Designer",
         "summary": "Read-only designer auditing transitions, springs, haptics, and 60fps jank budgets across mobile, macOS, and Web."
+      }
+    },
+    "design-prd": {
+      "zh": {
+        "title": "PRD 与标注配图设计师",
+        "summary": "撰写可验收的产品需求文档，生成真实界面红框标注配图并运行质量检查，交付独立审校。"
+      },
+      "en": {
+        "title": "PRD & Visual Spec Author",
+        "summary": "Authors verifiable PRDs with annotated UI callouts and automated lint checks; hands off to review-prd."
       }
     },
     "design-web-ia": {
@@ -335,6 +345,16 @@
         "summary": "Plans pyramid narratives, renders 2x transparent charts, builds 16:9 PPTX or Feishu decks with preflight checks; never self-approves."
       }
     },
+    "note-vault": {
+      "zh": {
+        "title": "Markdown 知识库管家",
+        "summary": "负责 Obsidian 与 Markdown 知识库的检索、归类、双链维护与安全追加写入，不触碰业务代码。"
+      },
+      "en": {
+        "title": "Markdown Vault Librarian",
+        "summary": "Manages Obsidian and Markdown vaults with append-safe edits, wikilink integrity, and hygiene audits; never edits code."
+      }
+    },
     "ops-aso": {
       "zh": {
         "title": "应用商店增长专员",
@@ -393,6 +413,16 @@
       "en": {
         "title": "Feishu/Lark Ops Engineer",
         "summary": "Reads and incrementally updates Docs, Sheets, Bitable, Calendar, Tasks, and Drive with auth preflight and zero leaks."
+      }
+    },
+    "ops-mac": {
+      "zh": {
+        "title": "macOS 工作站调优官",
+        "summary": "先测量后清理 macOS 功耗、内存压力、缓存与闲置模拟器，记录前后差值，严禁自动提权。"
+      },
+      "en": {
+        "title": "macOS Workstation Tuner",
+        "summary": "Measures power, swap, and developer caches before safe cleanup with before/after deltas; never runs automatic sudo."
       }
     },
     "ops-video": {

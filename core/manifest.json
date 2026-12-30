@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "pobbot-atoms-core",
-  "description": "44 product-agnostic Standard Core atoms and 14 zero-PII deterministic skills following the 9-prefix orthogonal grammar.",
+  "description": "47 product-agnostic Standard Core atoms and 17 zero-PII deterministic skills following the 9-prefix orthogonal grammar.",
   "prefixes": [
     "dev",
     "qa",
@@ -28,6 +28,7 @@
     "design-icon",
     "design-money",
     "design-motion",
+    "design-prd",
     "design-web-ia",
     "dev-tool",
     "find-github",
@@ -38,12 +39,14 @@
     "note-name",
     "note-readme",
     "note-slides",
+    "note-vault",
     "ops-aso",
     "ops-cf",
     "ops-ci",
     "ops-clean",
     "ops-demo",
     "ops-feishu",
+    "ops-mac",
     "ops-video",
     "qa-admin",
     "review-appstore",
@@ -75,7 +78,10 @@
     "ios-store-gate",
     "ios-visual-matrix",
     "jsonl-session-forensics",
+    "macos-hygiene-audit",
+    "markdown-vault-hygiene",
     "pii-redact-scan",
+    "prd-craft",
     "product-boundary-audit",
     "slides-craft"
   ],
@@ -91,7 +97,10 @@
     "ios-store-gate": ["review-appstore"],
     "ios-visual-matrix": ["qa-game-e2e", "review-ui"],
     "jsonl-session-forensics": ["data-debug"],
+    "macos-hygiene-audit": ["ops-mac", "data-perf"],
+    "markdown-vault-hygiene": ["note-vault"],
     "pii-redact-scan": ["ops-clean"],
+    "prd-craft": ["design-prd", "review-prd"],
     "product-boundary-audit": ["review-scope"],
     "slides-craft": ["note-slides", "review-slides"]
   },
@@ -150,6 +159,16 @@
       "producers": ["design-arch", "design-api", "review-security"],
       "verifiers": ["review-scope"],
       "contract": "Architecture, API, and security hardening proposals undergo independent read-only product-boundary and anti-overdesign review by review-scope with explicit CUT/DELEGATE veto authority."
+    },
+    {
+      "producers": ["design-prd"],
+      "verifiers": ["review-prd"],
+      "contract": "Verifiable PRDs and measured UI callout screenshots authored by design-prd with prd-craft linting undergo independent read-only review by review-prd before R&D handoff."
+    },
+    {
+      "producers": ["ops-mac"],
+      "verifiers": ["data-perf"],
+      "contract": "macOS developer workstation cache audits and cleanup plans executed by ops-mac record mac_snapshot.py before/after deltas verified independently read-only by data-perf."
     },
     {
       "producers": ["team-lead"],

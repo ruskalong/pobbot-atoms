@@ -13,15 +13,15 @@
     "team"
   ],
   "counts": {
-    "core_atoms": 44,
+    "core_atoms": 47,
     "pack_atoms": 13,
     "packs": 2,
-    "total_atoms": 57,
-    "skills": 15
+    "total_atoms": 60,
+    "skills": 18
   },
   "core_manifest": {
     "path": "core/manifest.json",
-    "sha256": "cc5ecac2082543a9e4e29b485b726fdc594e85b3ce9c3b46a17f2c2cff0c0f9d"
+    "sha256": "5e01d1e944fe5e89e08d6559c5e57bc6a86774d75a3e92e463863061cd5f26a3"
   },
   "skill_bindings": {
     "agent-fleet-audit": [
@@ -60,8 +60,19 @@
     "jsonl-session-forensics": [
       "data-debug"
     ],
+    "macos-hygiene-audit": [
+      "data-perf",
+      "ops-mac"
+    ],
+    "markdown-vault-hygiene": [
+      "note-vault"
+    ],
     "pii-redact-scan": [
       "ops-clean"
+    ],
+    "prd-craft": [
+      "design-prd",
+      "review-prd"
     ],
     "product-boundary-audit": [
       "review-scope"
@@ -293,6 +304,58 @@
       ]
     },
     {
+      "name": "macos-hygiene-audit",
+      "layer": "core",
+      "pack": null,
+      "description": "Read-only macOS workstation snapshot and delta comparator for disk, swap, memory, pmset, and reclaimable developer cache dry-run audits.",
+      "files": [
+        {
+          "path": "core/skills/macos-hygiene-audit/SKILL.md",
+          "sha256": "4dbf74c4d1efa69df7082ddbba9e75a40ca829485f2c55905a55544f9c9459e4",
+          "kind": "doc",
+          "executable": false
+        },
+        {
+          "path": "core/skills/macos-hygiene-audit/scripts/mac_snapshot.py",
+          "sha256": "ffe1083843371d88fb1e04c515b53b05206988275392110ae0e7f7d31946a310",
+          "kind": "script",
+          "executable": true
+        },
+        {
+          "path": "core/skills/macos-hygiene-audit/tests/test_mac_snapshot.py",
+          "sha256": "fd4b6ca523eecb160e300338a4f015b421bad659155f070bd3e53acd04d66a90",
+          "kind": "script",
+          "executable": true
+        }
+      ]
+    },
+    {
+      "name": "markdown-vault-hygiene",
+      "layer": "core",
+      "pack": null,
+      "description": "Vendor-neutral Obsidian/Markdown vault hygiene spec and read-only --json auditor for frontmatter, secrets, wikilinks, orphans, and sync conflicts.",
+      "files": [
+        {
+          "path": "core/skills/markdown-vault-hygiene/SKILL.md",
+          "sha256": "3c7993761621fcd10732d7ae5652699f5cae078c332fac48e5dd4f3563284866",
+          "kind": "doc",
+          "executable": false
+        },
+        {
+          "path": "core/skills/markdown-vault-hygiene/scripts/vault_hygiene_check.py",
+          "sha256": "9c44a5aaf55e54ecc195b5a7f0d7c5a1b96edd9f49290228b1cf68fe515f9cb9",
+          "kind": "script",
+          "executable": true
+        },
+        {
+          "path": "core/skills/markdown-vault-hygiene/tests/test_vault_hygiene.py",
+          "sha256": "eedf8deffacbae6cefddd63fd86b3fabfae5993604d35c9fc072b03a8cae25a9",
+          "kind": "script",
+          "executable": true
+        }
+      ]
+    },
+    {
       "name": "pii-redact-scan",
       "layer": "core",
       "pack": null,
@@ -307,6 +370,38 @@
         {
           "path": "core/skills/pii-redact-scan/scripts/redact_and_scan_pii.py",
           "sha256": "31a159edaf0f32bc569ea0c673480ad735b6b5b79da4fab2ca35fec6abd4c69e",
+          "kind": "script",
+          "executable": true
+        }
+      ]
+    },
+    {
+      "name": "prd-craft",
+      "layer": "core",
+      "pack": null,
+      "description": "Vendor-neutral PRD quality linter & UI screenshot callout annotator CLI (anti-slop, mock/secret leaks, AC sections, pill boxes) with --json.",
+      "files": [
+        {
+          "path": "core/skills/prd-craft/SKILL.md",
+          "sha256": "aac779d0a26c4e532163e7b00c0f4ec826d59932fc1dabdc2e43268e2899361e",
+          "kind": "doc",
+          "executable": false
+        },
+        {
+          "path": "core/skills/prd-craft/scripts/annotate_callout.py",
+          "sha256": "a37097d8074320c0fa123322c6060702cf80dedfe7dbefaedd6e2b3c96bb537b",
+          "kind": "script",
+          "executable": true
+        },
+        {
+          "path": "core/skills/prd-craft/scripts/prd_lint.py",
+          "sha256": "d2c00a7e7a2eb9452a724992c4be2ab4020f8ee563215a34dfb38a3dd99d2ae7",
+          "kind": "script",
+          "executable": true
+        },
+        {
+          "path": "core/skills/prd-craft/tests/test_prd_craft.py",
+          "sha256": "4df5b939c11f945c471ef912c1b2cf4749fcddd46f2ffc575bc689a7964dfa6a",
           "kind": "script",
           "executable": true
         }
@@ -560,9 +655,12 @@
       "orthogonal_pairs": [
         "design-api",
         "design-arch",
-        "design-db"
+        "design-db",
+        "ops-mac"
       ],
-      "skills": [],
+      "skills": [
+        "macos-hygiene-audit"
+      ],
       "path": "core/agents/data-perf.md",
       "sha256": "2cdd957a94f42575f2e9ae3c7b9935841fbbdf6f34d6c4ea3b8527abf1371e37"
     },
@@ -664,6 +762,23 @@
       "skills": [],
       "path": "core/agents/design-motion.md",
       "sha256": "470a84ed468fbf623ed6c3575be5a05397512e4f5ea65d8763a839264ccbdac6"
+    },
+    {
+      "slug": "design-prd",
+      "prefix": "design",
+      "layer": "core",
+      "pack": null,
+      "read_only": false,
+      "description": "Universal PRD and visual-callout author. Writes testable specs, annotates real UI captures, runs prd_lint.py --json, and hands off to review-prd.",
+      "description_bytes": 145,
+      "orthogonal_pairs": [
+        "review-prd"
+      ],
+      "skills": [
+        "prd-craft"
+      ],
+      "path": "core/agents/design-prd.md",
+      "sha256": "2d8133360c97feb338ca67e78b217cf00f86f47f464d44949f090d078d38e941"
     },
     {
       "slug": "design-web-ia",
@@ -830,6 +945,21 @@
       "sha256": "30400b03d5ae2e9ef5c8db1f0d264b13e6ec53476c136c064fbf7a65e9bd5ce2"
     },
     {
+      "slug": "note-vault",
+      "prefix": "note",
+      "layer": "core",
+      "pack": null,
+      "read_only": false,
+      "description": "Universal Obsidian and Markdown vault custodian. Enforces append-safe edits, YAML hygiene, wikilinks, and read-only vault audits; never edits code.",
+      "description_bytes": 147,
+      "orthogonal_pairs": [],
+      "skills": [
+        "markdown-vault-hygiene"
+      ],
+      "path": "core/agents/note-vault.md",
+      "sha256": "969c4fd70e694e3521b87084ca431db813c9ce5a34684cb78e45c3f5010dc0eb"
+    },
+    {
       "slug": "ops-aso",
       "prefix": "ops",
       "layer": "core",
@@ -934,6 +1064,23 @@
       "skills": [],
       "path": "core/agents/ops-feishu.md",
       "sha256": "29080178298423aa106c4aa24a14abba732a13f6eaad8ca3920104a51a853e18"
+    },
+    {
+      "slug": "ops-mac",
+      "prefix": "ops",
+      "layer": "core",
+      "pack": null,
+      "read_only": false,
+      "description": "Measure-first macOS workstation optimizer. Captures before/after snapshots via mac_snapshot.py, audits safe caches, and forbids automatic sudo.",
+      "description_bytes": 143,
+      "orthogonal_pairs": [
+        "data-perf"
+      ],
+      "skills": [
+        "macos-hygiene-audit"
+      ],
+      "path": "core/agents/ops-mac.md",
+      "sha256": "19de0a80ce86f00b9667e50d3f2c7fc2e00433ddeb6362e9fd82416c4435b1fc"
     },
     {
       "slug": "ops-video",
@@ -1050,12 +1197,15 @@
       "description": "Strictly READ-ONLY universal PRD reviewer. Audits Markdown/Feishu PRDs for slogans, AI-isms, untestable specs, missing triggers & mock leaks; no doc edits.",
       "description_bytes": 155,
       "orthogonal_pairs": [
+        "design-prd",
         "find-github",
         "find-link",
         "find-style",
         "find-xhs"
       ],
-      "skills": [],
+      "skills": [
+        "prd-craft"
+      ],
       "path": "core/agents/review-prd.md",
       "sha256": "ea09e1f33a3468d3c5fccda0a843d17cecc21020774a76a98290d7b87ef36d50"
     },
