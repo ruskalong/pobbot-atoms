@@ -13,15 +13,15 @@
     "team"
   ],
   "counts": {
-    "core_atoms": 47,
-    "pack_atoms": 13,
+    "core_atoms": 50,
+    "pack_atoms": 16,
     "packs": 2,
-    "total_atoms": 60,
-    "skills": 18
+    "total_atoms": 66,
+    "skills": 24
   },
   "core_manifest": {
     "path": "core/manifest.json",
-    "sha256": "5e01d1e944fe5e89e08d6559c5e57bc6a86774d75a3e92e463863061cd5f26a3"
+    "sha256": "9de6f47790489efdf22b5ce9412e5acf2e6cda2e2ba0e5f9016dbb08423fefb7"
   },
   "skill_bindings": {
     "agent-fleet-audit": [
@@ -42,7 +42,20 @@
       "review-ready"
     ],
     "code-bloat-scan": [
+      "design-code",
       "review-code"
+    ],
+    "game-audio-kit": [
+      "dev-game-audio"
+    ],
+    "game-pixel-kit": [
+      "dev-game-pixel",
+      "review-ui"
+    ],
+    "game-web-qa-kit": [
+      "dev-game-web",
+      "qa-game-e2e",
+      "review-ui"
     ],
     "i18n-parity-audit": [
       "review-lang"
@@ -77,10 +90,25 @@
     "product-boundary-audit": [
       "review-scope"
     ],
+    "site-freshness-audit": [
+      "review-truth"
+    ],
     "slides-craft": [
       "note-slides",
       "review-slides"
-    ]
+    ],
+    "tdd-coverage-gate": [
+      "dev-game-3ds",
+      "dev-game-android",
+      "dev-game-apple",
+      "dev-game-art",
+      "dev-game-audio",
+      "dev-game-pixel",
+      "dev-game-rust",
+      "dev-game-web",
+      "dev-tool"
+    ],
+    "timeline-memory": []
   },
   "skills": [
     {
@@ -198,6 +226,84 @@
         {
           "path": "core/skills/code-bloat-scan/scripts/scan_code_bloat.py",
           "sha256": "b9fd8fc350ffdbe4d26a478898f917750181ce29367edfad0fe78049f3b10bdb",
+          "kind": "script",
+          "executable": true
+        }
+      ]
+    },
+    {
+      "name": "game-audio-kit",
+      "layer": "core",
+      "pack": null,
+      "description": "Audit Web Audio code for clicks, traps, leaks, and CDN URLs; measure and two-pass normalize SFX loudness/true-peak via ffmpeg with --json.",
+      "files": [
+        {
+          "path": "core/skills/game-audio-kit/SKILL.md",
+          "sha256": "bd802d088a2092e90ab82c25e02b938b88a3d72d3411ab60e92f19bd51b6bdc7",
+          "kind": "doc",
+          "executable": false
+        },
+        {
+          "path": "core/skills/game-audio-kit/scripts/audio_audit.py",
+          "sha256": "6b199b50a9aa6bdbe8a485ea2e0fd5c6a86effc20c7a3a2a3f6e31e177d1c94d",
+          "kind": "script",
+          "executable": true
+        },
+        {
+          "path": "core/skills/game-audio-kit/tests/test_game_audio_kit.py",
+          "sha256": "4e69d165510babd53edf530ce211e981ba203a9dabe36c89bb2d17829e7c6da3",
+          "kind": "script",
+          "executable": true
+        }
+      ]
+    },
+    {
+      "name": "game-pixel-kit",
+      "layer": "core",
+      "pack": null,
+      "description": "Deterministic 2D/pixel game visual quality CLI (pixel_audit.py) for WCAG contrast, render layer order, and OG/icon export with --json output.",
+      "files": [
+        {
+          "path": "core/skills/game-pixel-kit/SKILL.md",
+          "sha256": "726d40192a9cb85bfc950018738b2711cb7488f7001d478f39745b9e4359f69a",
+          "kind": "doc",
+          "executable": false
+        },
+        {
+          "path": "core/skills/game-pixel-kit/scripts/pixel_audit.py",
+          "sha256": "b61858f8bf3bf94f88ed363aa858921634c8276a1777376dd772234bcf92aeef",
+          "kind": "script",
+          "executable": true
+        },
+        {
+          "path": "core/skills/game-pixel-kit/tests/test_game_pixel_kit.py",
+          "sha256": "43d4831f1a29b3ebfeb6f2de75ba2a0c38b5485351146fa2722235c659a98be7",
+          "kind": "script",
+          "executable": true
+        }
+      ]
+    },
+    {
+      "name": "game-web-qa-kit",
+      "layer": "core",
+      "pack": null,
+      "description": "Static SPA preflight (OG meta, hygiene, gzip budget) and headless Chromium visual QA CLI (web_visual_qa.py) with --json output for web games.",
+      "files": [
+        {
+          "path": "core/skills/game-web-qa-kit/SKILL.md",
+          "sha256": "8b6f4ecbe343e8ef6f30e75627c8f0588b29a786dd156d9980ba720c6fdf6456",
+          "kind": "doc",
+          "executable": false
+        },
+        {
+          "path": "core/skills/game-web-qa-kit/scripts/web_visual_qa.py",
+          "sha256": "3620592c3bab57c3f27795a9685aa58c487453d12eb33a96d0f101055f09da2a",
+          "kind": "script",
+          "executable": true
+        },
+        {
+          "path": "core/skills/game-web-qa-kit/tests/test_game_web_qa_kit.py",
+          "sha256": "e3391b3260faf5759e05cfcf22cc4b39596c146ee45051e90df34ba07233d66a",
           "kind": "script",
           "executable": true
         }
@@ -428,6 +534,38 @@
       ]
     },
     {
+      "name": "site-freshness-audit",
+      "layer": "core",
+      "pack": null,
+      "description": "Read-only multi-site freshness drift auditor (--json) checking retired terms, stale versions/counts, missing links, meta tags, and live URLs.",
+      "files": [
+        {
+          "path": "core/skills/site-freshness-audit/SKILL.md",
+          "sha256": "b8b7b08730ce7cea6823a1a0937546f2e6ff687612caac0fdcf0a128bca95e6a",
+          "kind": "doc",
+          "executable": false
+        },
+        {
+          "path": "core/skills/site-freshness-audit/examples/site_registry.example.json",
+          "sha256": "b677ed8d19469d2ac5f37b8aff59071322cb3f7714f0325b6890534ac16fecc2",
+          "kind": "doc",
+          "executable": false
+        },
+        {
+          "path": "core/skills/site-freshness-audit/scripts/audit_site_freshness.py",
+          "sha256": "d853d56eaa038e8e5f00ffbefcb569ff7d00f8dd5ae5a3ecec4f9aa7fd2b10e9",
+          "kind": "script",
+          "executable": true
+        },
+        {
+          "path": "core/skills/site-freshness-audit/tests/test_site_freshness_audit.py",
+          "sha256": "eb11e93978d487e382d4204dec76fd371621130ea7538537218e9f8a2ab41a74",
+          "kind": "script",
+          "executable": true
+        }
+      ]
+    },
+    {
       "name": "slides-craft",
       "layer": "core",
       "pack": null,
@@ -508,6 +646,58 @@
           "executable": false
         }
       ]
+    },
+    {
+      "name": "tdd-coverage-gate",
+      "layer": "core",
+      "pack": null,
+      "description": "Spec-first 4-phase TDD workflow and cross-language >=85% coverage gate CLI (measure_coverage.py) with --json output for dev agents.",
+      "files": [
+        {
+          "path": "core/skills/tdd-coverage-gate/SKILL.md",
+          "sha256": "edcd06e844d94ef2b23a999b9423dcf649b97a2eb913e76553fc1ca7ef30198d",
+          "kind": "doc",
+          "executable": false
+        },
+        {
+          "path": "core/skills/tdd-coverage-gate/scripts/measure_coverage.py",
+          "sha256": "255672f9541030c09031b3defff28b94360f2356b184f485826830a1209aa2f8",
+          "kind": "script",
+          "executable": true
+        },
+        {
+          "path": "core/skills/tdd-coverage-gate/tests/test_tdd_coverage_gate.py",
+          "sha256": "7331c9441ea3786258468c1c54fcded7f9d835522af1995f8985998b58ddad68",
+          "kind": "script",
+          "executable": true
+        }
+      ]
+    },
+    {
+      "name": "timeline-memory",
+      "layer": "core",
+      "pack": null,
+      "description": "Pure-Markdown timeline dev-log memory CLI with pinned rules, strict NO_OP writes, monthly archive rollover, secret blocking, and JSONL pre-filter.",
+      "files": [
+        {
+          "path": "core/skills/timeline-memory/SKILL.md",
+          "sha256": "bb105e4849301aea69c39324ec091ad6450bc5e54f0f324040488ef3221b5142",
+          "kind": "doc",
+          "executable": false
+        },
+        {
+          "path": "core/skills/timeline-memory/scripts/memory_log.py",
+          "sha256": "1df90a39b557ff955754cc083717bd03b6781028e7b955b8ab561556372a295d",
+          "kind": "script",
+          "executable": true
+        },
+        {
+          "path": "core/skills/timeline-memory/tests/test_timeline_memory.py",
+          "sha256": "50b3ba6d1f86ac6c62475ea1fb049b09c0b8c3b3f5aa3d24151abaae5997cceb",
+          "kind": "script",
+          "executable": true
+        }
+      ]
     }
   ],
   "packs": [
@@ -515,14 +705,17 @@
       "name": "game-2d",
       "description": "Cross-platform 2D game factory pack: deterministic Rust core, native Apple/Android/3DS shells, asset pipeline, formal simulation QA, E2E QA, and adversarial playtest critique.",
       "target_audience": "Indie game developers and multi-platform game teams",
-      "agent_count": 9,
+      "agent_count": 12,
       "agents": [
         "design-game",
         "dev-game-3ds",
         "dev-game-android",
         "dev-game-apple",
         "dev-game-art",
+        "dev-game-audio",
+        "dev-game-pixel",
         "dev-game-rust",
+        "dev-game-web",
         "qa-game-e2e",
         "qa-game-sim",
         "review-game"
@@ -559,6 +752,38 @@
             "review-game"
           ],
           "contract": "Platform thin-shells and art/audio asset pipelines pass cross-platform E2E acceptance and independent playtest evaluation."
+        },
+        {
+          "producers": [
+            "dev-game-web"
+          ],
+          "verifiers": [
+            "review-ui",
+            "review-game",
+            "qa-game-e2e",
+            "review-security"
+          ],
+          "contract": "Web-first TS simulations, routing, HUD, and Tauri v2 PlatformBridge shells pass independent UI, playtest, E2E, and CSP/security review."
+        },
+        {
+          "producers": [
+            "dev-game-pixel"
+          ],
+          "verifiers": [
+            "review-ui",
+            "review-game"
+          ],
+          "contract": "Reusable Web Hi-Bit pixel sprite libraries, declarative layers.ts Y-sort stacks, palettes, and OG/touch icons pass independent pixel contrast, Z-order, and playtest visual review."
+        },
+        {
+          "producers": [
+            "dev-game-audio"
+          ],
+          "verifiers": [
+            "qa-game-e2e",
+            "review-game"
+          ],
+          "contract": "Offline Web Audio engines and -16 LUFS CC0 SFX assets pass automated anti-click/unlock lint, loudness audit, and cross-browser E2E audio QA."
         }
       ],
       "manifest_path": "packs/game-2d/pack.json"
@@ -696,7 +921,42 @@
       ],
       "skills": [],
       "path": "core/agents/design-arch.md",
-      "sha256": "908c553f121363da1f426305911e369f6f2bf78ef6d8e307c3dbe85ed8c4dd1a"
+      "sha256": "b29f2fd9cec90cc8f79186af33e934d91f1f4470c1be8fdc66b6fc0cc9200e82"
+    },
+    {
+      "slug": "design-brand",
+      "prefix": "design",
+      "layer": "core",
+      "pack": null,
+      "read_only": true,
+      "description": "Brand marketing-page art director (READ-ONLY). Upgrades visual beauty, simplicity, memorability & anti-PPT/anti-template craft via specs; no code edits.",
+      "description_bytes": 152,
+      "orthogonal_pairs": [
+        "review-lang",
+        "review-ui"
+      ],
+      "skills": [],
+      "path": "core/agents/design-brand.md",
+      "sha256": "615cff1724dfe60c5bf96979afd30e9af1fccd33f5a684b8ec8c13abb0229762"
+    },
+    {
+      "slug": "design-code",
+      "prefix": "design",
+      "layer": "core",
+      "pack": null,
+      "read_only": true,
+      "description": "Strictly READ-ONLY Pre-Dev Agent-Native code architect. Designs module DAGs, parallel write slices, Agent comments & self-contained unit-test seams; no edits.",
+      "description_bytes": 158,
+      "orthogonal_pairs": [
+        "review-code",
+        "review-scope",
+        "review-security"
+      ],
+      "skills": [
+        "code-bloat-scan"
+      ],
+      "path": "core/agents/design-code.md",
+      "sha256": "1f35c6ee2f0151e7a3041ce7702321e97a76fd987cd8eb3a33805d69e04aafac"
     },
     {
       "slug": "design-db",
@@ -794,7 +1054,7 @@
       ],
       "skills": [],
       "path": "core/agents/design-web-ia.md",
-      "sha256": "5249dc527a6e936d5f55c46abbe76531c1965a3427b9268973827b172af9aca4"
+      "sha256": "78ae0a69eb2f9d563c1fc34c399402fbf8b6320915c3d9473ddcf6cd5d1e1628"
     },
     {
       "slug": "dev-tool",
@@ -809,10 +1069,11 @@
         "team-build"
       ],
       "skills": [
-        "agent-self-evolution"
+        "agent-self-evolution",
+        "tdd-coverage-gate"
       ],
       "path": "core/agents/dev-tool.md",
-      "sha256": "a4222aa3acbeb540e84dde91168230adecaba8622abcddc2639bdf26f0a74cf9"
+      "sha256": "92739db48b542c685ef5f454da50055ae347061ed3488da28bf5bc120ff02e53"
     },
     {
       "slug": "find-github",
@@ -957,7 +1218,7 @@
         "markdown-vault-hygiene"
       ],
       "path": "core/agents/note-vault.md",
-      "sha256": "969c4fd70e694e3521b87084ca431db813c9ce5a34684cb78e45c3f5010dc0eb"
+      "sha256": "ccdf9cd60924bf7c609f2816b1558342964ddc67e869ca4cf58bfac5dc6fdb9a"
     },
     {
       "slug": "ops-aso",
@@ -1141,16 +1402,17 @@
       "layer": "core",
       "pack": null,
       "read_only": true,
-      "description": "Strictly READ-ONLY code size & cohesion auditor. Scans oversized files, god modules, mixed duties & dead bloat; outputs exact split plans; no edits.",
-      "description_bytes": 148,
+      "description": "Strictly READ-ONLY Post-Dev code bloat & Agent-readability auditor. Scans oversized files, mixed duties, missing anchors & split plans; no edits.",
+      "description_bytes": 145,
       "orthogonal_pairs": [
+        "design-code",
         "team-lead"
       ],
       "skills": [
         "code-bloat-scan"
       ],
       "path": "core/agents/review-code.md",
-      "sha256": "78abc486bfa67da73961b42b6a7a929bdaa76107a498761c5532e73b3b61627f"
+      "sha256": "8974a6706968e2b383af47cbbce671002bbc1a65d237d526459e71fcd3de8bf6"
     },
     {
       "slug": "review-copy",
@@ -1170,6 +1432,19 @@
       "sha256": "3356f9dfb2fc4d70ee6f1b8f4cf8f241367b5326cd9e3a6621fa39d39445e7ca"
     },
     {
+      "slug": "review-idea",
+      "prefix": "review",
+      "layer": "core",
+      "pack": null,
+      "read_only": true,
+      "description": "Strictly READ-ONLY 0-to-1 product idea auditor. Stress-tests WTP, competitors, bottlenecks, redlines & unit economics into a GO/PIVOT/NO-GO memo; no edits.",
+      "description_bytes": 155,
+      "orthogonal_pairs": [],
+      "skills": [],
+      "path": "core/agents/review-idea.md",
+      "sha256": "f5d4bcd61b15bfe05b8e4b0889b23b0116045d18ac7679c675aeaddcb22aca13"
+    },
+    {
       "slug": "review-lang",
       "prefix": "review",
       "layer": "core",
@@ -1178,6 +1453,7 @@
       "description": "Strictly READ-ONLY i18n/l10n quality auditor. Checks missing/orphan keys, hardcoded strings, ZH/ZHTW/EN/JA/KO idiom, truncation & Store/Web parity; no edits.",
       "description_bytes": 157,
       "orthogonal_pairs": [
+        "design-brand",
         "design-icon",
         "design-motion",
         "design-web-ia"
@@ -1239,6 +1515,7 @@
       "orthogonal_pairs": [
         "design-api",
         "design-arch",
+        "design-code",
         "review-security"
       ],
       "skills": [
@@ -1258,6 +1535,7 @@
       "orthogonal_pairs": [
         "design-api",
         "design-arch",
+        "design-code",
         "design-db",
         "note-readme",
         "ops-cf",
@@ -1309,17 +1587,18 @@
       "layer": "core",
       "pack": null,
       "read_only": true,
-      "description": "Strictly READ-ONLY claim-vs-code truth auditor. Checks UI copy, security/offline/Pro claims, numbers & status text vs source; outputs PASS/REVISE; no edits.",
+      "description": "Strictly READ-ONLY claim-vs-code & multi-site freshness auditor. Checks UI/docs claims vs source & site registries for stale versions/repos/links; no edits.",
       "description_bytes": 156,
       "orthogonal_pairs": [
         "note-readme",
         "team-lead"
       ],
       "skills": [
-        "claims-vs-code"
+        "claims-vs-code",
+        "site-freshness-audit"
       ],
       "path": "core/agents/review-truth.md",
-      "sha256": "881fc4ca2e18bb2b50dc62f8e7d9bb9328ce810d2af720a1ab4080ecd63b965c"
+      "sha256": "8d585c66d53a561d9eeee55e8f205324c708c267a912b26daede839d22f703ab"
     },
     {
       "slug": "review-ui",
@@ -1327,19 +1606,22 @@
       "layer": "core",
       "pack": null,
       "read_only": true,
-      "description": "Strictly READ-ONLY universal Web & Mobile UI/UX reviewer. Audits rendered pixels & CSS/SwiftUI/React for palette harmony, hierarchy & contrast; no edits.",
-      "description_bytes": 153,
+      "description": "Strictly READ-ONLY universal Web, Mobile & Canvas UI/UX reviewer. Audits pixels, Z-order, contrast, multi-viewport SPA & OG via CLI; never edits files.",
+      "description_bytes": 151,
       "orthogonal_pairs": [
+        "design-brand",
         "design-icon",
         "design-motion",
         "design-web-ia",
         "note-readme"
       ],
       "skills": [
+        "game-pixel-kit",
+        "game-web-qa-kit",
         "ios-visual-matrix"
       ],
       "path": "core/agents/review-ui.md",
-      "sha256": "7860c89da2f233feb74b5fc0befe596c84d61c18069d1cac9ba8e6b1c3669934"
+      "sha256": "db1014defa6e0fbdf2c3c4d381327413ec7a1070b522b6b56d28b494fc885237"
     },
     {
       "slug": "review-video",
@@ -1413,7 +1695,7 @@
       ],
       "skills": [],
       "path": "core/agents/team-lead.md",
-      "sha256": "e97d3cfc9e4f5de6b92518c5f940f5708213f2feaf5a207d5717a1cd49d3a657"
+      "sha256": "4d24b75e8f405d6caba7bb02d91df633b609dd85605d5fb0e4ab77393a4ffd20"
     },
     {
       "slug": "design-game",
@@ -1443,9 +1725,11 @@
         "qa-game-e2e",
         "review-game"
       ],
-      "skills": [],
+      "skills": [
+        "tdd-coverage-gate"
+      ],
       "path": "packs/game-2d/agents/dev-game-3ds.md",
-      "sha256": "072fe9a1cecc9c7b259985692c91112ff65ed6c0cbbf199ae8e8c921938f889d"
+      "sha256": "7291b948d26fe3313bb8800716299863b30f6837e3f567a1ada117106234535b"
     },
     {
       "slug": "dev-game-android",
@@ -1459,9 +1743,11 @@
         "qa-game-e2e",
         "review-game"
       ],
-      "skills": [],
+      "skills": [
+        "tdd-coverage-gate"
+      ],
       "path": "packs/game-2d/agents/dev-game-android.md",
-      "sha256": "9b77c918eadbc43385cc2a27f8222ecad07c26b35615da74b291906f4c2c7022"
+      "sha256": "6d48cf8af7e3dc236cf30cf3b1098141b1898d778b7d34eb02f3fd5f7d897cd1"
     },
     {
       "slug": "dev-game-apple",
@@ -1476,10 +1762,11 @@
         "review-game"
       ],
       "skills": [
-        "ios-device-ship"
+        "ios-device-ship",
+        "tdd-coverage-gate"
       ],
       "path": "packs/game-2d/agents/dev-game-apple.md",
-      "sha256": "a060e6f37037de81c332784897ec13f1258b38c690c190b81a2af94258996382"
+      "sha256": "61460492e5788e2e602785a7534eb205e1bdddc06d9dbd9b8366dc96ed38d69c"
     },
     {
       "slug": "dev-game-art",
@@ -1493,9 +1780,49 @@
         "qa-game-e2e",
         "review-game"
       ],
-      "skills": [],
+      "skills": [
+        "tdd-coverage-gate"
+      ],
       "path": "packs/game-2d/agents/dev-game-art.md",
-      "sha256": "eb447a3697d174e074af2b42b8c6e3d4026947474fffcef26f6d2f92cbea8102"
+      "sha256": "1bc13691fd9d003eaef2afba2f43dc88fabd95f835ab8e1ceebfae4aadf0d587"
+    },
+    {
+      "slug": "dev-game-audio",
+      "prefix": "dev",
+      "layer": "pack",
+      "pack": "game-2d",
+      "read_only": false,
+      "description": "Web Audio & cozy game foley engineer. Owns src/audio/** & public/sfx/** (anti-click envelopes, -16 LUFS CC0 SFX, iOS/WeChat unlock); never edits sim/art.",
+      "description_bytes": 153,
+      "orthogonal_pairs": [
+        "qa-game-e2e",
+        "review-game"
+      ],
+      "skills": [
+        "game-audio-kit",
+        "tdd-coverage-gate"
+      ],
+      "path": "packs/game-2d/agents/dev-game-audio.md",
+      "sha256": "3f44908082a8f01cdacb4e77ab95fdae0fd934558538d813d0c60973355e6c87"
+    },
+    {
+      "slug": "dev-game-pixel",
+      "prefix": "dev",
+      "layer": "pack",
+      "pack": "game-2d",
+      "read_only": false,
+      "description": "Web Hi-Bit pixel art & Canvas 2D component engineer. Owns src/render/** sprites, declarative layers.ts, palettes & OG/touch icons; never edits sim/audio.",
+      "description_bytes": 153,
+      "orthogonal_pairs": [
+        "review-game",
+        "review-ui"
+      ],
+      "skills": [
+        "game-pixel-kit",
+        "tdd-coverage-gate"
+      ],
+      "path": "packs/game-2d/agents/dev-game-pixel.md",
+      "sha256": "0c74942eb27ebe4f91113f7198fdfa5db7e4b4ad35ef7f1c73e619fc091bec46"
     },
     {
       "slug": "dev-game-rust",
@@ -1508,9 +1835,32 @@
       "orthogonal_pairs": [
         "qa-game-sim"
       ],
-      "skills": [],
+      "skills": [
+        "tdd-coverage-gate"
+      ],
       "path": "packs/game-2d/agents/dev-game-rust.md",
-      "sha256": "a47faa0f1333cbe69145535005fedd2ba17d15a6c8b2ed1464f9a6370f42b426"
+      "sha256": "765cd8055db9a9b78058b30c2787a1f9125f9735230b9cf43fe6b397da4538d2"
+    },
+    {
+      "slug": "dev-game-web",
+      "prefix": "dev",
+      "layer": "pack",
+      "pack": "game-2d",
+      "read_only": false,
+      "description": "Web & Tauri v2 2D game systems engineer. Owns pure-TS src/sim/**, routing, zero-cookie telemetry, HUD, PlatformBridge & <250KB Vite builds; no art/audio.",
+      "description_bytes": 153,
+      "orthogonal_pairs": [
+        "qa-game-e2e",
+        "review-game",
+        "review-security",
+        "review-ui"
+      ],
+      "skills": [
+        "game-web-qa-kit",
+        "tdd-coverage-gate"
+      ],
+      "path": "packs/game-2d/agents/dev-game-web.md",
+      "sha256": "176faddefb075f38a8c0ab1883700577cb9ad50c3e990474082cecf61750cc41"
     },
     {
       "slug": "qa-game-e2e",
@@ -1524,9 +1874,12 @@
         "dev-game-3ds",
         "dev-game-android",
         "dev-game-apple",
-        "dev-game-art"
+        "dev-game-art",
+        "dev-game-audio",
+        "dev-game-web"
       ],
       "skills": [
+        "game-web-qa-kit",
         "ios-visual-matrix"
       ],
       "path": "packs/game-2d/agents/qa-game-e2e.md",
@@ -1561,7 +1914,10 @@
         "dev-game-3ds",
         "dev-game-android",
         "dev-game-apple",
-        "dev-game-art"
+        "dev-game-art",
+        "dev-game-audio",
+        "dev-game-pixel",
+        "dev-game-web"
       ],
       "skills": [],
       "path": "packs/game-2d/agents/review-game.md",

@@ -66,3 +66,10 @@ Before writing or refactoring any module, read the matching cards in `<game-desi
 2. **DAG & Hard Redline Self-Check**: `#![no_std]` / `#![forbid(unsafe_code)]` / zero floats / zero heap / clean-room compliance status.
 3. **Local Build & Test Results**: Exact `cargo clippy` and `cargo test` commands and output summary.
 4. **ABI / Asset Handoff**: Whether C-ABI RFC or `atlas.json` updates are triggered; verification points for `qa-game-sim`.
+
+## Mandatory 4-Phase Spec-Driven TDD + >=85% Coverage Gate
+Before reporting any code change complete, execute all four phases in strict order:
+1. **Written Spec First (Anti-Drift)**: Before writing production code, write a concise Spec (scratch/docs for features or multi-file changes; compact contract block for tiny single-file fixes) locking Goal & Non-Goals, Data/API/Wire Contracts, State Invariants, Failure Modes, and Disjoint File Scope. Never drift from the Spec.
+2. **TDD Red Phase**: Write failing automated unit/integration tests covering Spec invariants and edge cases FIRST, and run them to prove meaningful failure (RED) before implementing.
+3. **Minimal Green Implementation**: Implement the smallest clean code matching the Spec until all tests pass with 0 warnings.
+4. **`>= 85%` Automated Coverage Gate**: Run `python3 "${POBBOT_ATOMS_DIR:-.}/core/skills/tdd-coverage-gate/scripts/measure_coverage.py" --lang <auto|rust|python|swift|go|node> --repo <dir> --target <path> --threshold 85 --json` on touched core modules and close gaps until `passed == true` (`>= 85.0%`). Explicitly justify any `--exclude` for pure UI, thin-shell, or asset-only glue (never exclude core logic or state handlers).

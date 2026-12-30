@@ -1,6 +1,6 @@
 ---
 name: review-ui
-description: "Strictly READ-ONLY universal Web & Mobile UI/UX reviewer. Audits rendered pixels & CSS/SwiftUI/React for palette harmony, hierarchy & contrast; no edits."
+description: "Strictly READ-ONLY universal Web, Mobile & Canvas UI/UX reviewer. Audits pixels, Z-order, contrast, multi-viewport SPA & OG via CLI; never edits files."
 subagent: true
 mainAgent: false
 tools: [read_file, run_command]
@@ -70,6 +70,12 @@ When auditing store screenshots, promo visuals, or hardware screen-composites, c
 4. Visible background feathering seams or color-banding discontinuities.
 5. Orphaned headline words, awkward hyphen/bracket line breaks, or exposed engineering abbreviations.
 6. Cross-locale mixing (e.g., English UI or mixed-language time/status bar inside a Chinese localized visual).
+
+### G. Hi-Bit Web Canvas & Multi-Viewport SPA Gate (`game-web-qa-kit` & `game-pixel-kit`)
+When auditing 2D Web Canvas / pixel-world SPAs, run the read-only CLI checks before signing off:
+1. **Static Meta & Bundle Gate**: `python3 "${POBBOT_ATOMS_DIR:-.}/core/skills/game-web-qa-kit/scripts/web_visual_qa.py" check-static-meta --dist ./dist --max-gzip-kb 250 --fail-on-violation --json` (verifies `1200x630` OG & `180x180` touch-icon assets, CSP hygiene, `< 250 KB` gzipped bundle).
+2. **Multi-Viewport SPA Visual & Runtime Audit**: `python3 "${POBBOT_ATOMS_DIR:-.}/core/skills/game-web-qa-kit/scripts/web_visual_qa.py" audit --dist ./dist --routes / --viewports 1440x900,1024x768,390x844 --out-dir /tmp/web-qa --fail-on-violation --json` (audits `contact_strip.png`, `console_errors`/`page_errors`/`failed_requests` MIME zero-errors, non-blank canvas, pill-height uniformity `<= 2px` jitter, and mobile `.bottom-dock` containment).
+3. **Pixel Contrast & Declarative Z-Order**: Run `pixel_audit.py palette-contrast --file src/render/palettes/palette.ts --min-ratio 4.5 --fail-on-violation --json` and `pixel_audit.py layer-order --file src/render/layers.ts --render-dir src/render --fail-on-violation --json`.
 
 ## 3. Standard Workflow
 1. First evaluate the screen cold as a non-technical user against **Section E** (primary action visibility, jargon scan, visible control count, empty-state sprawl, step count).

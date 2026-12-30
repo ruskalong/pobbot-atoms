@@ -153,7 +153,9 @@ PROMOTE_BLOCKED_EXTENSIONS: frozenset[str] = frozenset(
 PROMOTE_ALLOWED_OSS_IMAGE_EXTENSIONS: frozenset[str] = frozenset({".png", ".svg", ".webp"})
 PROMOTE_MAX_IMAGE_BYTES = 1024 * 1024  # 1 MiB
 
-SKIP_NAMES: frozenset[str] = frozenset({".DS_Store", ".gitkeep", "__pycache__"})
+SKIP_NAMES: frozenset[str] = frozenset(
+    {".DS_Store", ".gitkeep", "__pycache__", "memory.md", "memory-archive"}
+)
 
 
 @dataclass(frozen=True)

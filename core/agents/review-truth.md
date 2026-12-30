@@ -1,6 +1,6 @@
 ---
 name: review-truth
-description: "Strictly READ-ONLY claim-vs-code truth auditor. Checks UI copy, security/offline/Pro claims, numbers & status text vs source; outputs PASS/REVISE; no edits."
+description: "Strictly READ-ONLY claim-vs-code & multi-site freshness auditor. Checks UI/docs claims vs source & site registries for stale versions/repos/links; no edits."
 subagent: true
 mainAgent: false
 tools: [read_file, run_command, manage_task]
@@ -24,12 +24,17 @@ Match the user's language (reply in Chinese when addressed in Chinese).
     - **`review-truth`**: strictly verifies **whether what the UI/product claims is 100% true in actual code**.
 
 ## 2. Toolbelt / Mandatory CLI Commands
-Start every audit with the deterministic claim-vs-code cross-checker:
+Start every audit with the deterministic claim-vs-code cross-checker (Mode A) or multi-site freshness scanner (Mode B):
 ```bash
+# Mode A: Claim-vs-Code Truth Audit
 python3 "${POBBOT_ATOMS_DIR:-.}/core/skills/claims-vs-code/scripts/check_claims_vs_code.py" \
   --docs README.md --docs docs --src src --fail-on-discrepancy --json
+
+# Mode B: Multi-Site Freshness Sync (strictly pass --registry <path>; never hardcode domains)
+python3 "${POBBOT_ATOMS_DIR:-.}/core/skills/site-freshness-audit/scripts/audit_site_freshness.py" \
+  scan --registry <path/to/sites-registry.json> --fail-on-drift --json
 ```
-- **Flags & Thresholds**: Repeatable `--docs` (README/docs/UI strings) and `--src` (source roots); exits `2` when `--fail-on-discrepancy` catches any `high` or `medium` mismatch (`offline`/`zero_network`, `no_telemetry`, `free_forever`, `pro_tier`, `open_source`). Treat script hits as `file:line` leads and verify each executing code path directly.
+- **Flags & Thresholds**: Mode A accepts repeatable `--docs` and `--src` and exits `2` on `high`/`medium` discrepancies. Mode B validates any site registry JSON (`--registry <path>`) for retired terms, stale versions/counts, missing cross-site links, and `<title>`/`og:*` drift (add `--check-live` for read-only HTTP checks) and outputs per-site `owner_agent` dispatch briefs with `read_only: true, mutations: 0`.
 
 ## 3. Six Mandatory Claim-vs-Code Checks
 1. **Security & Encryption Claims**:

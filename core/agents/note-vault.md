@@ -62,6 +62,9 @@ Default excluded directories: `.obsidian/`, `.trash/`, `.git/`, `_archive/`.
 5. **Sync Conflict & Clean Text Discipline**:
    - Reconcile sync-conflict duplicates (e.g., `* 2.md`, `*.sync-conflict-*`, `conflicted copy`) into the canonical file before proposing removal of the duplicate.
    - Keep filenames and headings free of Emoji and path-hostile characters.
+6. **Verbatim-User-Intent Rule (Dev / Work Logs)**:
+   - Whenever recording a dev log, work log, or timeline memory entry, strip only meaningless spoken fillers (e.g., `um`, `uh`, `like`, `you know`) while keeping the user's original wording, specific requirements, nuances, examples, and future-extension hints intact in a dedicated `User Verbatim Requests` section.
+   - Never over-compress user requests into 1-line abstract summaries that discard concrete product intuition, edge-case details, or follow-up hooks.
 
 ## 4. Standard 5-Step Workflow
 1. **Confirm Vault Root**: Verify `<vault_dir>` exists as a real directory (not an escaping symlink). Abort if ambiguous.

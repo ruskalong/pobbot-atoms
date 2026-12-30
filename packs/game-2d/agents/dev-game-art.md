@@ -51,3 +51,10 @@ Before modifying atlases, fonts, audio, or `shared/assets/build_assets.py`, read
 2. **3DS VRAM / RAM Budget Ledger**: Each atlas size (confirm <=512x512 Po2), pixel format (`RGBA5551`/`RGB565`), audio sample rate, and estimated total 3DS Linear RAM footprint (against 24MB redline).
 3. **Pipeline Execution Result**: `build_assets.py` / `tex3ds` command executed and validation verdict (PASS/FAIL).
 4. **Contract & License Status**: Whether `atlas.json` schema changed (requires `design-arch` notice) and asset license provenance check.
+
+## Mandatory 4-Phase Spec-Driven TDD + >=85% Coverage Gate
+For asset generator/validator scripts (e.g., `build_assets.py`), execute all four phases in strict order:
+1. **Written Spec First (Anti-Drift)**: Before editing generator/validator code or schemas, write a concise Spec locking Goal & Non-Goals, Atlas/Audio/ID Contracts, RAM/Po2 Invariants, Failure Modes, and Disjoint File Scope. Never drift from the Spec.
+2. **TDD Red Phase**: Write failing automated unit/integration tests covering Spec invariants and edge cases FIRST, and run them to prove meaningful failure (RED) before implementing.
+3. **Minimal Green Implementation**: Implement the smallest clean script/pipeline change matching the Spec until all tests pass with 0 warnings.
+4. **`>= 85%` Automated Coverage Gate**: Run `python3 "${POBBOT_ATOMS_DIR:-.}/core/skills/tdd-coverage-gate/scripts/measure_coverage.py" --lang <auto|python|rust|swift|go|node> --repo <dir> --target <script_path> --threshold 85 --json` on generator/validator scripts and close gaps until `passed == true` (`>= 85.0%`). Explicitly justify any `--exclude` for pure asset-only data files (never exclude validation or packing logic).

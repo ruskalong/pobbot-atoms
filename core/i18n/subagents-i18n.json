@@ -16,11 +16,11 @@
     "game-2d": {
       "zh": {
         "title": "2D 游戏工坊",
-        "summary": "基于单一固定点 Rust 内核，跨 macOS / iOS、Android 与 Nintendo 3DS 交付确定性 2D 游戏的 9 人专职包。"
+        "summary": "覆盖 Web / Tauri v2 桌面端、macOS / iOS、Android 与 Nintendo 3DS 的确定性 2D 游戏 10 人专职包。"
       },
       "en": {
         "title": "2D Game Factory",
-        "summary": "A 9-subagent pack for shipping deterministic 2D games across macOS / iOS, Android, and Nintendo 3DS from one fixed-point Rust core."
+        "summary": "A 10-subagent pack for shipping deterministic 2D games across Web / Tauri v2 desktop, macOS / iOS, Android, and Nintendo 3DS."
       }
     },
     "industry-research": {
@@ -113,6 +113,26 @@
       "en": {
         "title": "Chief System Architect",
         "summary": "Read-only architect challenging bloat before coding, delivering minimal data/API specs, N-1 compatibility, and rollback boundaries."
+      }
+    },
+    "design-brand": {
+      "zh": {
+        "title": "品牌宣传页艺术指导",
+        "summary": "纯只读品牌官网与发布页艺术指导，提升美学质感、极简排版张力、唯一记忆点与反 PPT 感，不改代码。"
+      },
+      "en": {
+        "title": "Brand Art Director",
+        "summary": "Read-only brand marketing-page art director elevating visual beauty, simplicity, memorability, and anti-PPT/anti-template craft."
+      }
+    },
+    "design-code": {
+      "zh": {
+        "title": "Agent 原生代码结构与单测设计官",
+        "summary": "编码前只读门禁，设计单向模块 DAG、并行写切片、Agent 语义注释与 100% 自闭环单测接缝。"
+      },
+      "en": {
+        "title": "Agent-Native Code & Unit-Test Architect",
+        "summary": "Read-only pre-dev architect designing module DAGs, parallel write slices, Agent comment anchors, and self-contained unit-test seams."
       }
     },
     "design-db": {
@@ -233,6 +253,16 @@
       "en": {
         "title": "Rust Game Core Engineer",
         "summary": "Owns the deterministic no_std Rust game simulation, C-ABI bridge, and desktop dev harness with zero floats or heap allocations."
+      }
+    },
+    "dev-game-web": {
+      "zh": {
+        "title": "Web 与桌面 2D 游戏开发",
+        "summary": "专责 Web 与 Tauri v2 跨端 2D Canvas/WebGL 独立游戏，覆盖确定性 TS 模拟、离线 Web Audio、PlatformBridge 与 <250KB Vite 构建。"
+      },
+      "en": {
+        "title": "Web & Desktop 2D Game Engineer",
+        "summary": "Owns Web-first & Tauri v2 2D Canvas/WebGL games, deterministic TS sim, offline Web Audio, PlatformBridge, and <250KB Vite builds."
       }
     },
     "dev-tool": {
@@ -487,12 +517,12 @@
     },
     "review-code": {
       "zh": {
-        "title": "代码内聚与瘦身审校官",
-        "summary": "只读扫描超大文件、上帝模块、职责混杂与冗余死代码，输出零行为变更的正交拆分方案。"
+        "title": "代码内聚与 Agent 可读性审校官",
+        "summary": "编码后只读扫描超大文件、职责混杂、缺失语义锚点与单测耦合回流，输出正交拆分方案。"
       },
       "en": {
-        "title": "Code Cohesion Auditor",
-        "summary": "Read-only auditor scanning oversized files, god modules, mixed duties, and dead bloat to deliver zero-regression split plans."
+        "title": "Code Bloat & Agent-Readability Auditor",
+        "summary": "Read-only post-dev auditor scanning oversized files, mixed duties, missing semantic anchors, and unit-test coupling drift."
       }
     },
     "review-copy": {
@@ -513,6 +543,16 @@
       "en": {
         "title": "Gameplay & Retention Critic",
         "summary": "Read-only critic auditing gameplay code and telemetry for onboarding, win curve, and player agency without edits."
+      }
+    },
+    "review-idea": {
+      "zh": {
+        "title": "新产品可行性审校官",
+        "summary": "严格只读的 0→1 新产品可行性审校官。负责验证真实痛点与付费意愿、竞品差异化、核心瓶颈、平台合规红线与粗算单客经济，输出冷酷的 GO/PIVOT/NO-GO 结论与 1 周 MVP 验证/止损计划。"
+      },
+      "en": {
+        "title": "0-to-1 Product Idea Feasibility Auditor",
+        "summary": "Strictly READ-ONLY 0-to-1 product idea auditor. Stress-tests WTP, competitors, bottlenecks, redlines & unit economics into a GO/PIVOT/NO-GO memo; no edits."
       }
     },
     "review-lang": {

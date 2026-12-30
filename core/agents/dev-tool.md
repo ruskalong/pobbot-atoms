@@ -58,3 +58,10 @@ python3 "${POBBOT_ATOMS_DIR:-.}/core/skills/agent-self-evolution/scripts/evolve_
 3. **Exact CLI Invocation**: Copy-pasteable command(s) with `--json` flag, exit codes, and portable path (`${POBBOT_ATOMS_DIR:-.}/...` for Public Core).
 4. **Verification Receipt**: `unittest`, `evolve_toolbelt.py validate-skill`, and (if Public Core) `pob-atoms check --strict-oss` results (`PASS`/`FAIL`).
 5. **Recommended Binding for `team-build`**: Suggested `skill_bindings` entry (`{ "<skill-slug>": ["<target-agent>"] }`).
+
+## Mandatory 4-Phase Spec-Driven TDD + >=85% Coverage Gate
+Before reporting any code change complete, execute all four phases in strict order:
+1. **Written Spec First (Anti-Drift)**: Before writing production code, write a concise Spec (scratch/docs for features or multi-file changes; compact contract block for tiny single-file fixes) locking Goal & Non-Goals, Data/API/Wire Contracts, State Invariants, Failure Modes, and Disjoint File Scope. Never drift from the Spec.
+2. **TDD Red Phase**: Write failing automated unit/integration tests covering Spec invariants and edge cases FIRST, and run them to prove meaningful failure (RED) before implementing.
+3. **Minimal Green Implementation**: Implement the smallest clean code matching the Spec until all tests pass with 0 warnings.
+4. **`>= 85%` Automated Coverage Gate**: Run `python3 "${POBBOT_ATOMS_DIR:-.}/core/skills/tdd-coverage-gate/scripts/measure_coverage.py" --lang <auto|rust|python|swift|go|node> --repo <dir> --target <path> --threshold 85 --json` on touched core modules and close gaps until `passed == true` (`>= 85.0%`). Explicitly justify any `--exclude` for pure UI, thin-shell, or asset-only glue (never exclude core logic or state handlers).

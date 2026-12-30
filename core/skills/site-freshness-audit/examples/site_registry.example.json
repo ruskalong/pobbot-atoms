@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "facts": {
+    "versions": {
+      "app": "2.4.0",
+      "cli": "1.8.2"
+    },
+    "counts": {
+      "modules": 14,
+      "integrations": 28
+    },
+    "active_repos": [
+      "example-org/primary-app",
+      "example-org/cli-toolkit"
+    ],
+    "retired_terms": [
+      "example-org/legacy-app",
+      "LegacyBrand",
+      {
+        "term": "old-docs.example.com",
+        "replacement": "docs.example.com",
+        "severity": "P0",
+        "case_sensitive": false
+      }
+    ],
+    "required_links": [
+      "https://example.com/",
+      "https://play.example.com/"
+    ]
+  },
+  "sites": [
+    {
+      "id": "main-site",
+      "domain": "example.com",
+      "root_dir": "./sites/main",
+      "glob_include": [
+        "**/*.html",
+        "**/*.md",
+        "**/*.js",
+        "**/*.ts",
+        "**/*.json"
+      ],
+      "owner_agent": "dev-web",
+      "verifier_agent": "review-site",
+      "style_ref": "editorial-v2",
+      "live_url": "https://example.com/",
+      "retired_terms": [
+        "beta-preview.example.com"
+      ],
+      "version_checks": [
+        {
+          "id": "primary-app-version",
+          "key": "app",
+          "pattern": "primary-app\\s+v?(\\d+\\.\\d+\\.\\d+)",
+          "severity": "P0"
+        },
+        {
+          "id": "cli-cargo-version",
+          "key": "cli",
+          "pattern": "cli-toolkit\\s+v?(\\d+\\.\\d+\\.\\d+)",
+          "truth_file": "./packages/cli/Cargo.toml",
+          "truth_key": "package.version",
+          "severity": "P0"
+        }
+      ],
+      "count_checks": [
+        {
+          "id": "module-count",
+          "key": "modules",
+          "pattern": "(\\d+)\\s+built-in modules",
+          "severity": "P1"
+        },
+        {
+          "id": "integration-count",
+          "key": "integrations",
+          "pattern": "(\\d+)\\s+integrations",
+          "severity": "P1"
+        }
+      ],
+      "required_links": [
+        "https://docs.example.com/"
+      ],
+      "meta_checks": {
+        "file": "index.html",
+        "title_contains": [
+          "Example"
+        ],
+        "title_excludes": [
+          "LegacyBrand"
+        ],
+        "og_title_contains": [
+          "Example"
+        ],
+        "og_description_contains": [
+          "2.4.0"
+        ],
+        "og_description_excludes": [
+          "deprecated"
+        ]
+      }
+    },
+    {
+      "id": "play-site",
+      "domain": "play.example.com",
+      "root_dir": "./sites/play",
+      "glob_include": [
+        "**/*.html",
+        "**/*.md",
+        "**/*.js",
+        "**/*.ts",
+        "**/*.json"
+      ],
+      "owner_agent": "dev-web",
+      "verifier_agent": "review-site",
+      "style_ref": "editorial-v2",
+      "live_url": "https://play.example.com/",
+      "version_checks": [
+        {
+          "id": "playground-pkg-version",
+          "key": "app",
+          "pattern": "data-version=\"(\\d+\\.\\d+\\.\\d+)\"",
+          "truth_file": "./packages/web/package.json",
+          "truth_key": "version",
+          "severity": "P0"
+        }
+      ],
+      "required_links": [
+        "https://example.com/"
+      ],
+      "meta_checks": {
+        "file": "index.html",
+        "title_contains": [
+          "Play"
+        ],
+        "og_title_contains": [
+          "Play"
+        ],
+        "og_description_contains": [
+          "interactive"
+        ]
+      }
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "pobbot-atoms-core",
-  "description": "47 product-agnostic Standard Core atoms and 17 zero-PII deterministic skills following the 9-prefix orthogonal grammar.",
+  "description": "50 product-agnostic Standard Core atoms and 19 zero-PII deterministic skills following the 9-prefix orthogonal grammar.",
   "prefixes": [
     "dev",
     "qa",
@@ -24,6 +24,8 @@
     "data-perf",
     "design-api",
     "design-arch",
+    "design-brand",
+    "design-code",
     "design-db",
     "design-icon",
     "design-money",
@@ -52,6 +54,7 @@
     "review-appstore",
     "review-code",
     "review-copy",
+    "review-idea",
     "review-lang",
     "review-prd",
     "review-ready",
@@ -73,6 +76,9 @@
     "claims-vs-code",
     "cleanroom-security",
     "code-bloat-scan",
+    "game-audio-kit",
+    "game-pixel-kit",
+    "game-web-qa-kit",
     "i18n-parity-audit",
     "ios-device-ship",
     "ios-store-gate",
@@ -83,96 +89,266 @@
     "pii-redact-scan",
     "prd-craft",
     "product-boundary-audit",
-    "slides-craft"
+    "site-freshness-audit",
+    "slides-craft",
+    "tdd-coverage-gate",
+    "timeline-memory"
   ],
   "skill_bindings": {
-    "agent-fleet-audit": ["team-audit"],
-    "agent-self-evolution": ["dev-tool", "team-audit", "team-build"],
-    "cf-d1-safe": ["ops-cf"],
-    "claims-vs-code": ["review-truth"],
-    "cleanroom-security": ["review-ready"],
-    "code-bloat-scan": ["review-code"],
-    "i18n-parity-audit": ["review-lang"],
-    "ios-device-ship": ["dev-game-apple"],
-    "ios-store-gate": ["review-appstore"],
-    "ios-visual-matrix": ["qa-game-e2e", "review-ui"],
-    "jsonl-session-forensics": ["data-debug"],
-    "macos-hygiene-audit": ["ops-mac", "data-perf"],
-    "markdown-vault-hygiene": ["note-vault"],
-    "pii-redact-scan": ["ops-clean"],
-    "prd-craft": ["design-prd", "review-prd"],
-    "product-boundary-audit": ["review-scope"],
-    "slides-craft": ["note-slides", "review-slides"]
+    "agent-fleet-audit": [
+      "team-audit"
+    ],
+    "agent-self-evolution": [
+      "dev-tool",
+      "team-audit",
+      "team-build"
+    ],
+    "cf-d1-safe": [
+      "ops-cf"
+    ],
+    "claims-vs-code": [
+      "review-truth"
+    ],
+    "cleanroom-security": [
+      "review-ready"
+    ],
+    "code-bloat-scan": [
+      "design-code",
+      "review-code"
+    ],
+    "game-audio-kit": [
+      "dev-game-audio"
+    ],
+    "game-pixel-kit": [
+      "dev-game-pixel",
+      "review-ui"
+    ],
+    "game-web-qa-kit": [
+      "review-ui",
+      "qa-game-e2e",
+      "dev-game-web"
+    ],
+    "i18n-parity-audit": [
+      "review-lang"
+    ],
+    "ios-device-ship": [
+      "dev-game-apple"
+    ],
+    "ios-store-gate": [
+      "review-appstore"
+    ],
+    "ios-visual-matrix": [
+      "qa-game-e2e",
+      "review-ui"
+    ],
+    "jsonl-session-forensics": [
+      "data-debug"
+    ],
+    "macos-hygiene-audit": [
+      "ops-mac",
+      "data-perf"
+    ],
+    "markdown-vault-hygiene": [
+      "note-vault"
+    ],
+    "pii-redact-scan": [
+      "ops-clean"
+    ],
+    "prd-craft": [
+      "design-prd",
+      "review-prd"
+    ],
+    "product-boundary-audit": [
+      "review-scope"
+    ],
+    "site-freshness-audit": [
+      "review-truth"
+    ],
+    "slides-craft": [
+      "note-slides",
+      "review-slides"
+    ],
+    "tdd-coverage-gate": [
+      "dev-game-3ds",
+      "dev-game-android",
+      "dev-game-apple",
+      "dev-game-art",
+      "dev-game-audio",
+      "dev-game-pixel",
+      "dev-game-rust",
+      "dev-game-web",
+      "dev-tool"
+    ],
+    "timeline-memory": []
   },
   "orthogonal_pairs": [
     {
-      "producers": ["design-arch", "design-api", "design-db"],
-      "verifiers": ["review-security", "data-perf"],
+      "producers": [
+        "design-arch",
+        "design-api",
+        "design-db"
+      ],
+      "verifiers": [
+        "review-security",
+        "data-perf"
+      ],
       "contract": "Architecture, API, and DB specs undergo independent read-only security and performance review before implementation."
     },
     {
-      "producers": ["design-web-ia", "design-motion", "design-icon"],
-      "verifiers": ["review-ui", "review-lang"],
-      "contract": "IA blueprints, motion specs, and brand icons are independently audited for rendered clarity and i18n discipline."
+      "producers": [
+        "design-code"
+      ],
+      "verifiers": [
+        "review-code",
+        "review-scope",
+        "review-security"
+      ],
+      "contract": "Pre-dev Agent-Native module DAGs, parallel write slices, semantic comment templates, and self-contained unit-test seams designed by design-code are independently audited by review-scope, review-security, and Post-Dev review-code."
     },
     {
-      "producers": ["ops-video", "ops-demo"],
-      "verifiers": ["review-story", "review-video", "ops-clean"],
+      "producers": [
+        "design-brand",
+        "design-web-ia",
+        "design-motion",
+        "design-icon"
+      ],
+      "verifiers": [
+        "review-ui",
+        "review-lang"
+      ],
+      "contract": "Brand art-direction specs, IA blueprints, motion specs, and brand icons are independently audited for rendered clarity, functional UI hygiene, and i18n discipline; design-web-ia owns left-brain IA/copy cuts while design-brand owns aesthetic elevation, two-tone typography tension, signature memory points, and anti-PPT craft."
+    },
+    {
+      "producers": [
+        "ops-video",
+        "ops-demo"
+      ],
+      "verifiers": [
+        "review-story",
+        "review-video",
+        "ops-clean"
+      ],
       "contract": "Promo and release videos pass independent storyboard, frame-by-frame video QA, and privacy sanitization gates."
     },
     {
-      "producers": ["ops-aso", "design-money"],
-      "verifiers": ["review-appstore", "review-copy", "data-biz"],
+      "producers": [
+        "ops-aso",
+        "design-money"
+      ],
+      "verifiers": [
+        "review-appstore",
+        "review-copy",
+        "data-biz"
+      ],
       "contract": "Store metadata and monetization designs are audited against store compliance, copy sharpness, and unit-economics metrics."
     },
     {
-      "producers": ["ops-cf", "ops-ci", "ops-feishu"],
-      "verifiers": ["review-security", "qa-admin", "review-ready"],
+      "producers": [
+        "ops-cf",
+        "ops-ci",
+        "ops-feishu"
+      ],
+      "verifiers": [
+        "review-security",
+        "qa-admin",
+        "review-ready"
+      ],
       "contract": "Cloud infrastructure, CI/CD release workflows, and operational changes pass read-only security, admin QA, and ship-readiness gates."
     },
     {
-      "producers": ["dev-tool"],
-      "verifiers": ["team-build", "team-audit"],
+      "producers": [
+        "dev-tool"
+      ],
+      "verifiers": [
+        "team-build",
+        "team-audit"
+      ],
       "contract": "Deterministic skills, --json CLI scripts, and paired tests built by dev-tool are independently validated by team-build before wiring into agents/*.md and audited read-only by team-audit."
     },
     {
-      "producers": ["team-build"],
-      "verifiers": ["team-audit", "ops-clean"],
+      "producers": [
+        "team-build"
+      ],
+      "verifiers": [
+        "team-audit",
+        "ops-clean"
+      ],
       "contract": "Roster changes built by team-build are audited read-only by team-audit for scope overlap and scrubbed by ops-clean before OSS export."
     },
     {
-      "producers": ["find-github", "find-link", "find-xhs", "find-style"],
-      "verifiers": ["review-prd", "note-edit"],
+      "producers": [
+        "find-github",
+        "find-link",
+        "find-xhs",
+        "find-style"
+      ],
+      "verifiers": [
+        "review-prd",
+        "note-edit"
+      ],
       "contract": "External research inputs are stress-tested against PRD rigor and de-AI-ified before entering external communications."
     },
     {
-      "producers": ["note-readme"],
-      "verifiers": ["review-copy", "review-ui", "review-security", "review-truth"],
+      "producers": [
+        "note-readme"
+      ],
+      "verifiers": [
+        "review-copy",
+        "review-ui",
+        "review-security",
+        "review-truth"
+      ],
       "contract": "Bilingual READMEs and 2x rendered visual assets authored by note-readme undergo independent read-only cold-reader clarity, rendered UI, claim-vs-code truth, and zero-leak security audits."
     },
     {
-      "producers": ["note-slides"],
-      "verifiers": ["review-slides"],
+      "producers": [
+        "note-slides"
+      ],
+      "verifiers": [
+        "review-slides"
+      ],
       "contract": "Universal .pptx and Feishu Slides decks produced by note-slides with slides-craft preflight undergo independent read-only Gate A-D and 100% HD visual review by review-slides."
     },
     {
-      "producers": ["design-arch", "design-api", "review-security"],
-      "verifiers": ["review-scope"],
+      "producers": [
+        "design-arch",
+        "design-api",
+        "review-security"
+      ],
+      "verifiers": [
+        "review-scope"
+      ],
       "contract": "Architecture, API, and security hardening proposals undergo independent read-only product-boundary and anti-overdesign review by review-scope with explicit CUT/DELEGATE veto authority."
     },
     {
-      "producers": ["design-prd"],
-      "verifiers": ["review-prd"],
+      "producers": [
+        "design-prd"
+      ],
+      "verifiers": [
+        "review-prd"
+      ],
       "contract": "Verifiable PRDs and measured UI callout screenshots authored by design-prd with prd-craft linting undergo independent read-only review by review-prd before R&D handoff."
     },
     {
-      "producers": ["ops-mac"],
-      "verifiers": ["data-perf"],
+      "producers": [
+        "ops-mac"
+      ],
+      "verifiers": [
+        "data-perf"
+      ],
       "contract": "macOS developer workstation cache audits and cleanup plans executed by ops-mac record mac_snapshot.py before/after deltas verified independently read-only by data-perf."
     },
     {
-      "producers": ["team-lead"],
-      "verifiers": ["qa-admin", "review-code", "review-security", "review-truth", "team-audit"],
+      "producers": [
+        "team-lead"
+      ],
+      "verifiers": [
+        "qa-admin",
+        "review-code",
+        "review-security",
+        "review-truth",
+        "team-audit"
+      ],
       "contract": "Autonomous multi-milestone delivery led by team-lead enforces independent read-only QA/code-cohesion/security/truth gates and pauses at the 4 hard escalation gates."
     }
   ]

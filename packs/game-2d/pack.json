@@ -9,7 +9,10 @@
     "dev-game-android",
     "dev-game-apple",
     "dev-game-art",
+    "dev-game-audio",
+    "dev-game-pixel",
     "dev-game-rust",
+    "dev-game-web",
     "qa-game-e2e",
     "qa-game-sim",
     "review-game"
@@ -29,6 +32,21 @@
       "producers": ["dev-game-apple", "dev-game-android", "dev-game-3ds", "dev-game-art"],
       "verifiers": ["qa-game-e2e", "review-game"],
       "contract": "Platform thin-shells and art/audio asset pipelines pass cross-platform E2E acceptance and independent playtest evaluation."
+    },
+    {
+      "producers": ["dev-game-web"],
+      "verifiers": ["review-ui", "review-game", "qa-game-e2e", "review-security"],
+      "contract": "Web-first TS simulations, routing, HUD, and Tauri v2 PlatformBridge shells pass independent UI, playtest, E2E, and CSP/security review."
+    },
+    {
+      "producers": ["dev-game-pixel"],
+      "verifiers": ["review-ui", "review-game"],
+      "contract": "Reusable Web Hi-Bit pixel sprite libraries, declarative layers.ts Y-sort stacks, palettes, and OG/touch icons pass independent pixel contrast, Z-order, and playtest visual review."
+    },
+    {
+      "producers": ["dev-game-audio"],
+      "verifiers": ["qa-game-e2e", "review-game"],
+      "contract": "Offline Web Audio engines and -16 LUFS CC0 SFX assets pass automated anti-click/unlock lint, loudness audit, and cross-browser E2E audio QA."
     }
   ]
 }

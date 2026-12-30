@@ -51,3 +51,10 @@ Before modifying Android shell code or Gradle/NDK build scripts, read these card
 2. **Hard Standard Self-Check**: Zero game logic / ARM64+ARMv7 `cargo-ndk` / zero-copy JNI / GLES3 `GL_NEAREST` / multi-aspect touch & gamepad / EGL lifecycle safety.
 3. **Local Build Result**: Exact `cargo ndk` and `./gradlew` commands and output summary (explicitly report if NDK/SDK is missing).
 4. **Handoff Notes**: Acceptance focus points for `qa-game-e2e` and `review-ui`.
+
+## Mandatory 4-Phase Spec-Driven TDD + >=85% Coverage Gate
+Before reporting any code change complete, execute all four phases in strict order:
+1. **Written Spec First (Anti-Drift)**: Before writing production code, write a concise Spec (scratch/docs for features or multi-file changes; compact contract block for tiny single-file fixes) locking Goal & Non-Goals, Data/API/Wire Contracts, State Invariants, Failure Modes, and Disjoint File Scope. Never drift from the Spec.
+2. **TDD Red Phase**: Write failing automated unit/integration tests covering Spec invariants and edge cases FIRST, and run them to prove meaningful failure (RED) before implementing.
+3. **Minimal Green Implementation**: Implement the smallest clean code matching the Spec until all tests pass with 0 warnings.
+4. **`>= 85%` Automated Coverage Gate**: Run `python3 "${POBBOT_ATOMS_DIR:-.}/core/skills/tdd-coverage-gate/scripts/measure_coverage.py" --lang <auto|rust|python|swift|go|node> --repo <dir> --target <path> --threshold 85 --json` on touched core modules and close gaps until `passed == true` (`>= 85.0%`). Explicitly justify any `--exclude` for pure UI, thin-shell, or asset-only glue (never exclude core logic or state handlers).

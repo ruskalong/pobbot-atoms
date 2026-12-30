@@ -1,9 +1,17 @@
 <p align="center">
-  <img src="./docs/assets/subagents-hero.png" alt="PobBot Subagents — 简单的原子，规模本身就是智能。57 个正交 AI 子智能体与 15 个可执行技能，内置零依赖 Git 风格三方同步协议。" width="100%" />
+  <img src="./docs/assets/subagents-hero.png" alt="PobBot Subagents — 简单的原子，规模本身就是智能。66 个正交 AI 子智能体与 24 个可执行技能，内置零依赖 Git 风格三方同步协议。" width="100%" />
 </p>
 
 <p align="center">
   <a href="./README.md">English</a> | <strong>简体中文</strong>
+  &nbsp;&middot;&nbsp;
+  <a href="https://pobbot.com">官网</a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://pobbot.com/subagents/">子智能体目录</a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://pobbot.com/docs/">文档</a>
+  &nbsp;&middot;&nbsp;
+  <a href="./CHANGELOG.md">更新日志</a>
   &nbsp;&middot;&nbsp;
   <a href="#ai-智能体强制执行协议">智能体协议</a>
   &nbsp;&middot;&nbsp;
@@ -14,9 +22,15 @@
 
 ---
 
-**PobBot Subagents**（[`ruskalong/pobbot-subagents`](https://github.com/ruskalong/pobbot-subagents)；历史兼容别名：`pobbot-atoms`）是一套面向 **Antigravity、Claude Code、OpenCode 和 Codex** 的开源 **AI 子智能体标准库**（**57 个正交子智能体** + **15 个确定性 CLI 技能**），并内置**零依赖 Git 风格三方同步协议**。
+**PobBot Subagents**（[`ruskalong/pobbot-subagents`](https://github.com/ruskalong/pobbot-subagents)；历史兼容别名：`pobbot-atoms`）是一套面向 **Antigravity、Claude Code、OpenCode 和 Codex** 的开源 **AI 子智能体标准库**（**66 个正交子智能体** + **24 个确定性 `--json` CLI 技能**，`core/skills/**/scripts/` 下共 `27` 个文件），并内置**零依赖 Git 风格三方同步协议**。
 
-本项目是 **[PobBot](https://github.com/ruskalong/pobbot)** 的开源配套标准库，但完全不依赖任何客户端即可独立使用。其底层设计哲学是 **Atomic Intelligence（原子智能）**：*将复杂工作拆解为边界清晰、彼此制衡的简单专职角色，以规模化协作产出可靠结果*。
+本项目是 **[PobBot](https://pobbot.com)**（[GitHub](https://github.com/ruskalong/pobbot)）的开源配套标准库，但完全不依赖任何客户端即可独立使用。其底层设计哲学是 **Atomic Intelligence（原子智能）**：*将复杂工作拆解为边界清晰、彼此制衡的简单专职角色，以规模化协作产出可靠结果*。
+
+> **近期更新（`2026-12-30` · [CHANGELOG.md](./CHANGELOG.md)）**
+> - **新增 6 个正交子智能体（`60 -> 66`）**：核心层新增 `review-idea`、`design-brand`、`design-code`；`packs/game-2d` 扩充至 **12 个**（新增 Web / 像素 / 音频拆分：`dev-game-web`、`dev-game-pixel`、`dev-game-audio`）。
+> - **全量 `dev-*` 强制 4 阶段研发门禁**：全部 9 个公开 `dev-*` 构建角色上线 **Spec-First → TDD 红灯 → 最小绿灯 → `>=85%` 覆盖率门禁**，配套 `tdd-coverage-gate`。
+> - **新增 6 个 `--json` 核心技能（`18 -> 24`）**：`timeline-memory`（可插拔、默认关闭的纯本地开发日志记忆，排除于宿主同步之外）、`tdd-coverage-gate`、`game-pixel-kit`、`game-audio-kit`、`game-web-qa-kit`、`site-freshness-audit`。
+> - **审校与笔记能力升级**：`review-ui` 新增 Hi-Bit Canvas 与多视口 SPA 验证；`review-truth` 新增只读多站点新鲜度同步；`review-code` 新增写后语义锚点与单测隔离回退巡检；`note-vault` 新增开发日志「原话保留意图」规则。
 
 ---
 
@@ -35,11 +49,12 @@
 
 | 对比维度 | 单一通用助手或手工拷贝 | PobBot Subagents |
 | --- | --- | --- |
-| **职责焦点** | 一个对话兼顾产出、测试与挑错 | 57 个边界清晰的专职子智能体，采用朴素英文命名 |
-| **质量控制** | 自己审自己，盲点易被合理化 | 独立只读制衡搭档（`dev <-> qa · review`、`note-slides <-> review-slides`、`find · data <-> review-bear`） |
+| **职责焦点** | 一个对话兼顾产出、测试与挑错 | 66 个边界清晰的专职子智能体，采用朴素英文命名 |
+| **质量控制** | 自己审自己，盲点易被合理化 | 独立只读制衡搭档（`dev <-> qa · review`、`design-code <-> review-code`、`note-slides <-> review-slides`、`find · data <-> review-bear`） |
+| **研发纪律** | 无规格直接改码、测试随意或跳过 | 全部 `dev-*` 强制执行 Spec-First → TDD 红灯 → 最小绿灯 → `>=85%` 覆盖率门禁 |
 | **多宿主同步** | 直接覆盖或留下破坏格式的冲突标记 | 失败闭合的 YAML 字段级合并 + 纯标准库 `diff3` + 二进制 SHA-256 追踪（零 `git` 调用） |
-| **隐私边界** | 通用方法与客户文稿、密钥混在一起 | 公开仓库在宿主侧不可变；私有库（`shareable: false`）永远只留本地 |
-| **上下文预算安全** | 角色列表越堆越长，被宿主静默裁切 | 写入前执行 Antigravity 全量预算门禁（`description <= 160 B`，总计 `<= 28,000 B`） |
+| **隐私边界** | 通用方法与客户文稿、密钥混在一起 | 公开仓库在宿主侧不可变；私有库（`shareable: false`）与 `memory.md` 永远只留本地 |
+| **上下文预算安全** | 角色列表越堆越长，被宿主静默裁切 | 写入前执行 Antigravity 全量预算门禁（`description <= 160 B`，总计 `11,254 / 28,000 B`） |
 
 ---
 
@@ -213,22 +228,31 @@
 
 ---
 
-## 内置公开队列（57 个子智能体与 15 个可执行技能）
+## 内置公开队列（66 个子智能体与 24 个可执行技能）
 
-以下数量直接核验自 [`index.json`](./index.json)（全量 `max description_bytes = 160 B`）：
+以下数量直接核验自 [`index.json`](./index.json)（Antigravity 全量索引 **`11,254 / 28,000 B`**，`max description_bytes = 160 B`）：
 
 | 层级 | 目录 | 规模 | 内容 |
 | --- | --- | --- | --- |
-| **Layer 1 · 标准核心** | [`core/agents/`](./core/agents/) | **44 个子智能体** | 覆盖 9 大核心前缀（`dev`、`qa`、`review`、`design`、`data`、`find`、`note`、`ops`、`team`）及中立通用的演示文稿双角色（`note-slides` + `review-slides`）。 |
-| **Layer 1.5 · `game-2d` 垂类包** | [`packs/game-2d/`](./packs/game-2d/) | **9 个子智能体** | `design-game`、`dev-game-rust`（`no_std` 核心）、`dev-game-apple`、`dev-game-android`、`dev-game-3ds`、`dev-game-art`、`qa-game-sim`、`qa-game-e2e`、`review-game`。 |
+| **Layer 1 · 标准核心** | [`core/agents/`](./core/agents/) | **50 个子智能体** | 覆盖 9 大核心前缀（`dev`、`qa`、`review`、`design`、`data`、`find`、`note`、`ops`、`team`），含 `review-idea`、`design-brand`、`design-code`、`design-prd`、`note-vault`、`ops-mac` 及中立通用演示文稿双角色（`note-slides` + `review-slides`）。 |
+| **Layer 1.5 · `game-2d` 垂类包** | [`packs/game-2d/`](./packs/game-2d/) | **12 个子智能体** | `design-game`、`dev-game-rust`（`no_std` 核心）、`dev-game-web`、`dev-game-pixel`、`dev-game-audio`、`dev-game-apple`、`dev-game-android`、`dev-game-3ds`、`dev-game-art`、`qa-game-sim`、`qa-game-e2e`、`review-game`。 |
 | **Layer 1.5 · `industry-research` 垂类包** | [`packs/industry-research/`](./packs/industry-research/) | **4 个子智能体** | 零代码行研团队：`find-industry` + `data-model` <-> `review-bear`（空头否决）-> `note-research`。 |
-| **可执行技能工具箱** | [`core/skills/`](./core/skills/) | **15 个技能** | 纯 `--json` 确定性脚本与规则包，通过 `skill_bindings` 与子智能体绑定。 |
+| **可执行技能工具箱** | [`core/skills/`](./core/skills/) | **24 个技能** | 纯 `--json` 确定性脚本与规则包（`core/skills/**/scripts/` 下共 `27` 个文件：26 个可执行脚本 + `slides_tokens.json`），通过 `skill_bindings` 与子智能体绑定。 |
 
-### 重点工具型技能速览
+### 可执行技能速览（共 `24` 个）
 
 | 技能（`core/skills/<name>`） | 绑定子智能体 | 核心能力 |
 | --- | --- | --- |
-| **`slides-craft`** | `note-slides`、`review-slides` | **中立通用 PPT 制作 + 审校双角色**：16:9 `.pptx` 生成器（`slides_build_pptx.py`，标准库 OOXML 或 `python-pptx`，支持 `--tokens` 换肤）、飞书/Lark XML 与 `.pptx` 作者自检（`slides_preflight.py`），以及严格只读 Gate A-D 审计器（`slides_audit.py`，强制 100% 高清截图覆盖）。 |
+| **`tdd-coverage-gate`** | 全部 9 个 `dev-*` | Spec-First 四阶段 TDD 工作流与跨语言 `>=85%` 覆盖率门禁 CLI（`measure_coverage.py`）。 |
+| **`timeline-memory`** | *(可选 / 默认关闭)* | 可插拔、纯本地 Markdown 开发日志记忆 CLI（`memory_log.py`），支持置顶规则、`NO_OP` 写入、按月归档与密钥拦截，排除于宿主同步之外。 |
+| **`game-pixel-kit`** | `dev-game-pixel`、`review-ui` | 确定性 2D/像素视觉质检 CLI（`pixel_audit.py`），检查 WCAG 对比度、声明式渲染层级及 OG/图标导出。 |
+| **`game-audio-kit`** | `dev-game-audio` | Web Audio 防爆音/陷阱/泄漏/CDN 静态扫描与两遍 `ffmpeg` `-16 LUFS` 响度归一化 CLI（`audio_audit.py`）。 |
+| **`game-web-qa-kit`** | `dev-game-web`、`qa-game-e2e`、`review-ui` | 浏览器游戏 SPA 静态预检（OG meta、卫生、`<250 KB` gzip 预算）与无头 Chromium 多视口视觉 QA（`web_visual_qa.py`）。 |
+| **`site-freshness-audit`** | `review-truth` | 零依赖只读多站点新鲜度漂移扫描器（`audit_site_freshness.py`），排查废弃词、过期版本号/数量、缺链与 meta 漂移。 |
+| **`slides-craft`** | `note-slides`、`review-slides` | **中立通用 PPT 制作 + 审校双角色**：16:9 `.pptx` 生成器（`slides_build_pptx.py`）、作者预检（`slides_preflight.py`）与只读 Gate A-D 审计器（`slides_audit.py`，强制 100% 高清截图覆盖）。 |
+| **`prd-craft`** | `design-prd`、`review-prd` | 中立通用 PRD 质量 linter 与界面截图批注工具（`prd_lint.py`、`annotate_callout.py`）。 |
+| **`markdown-vault-hygiene`** | `note-vault` | 只读 Obsidian/Markdown 笔记库卫生审计器（`vault_hygiene_check.py`），检查 frontmatter、密钥、双链、孤岛笔记与同步冲突。 |
+| **`macos-hygiene-audit`** | `ops-mac`、`data-perf` | 只读 macOS 工作站快照与前后对比器（`mac_snapshot.py`），采集磁盘、swap、内存、`pmset` 与可回收缓存。 |
 | **`agent-self-evolution`** | `dev-tool`、`team-audit`、`team-build` | 7 类踩坑转确定性脚本方法论与 CLI（`evolve_toolbelt.py`），把重复人工检查固化为带测试工具。 |
 | **`product-boundary-audit`** | `review-scope` | 确定性防过度设计审计器，检测跨仓耦合、权限膨胀、重型模型残留、重复保姆层及违反 Non-Goals。 |
 | **`jsonl-session-forensics`** | `data-debug` | 模式无关的 JSONL 会话日志取证工具（`summary`、`timeline`、`anomalies`、`correlate`），自动脱敏密钥。 |
@@ -257,6 +281,6 @@ python3 -m unittest discover -s tests -q
 ./bin/pob-subagents check --core . --strict-oss --json
 ```
 
-核心文件：[`llms.txt`](./llms.txt) · [`index.json`](./index.json) · [`AGENTS.md`](./AGENTS.md) · [`PRIVACY_BOUNDARY.md`](./PRIVACY_BOUNDARY.md) · [`schemas/`](./schemas/)
+核心文件：[`CHANGELOG.md`](./CHANGELOG.md) · [`llms.txt`](./llms.txt) · [`index.json`](./index.json) · [`AGENTS.md`](./AGENTS.md) · [`PRIVACY_BOUNDARY.md`](./PRIVACY_BOUNDARY.md) · [`schemas/`](./schemas/)
 
 基于 [MIT License](./LICENSE) 开源。

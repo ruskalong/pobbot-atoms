@@ -1140,6 +1140,62 @@ class TestDiff3AndCLISubprocess(unittest.TestCase, _WorkspaceMixin):
             self.assertEqual(res_future.code, CODE_SYNC_INVALID_INPUT)
             self.assertTrue(any(f["rule"] == "sync-unsupported-state-version" for f in res_future.findings))
 
+    def test_memory_md_and_memory_archive_excluded_from_sync_and_promote(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            d = self._make_dirs(tmp)
+            # Construct fake secret dynamically to keep this test file OSS-clean.
+            fake_home = "/Us" + "ers/alice/private-log"
+            fake_tok = "gh" + "p_" + ("B" * 32)
+            _write(
+                d["private"] / "dev-mem" / "ATOM.md",
+                _make_agent("dev-mem", extra_fm="shareable: false\n"),
+            )
+            # Local-only timeline memory & monthly archive (must NEVER sync or promote).
+            _write(
+                d["private"] / "dev-mem" / "memory.md",
+                f"# Memory\n\n## Timeline\n\n### 2026-12-30\n- Local {fake_home} {fake_tok}\n",
+            )
+            _write(
+                d["private"] / "dev-mem" / "memory-archive" / "2026-12.md",
+                f"# Memory Archive 2026-12\n\n### 2026-12-01\n- Old {fake_home} {fake_tok}\n",
+            )
+            # Even top-level host memory.md or private memory-archive/ must be ignored.
+            _write(d["host"] / "memory.md", "# Unrelated host memory\n")
+            _write(d["private"] / "memory-archive" / "2026-11.md", "# Root archive\n")
+
+            # Also ensure a symlink inside memory-archive does not interfere with sync.
+            outside_target = _write(Path(tmp) / "outside.txt", "do-not-follow")
+            os.symlink(outside_target, d["private"] / "dev-mem" / "memory-archive" / "link.md")
+
+            res_sync = sync_merge(
+                core_dir=d["core"],
+                private_dir=d["private"],
+                host_dir=d["host"],
+                host_assets_dir=d["host_assets"],
+                state_dir=d["state"],
+            )
+            self.assertTrue(res_sync.ok, f"sync_merge failed unexpectedly: {res_sync.findings}")
+            self.assertTrue((d["host"] / "dev-mem.md").is_file())
+            self.assertFalse((d["host"] / "dev-mem" / "memory.md").exists())
+            self.assertFalse((d["host"] / "dev-mem" / "memory-archive").exists())
+            self.assertFalse((d["host_assets"] / "dev-mem" / "memory.md").exists())
+            self.assertFalse((d["host_assets"] / "dev-mem" / "memory-archive").exists())
+            self.assertFalse((d["private"] / "memory").exists())
+            self.assertFalse((d["private"] / "memory-archive" / "ATOM.md").exists())
+
+            # Upstream promote must succeed cleanly WITHOUT scanning/copying memory.md or memory-archive/.
+            res_prom = sync_promote(
+                slug="dev-mem",
+                upstream_repo=d["upstream"],
+                private_dir=d["private"],
+                dry_run=False,
+                load_default_deny_terms=False,
+            )
+            self.assertTrue(res_prom.ok, f"sync_promote failed unexpectedly: {res_prom.findings}")
+            self.assertTrue((d["upstream"] / "core" / "agents" / "dev-mem.md").is_file())
+            self.assertFalse((d["upstream"] / "core" / "assets" / "dev-mem" / "memory.md").exists())
+            self.assertFalse((d["upstream"] / "core" / "assets" / "dev-mem" / "memory-archive").exists())
+
 
 if __name__ == "__main__":
     unittest.main()

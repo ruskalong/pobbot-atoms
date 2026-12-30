@@ -1,9 +1,17 @@
 <p align="center">
-  <img src="./docs/assets/subagents-hero.png" alt="PobBot Subagents — Simple atoms. Scale is intelligence. 57 orthogonal AI subagents and 15 executable skills with a zero-dependency 3-way sync protocol." width="100%" />
+  <img src="./docs/assets/subagents-hero.png" alt="PobBot Subagents — Simple atoms. Scale is intelligence. 66 orthogonal AI subagents and 24 executable skills with a zero-dependency 3-way sync protocol." width="100%" />
 </p>
 
 <p align="center">
   <strong>English</strong> | <a href="./README.zh-CN.md">简体中文</a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://pobbot.com">Official Website</a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://pobbot.com/subagents/">Subagents Directory</a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://pobbot.com/docs/">Documentation</a>
+  &nbsp;&middot;&nbsp;
+  <a href="./CHANGELOG.md">Changelog</a>
   &nbsp;&middot;&nbsp;
   <a href="#mandatory-agent-execution-protocol">Agent Protocol</a>
   &nbsp;&middot;&nbsp;
@@ -14,9 +22,15 @@
 
 ---
 
-**PobBot Subagents** ([`ruskalong/pobbot-subagents`](https://github.com/ruskalong/pobbot-subagents); legacy alias: `pobbot-atoms`) is an open-source library of **57 orthogonal AI subagents**, **15 deterministic CLI skills**, and a **zero-dependency Git-style 3-way sync protocol** for **Antigravity, Claude Code, OpenCode, and Codex**.
+**PobBot Subagents** ([`ruskalong/pobbot-subagents`](https://github.com/ruskalong/pobbot-subagents); legacy alias: `pobbot-atoms`) is an open-source library of **66 orthogonal AI subagents**, **24 deterministic `--json` CLI skills** (`27` files under `core/skills/**/scripts/`), and a **zero-dependency Git-style 3-way sync protocol** for **Antigravity, Claude Code, OpenCode, and Codex**.
 
-It is the open-source companion to **[PobBot](https://github.com/ruskalong/pobbot)** and requires zero client dependency. Its design philosophy is **Atomic Intelligence**: *simple, focused specialists with independent checks and balances, composed at scale*.
+It is the open-source companion to **[PobBot](https://pobbot.com)** ([GitHub](https://github.com/ruskalong/pobbot)) and requires zero client dependency. Its design philosophy is **Atomic Intelligence**: *simple, focused specialists with independent checks and balances, composed at scale*.
+
+> **What's New (`2026-12-30` · [CHANGELOG.md](./CHANGELOG.md))**
+> - **6 new orthogonal subagents (`60 -> 66`)**: Core adds `review-idea`, `design-brand`, and `design-code`; `packs/game-2d` expands to **12 agents** with the Web/Pixel/Audio split (`dev-game-web`, `dev-game-pixel`, `dev-game-audio`).
+> - **Mandatory 4-Phase Spec-First TDD + `>=85%` Coverage Gate**: Rolled out across all 9 public `dev-*` builders, backed by `tdd-coverage-gate`.
+> - **6 new `--json` Core skills (`18 -> 24`)**: `timeline-memory` (pluggable, default-off local dev-log memory excluded from host sync), `tdd-coverage-gate`, `game-pixel-kit`, `game-audio-kit`, `game-web-qa-kit`, and `site-freshness-audit`.
+> - **Upgraded reviewers & note hygiene**: `review-ui` adds Hi-Bit Canvas & multi-viewport SPA verification; `review-truth` adds read-only Multi-Site Freshness Sync; `review-code` adds Post-Dev Agent anchor & test-isolation checks; `note-vault` adds the Verbatim-User-Intent rule.
 
 ---
 
@@ -35,11 +49,12 @@ Splitting work into narrow subagents is not roleplay. It is **separation of obje
 
 | Dimension | Single Assistant or Ad-Hoc Copies | PobBot Subagents |
 | --- | --- | --- |
-| **Focus & Scope** | One thread juggling creation, verification, and critique | 57 narrowly scoped subagents under plain-English naming |
-| **Quality Control** | Author checks its own output; blind spots survive | Disjoint read-only verifiers (`dev <-> qa · review`, `note-slides <-> review-slides`, `find · data <-> review-bear`) |
+| **Focus & Scope** | One thread juggling creation, verification, and critique | 66 narrowly scoped subagents under plain-English naming |
+| **Quality Control** | Author checks its own output; blind spots survive | Disjoint read-only verifiers (`dev <-> qa · review`, `design-code <-> review-code`, `note-slides <-> review-slides`, `find · data <-> review-bear`) |
+| **Build Discipline** | Unspecified edits with ad-hoc or skipped tests | Mandatory 4-Phase Spec-First -> TDD Red -> Minimal Green -> `>=85%` coverage gate across `dev-*` |
 | **Multi-Host Sync** | Manual overwrite or `git merge` leaving broken conflict markers | Fail-closed YAML field merge + pure `diff3` + binary SHA-256 tracking (`0` git calls) |
-| **Privacy Boundary** | Reusable workflows mixed with client decks and secrets | Public OSS immutable on host; private vault (`shareable: false`) stays local forever |
-| **Host Context Safety** | Unbounded prompt lists silently evicted by host limits | Pre-write Antigravity gate (`description <= 160 B`, fleet index `<= 28,000 B`) |
+| **Privacy Boundary** | Reusable workflows mixed with client decks and secrets | Public OSS immutable on host; private vault (`shareable: false`) and `memory.md` stay local forever |
+| **Host Context Safety** | Unbounded prompt lists silently evicted by host limits | Pre-write Antigravity gate (`description <= 160 B`, fleet `11,254 / 28,000 B`) |
 
 ---
 
@@ -213,22 +228,31 @@ Additional derived states emitted by the engine: `modify_delete_conflict` (one s
 
 ---
 
-## Included Public Fleet (57 Subagents & 15 Executable Skills)
+## Included Public Fleet (66 Subagents & 24 Executable Skills)
 
-Exact counts verified from [`index.json`](./index.json) (`max description_bytes = 160 B`):
+Exact counts verified from [`index.json`](./index.json) (Antigravity fleet index **`11,254 / 28,000 B`**, `max description_bytes = 160 B`):
 
 | Layer | Path | Count | Contents |
 | --- | --- | --- | --- |
-| **Layer 1 · Standard Core** | [`core/agents/`](./core/agents/) | **44 subagents** | Cross-domain specialists across 9 core prefixes (`dev`, `qa`, `review`, `design`, `data`, `find`, `note`, `ops`, `team`) plus the vendor-neutral PPT pair (`note-slides` + `review-slides`). |
-| **Layer 1.5 · `game-2d` Pack** | [`packs/game-2d/`](./packs/game-2d/) | **9 subagents** | `design-game`, `dev-game-rust` (`no_std` core), `dev-game-apple`, `dev-game-android`, `dev-game-3ds`, `dev-game-art`, `qa-game-sim`, `qa-game-e2e`, `review-game`. |
+| **Layer 1 · Standard Core** | [`core/agents/`](./core/agents/) | **50 subagents** | Cross-domain specialists across 9 core prefixes (`dev`, `qa`, `review`, `design`, `data`, `find`, `note`, `ops`, `team`) including `review-idea`, `design-brand`, `design-code`, `design-prd`, `note-vault`, `ops-mac`, plus the vendor-neutral PPT pair (`note-slides` + `review-slides`). |
+| **Layer 1.5 · `game-2d` Pack** | [`packs/game-2d/`](./packs/game-2d/) | **12 subagents** | `design-game`, `dev-game-rust` (`no_std` core), `dev-game-web`, `dev-game-pixel`, `dev-game-audio`, `dev-game-apple`, `dev-game-android`, `dev-game-3ds`, `dev-game-art`, `qa-game-sim`, `qa-game-e2e`, `review-game`. |
 | **Layer 1.5 · `industry-research` Pack** | [`packs/industry-research/`](./packs/industry-research/) | **4 subagents** | Zero-code research fleet: `find-industry` + `data-model` <-> `review-bear` (bear-case veto) -> `note-research`. |
-| **Executable Skills** | [`core/skills/`](./core/skills/) | **15 skills** | Pure `--json` toolbelts and lint packs bound to subagents via `skill_bindings`. |
+| **Executable Skills** | [`core/skills/`](./core/skills/) | **24 skills** | Pure `--json` toolbelts and lint packs (`27` files under `core/skills/**/scripts/`: 26 executable scripts + `slides_tokens.json`) bound to subagents via `skill_bindings`. |
 
-### Highlighted Executable Skills
+### Executable Skills (`24` Total)
 
 | Skill (`core/skills/<name>`) | Bound Subagent(s) | What It Gives Your Agent |
 | --- | --- | --- |
-| **`slides-craft`** | `note-slides`, `review-slides` | **Vendor-neutral PPT Author + Reviewer Pair**: 16:9 `.pptx` builder (`slides_build_pptx.py`, stdlib OOXML or `python-pptx`, pluggable `slides_tokens.json`), Feishu/Lark XML + `.pptx` author preflight (`slides_preflight.py`), and strictly read-only Gate A-D auditor (`slides_audit.py`) with 100% HD screenshot coverage lock. |
+| **`tdd-coverage-gate`** | All 9 `dev-*` builders | Spec-first 4-phase TDD workflow and cross-language `>=85%` coverage gate CLI (`measure_coverage.py`). |
+| **`timeline-memory`** | *(Opt-in / default-off)* | Pluggable, local-only pure-Markdown dev-log memory CLI (`memory_log.py`) with pinned rules, `NO_OP` writes, monthly rollover, and secret blocking. Excluded from host sync. |
+| **`game-pixel-kit`** | `dev-game-pixel`, `review-ui` | Deterministic 2D/pixel visual quality CLI (`pixel_audit.py`) for WCAG contrast, declarative render layer order, and OG/icon export. |
+| **`game-audio-kit`** | `dev-game-audio` | Web Audio anti-click/trap/leak/CDN linter and two-pass `ffmpeg` `-16 LUFS` loudness normalizer (`audio_audit.py`). |
+| **`game-web-qa-kit`** | `dev-game-web`, `qa-game-e2e`, `review-ui` | Static SPA preflight (OG meta, hygiene, `<250 KB` gzip budget) and headless Chromium multi-viewport visual QA (`web_visual_qa.py`). |
+| **`site-freshness-audit`** | `review-truth` | Stdlib-only, read-only multi-site drift scanner (`audit_site_freshness.py`) checking retired terms, stale versions/counts, missing links, and meta tags. |
+| **`slides-craft`** | `note-slides`, `review-slides` | **Vendor-neutral PPT Author + Reviewer Pair**: 16:9 `.pptx` builder (`slides_build_pptx.py`), preflight (`slides_preflight.py`), and Gate A-D auditor (`slides_audit.py`) with 100% HD screenshot coverage lock. |
+| **`prd-craft`** | `design-prd`, `review-prd` | Vendor-neutral PRD linter and UI screenshot callout annotator (`prd_lint.py`, `annotate_callout.py`). |
+| **`markdown-vault-hygiene`** | `note-vault` | Read-only Obsidian/Markdown vault auditor (`vault_hygiene_check.py`) for frontmatter, secrets, wikilinks, orphans, and sync conflicts. |
+| **`macos-hygiene-audit`** | `ops-mac`, `data-perf` | Read-only macOS workstation snapshot and delta comparator (`mac_snapshot.py`) for disk, swap, memory, `pmset`, and reclaimable caches. |
 | **`agent-self-evolution`** | `dev-tool`, `team-audit`, `team-build` | 7-class pitfall-to-determinism playbook and CLI (`evolve_toolbelt.py`) converting recurring failures into tested scripts. |
 | **`product-boundary-audit`** | `review-scope` | Deterministic anti-overdesign auditor catching sibling coupling, permission creep, heavy ML blobs, duplicate nanny layers, and violated non-goals. |
 | **`jsonl-session-forensics`** | `data-debug` | Schema-agnostic JSONL transcript analyzer (`summary`, `timeline`, `anomalies`, `correlate`) with automatic secret redaction. |
@@ -257,6 +281,6 @@ python3 -m unittest discover -s tests -q
 ./bin/pob-subagents check --core . --strict-oss --json
 ```
 
-Key files: [`llms.txt`](./llms.txt) · [`index.json`](./index.json) · [`AGENTS.md`](./AGENTS.md) · [`PRIVACY_BOUNDARY.md`](./PRIVACY_BOUNDARY.md) · [`schemas/`](./schemas/)
+Key files: [`CHANGELOG.md`](./CHANGELOG.md) · [`llms.txt`](./llms.txt) · [`index.json`](./index.json) · [`AGENTS.md`](./AGENTS.md) · [`PRIVACY_BOUNDARY.md`](./PRIVACY_BOUNDARY.md) · [`schemas/`](./schemas/)
 
 Released under the [MIT License](./LICENSE).
