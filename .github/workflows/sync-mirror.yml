@@ -30,7 +30,7 @@ jobs:
 
       - name: Checkout repository
         if: steps.secret_check.outputs.has_secret == 'true'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python 3.12
         if: steps.secret_check.outputs.has_secret == 'true'
