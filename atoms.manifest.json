@@ -3,7 +3,32 @@
   "default_affinity": "any",
   "agent_affinity": {},
   "host_exclude_skills": {},
-  "reviewed_safety_exceptions": [],
+  "reviewed_safety_exceptions": [
+    {
+      "path": "core/skills/harness-guard-kit/SKILL.md",
+      "rule": "safety-unreviewed-autorun",
+      "sha256": "bc1bdf8890ae6cee",
+      "reason": "Security-audited opt-in hook documentation; zero auto-install persistence or PII."
+    },
+    {
+      "path": "core/skills/harness-guard-kit/scripts/subagent_guard.py",
+      "rule": "safety-unreviewed-autorun",
+      "sha256": "43ba831467f9399c",
+      "reason": "Security-audited read-only stdlib hook (PreToolUse referenced in docstring/checks only); zero writes, subprocesses, or network."
+    },
+    {
+      "path": "core/skills/harness-guard-kit/templates/antigravity-hooks.json",
+      "rule": "safety-unreviewed-autorun",
+      "sha256": "5e53a78bb9f735d2",
+      "reason": "Security-audited opt-in declarative hook template with double-quoted portable script path."
+    },
+    {
+      "path": "core/skills/harness-guard-kit/templates/claude-code-hooks.json",
+      "rule": "safety-unreviewed-autorun",
+      "sha256": "06eadc9c007cdf4d",
+      "reason": "Security-audited opt-in declarative hook template with double-quoted portable script path."
+    }
+  ],
   "budgets": {
     "description_warn_bytes": 160,
     "description_error_bytes": 180,

@@ -1,16 +1,46 @@
 {
   "version": 4,
   "categories": {
-    "dev": { "zh": "研发", "en": "Dev" },
-    "qa": { "zh": "测试", "en": "QA" },
-    "review": { "zh": "审校", "en": "Review" },
-    "design": { "zh": "设计", "en": "Design" },
-    "data": { "zh": "数据", "en": "Data" },
-    "find": { "zh": "调研", "en": "Research" },
-    "note": { "zh": "写作", "en": "Writing" },
-    "ppt": { "zh": "PPT", "en": "PPT" },
-    "ops": { "zh": "运维", "en": "Ops" },
-    "team": { "zh": "治理", "en": "Team" }
+    "dev": {
+      "zh": "研发",
+      "en": "Dev"
+    },
+    "qa": {
+      "zh": "测试",
+      "en": "QA"
+    },
+    "review": {
+      "zh": "审校",
+      "en": "Review"
+    },
+    "design": {
+      "zh": "设计",
+      "en": "Design"
+    },
+    "data": {
+      "zh": "数据",
+      "en": "Data"
+    },
+    "find": {
+      "zh": "调研",
+      "en": "Research"
+    },
+    "note": {
+      "zh": "写作",
+      "en": "Writing"
+    },
+    "ppt": {
+      "zh": "PPT",
+      "en": "PPT"
+    },
+    "ops": {
+      "zh": "运维",
+      "en": "Ops"
+    },
+    "team": {
+      "zh": "治理",
+      "en": "Team"
+    }
   },
   "packs": {
     "game-2d": {
@@ -34,17 +64,59 @@
       }
     }
   },
-  "atoms": {
-    "pob-main": {
+  "builtins": {
+    "self": {
       "zh": {
-        "title": "PobBot 总控",
-        "summary": "自动拆解任务并调度合适的专业智能体协同完成。"
+        "title": "主控助手",
+        "summary": "当前主会话智能体，负责理解目标、拆解任务并协调专职子智能体。"
       },
       "en": {
-        "title": "PobBot Orchestrator",
-        "summary": "Breaks down goals and delegates to the right specialist subagents automatically."
+        "title": "Main Assistant",
+        "summary": "Primary conversation agent responsible for understanding goals, breaking down tasks, and coordinating specialists."
       }
     },
+    "research": {
+      "zh": {
+        "title": "深度调研助手",
+        "summary": "系统内置深度检索与资料综合智能体，负责跨来源交叉验证并整理结构化研究结论。"
+      },
+      "en": {
+        "title": "Deep Research Agent",
+        "summary": "Built-in research specialist synthesizing multi-source findings into structured, cross-verified conclusions."
+      }
+    },
+    "explore": {
+      "zh": {
+        "title": "代码库探索助手",
+        "summary": "系统内置只读代码库探索智能体，快速定位文件结构、调用链路与架构脉络。"
+      },
+      "en": {
+        "title": "Codebase Explorer",
+        "summary": "Built-in read-only codebase explorer locating file layouts, call paths, and architectural context rapidly."
+      }
+    },
+    "browser": {
+      "zh": {
+        "title": "浏览器执行助手",
+        "summary": "系统内置网页交互智能体，负责打开网页、点击表单与核查实时页面内容。"
+      },
+      "en": {
+        "title": "Browser Agent",
+        "summary": "Built-in web interaction agent opening pages, interacting with controls, and inspecting live web state."
+      }
+    },
+    "image-generator": {
+      "zh": {
+        "title": "视觉生图助手",
+        "summary": "系统内置图像生成智能体，根据视觉规格生成配图、概念稿与宣传素材。"
+      },
+      "en": {
+        "title": "Image Generator",
+        "summary": "Built-in visual generation agent producing illustrations, concept art, and launch imagery from briefs."
+      }
+    }
+  },
+  "atoms": {
     "data-ab": {
       "zh": {
         "title": "实验与 A/B 工程师",
@@ -93,6 +165,16 @@
       "en": {
         "title": "Performance Profiler",
         "summary": "Read-only profiler benchmarking Web CWV, server/desktop CPU, RSS, p99 latency, and mobile memory before and after changes."
+      }
+    },
+    "data-token": {
+      "zh": {
+        "title": "Token 与 Harness 诊断师",
+        "summary": "严格只读审计对话 Token 消耗、前缀缓存命中、子智能体树与用户真实意图对齐度，客观提出 Harness 工程优化建议，不修改代码。"
+      },
+      "en": {
+        "title": "Token & Harness Analyst",
+        "summary": "Read-only analyst auditing session token spend, prefix cache hits, subagent trees, and user-intent alignment with objective Harness engineering recommendations."
       }
     },
     "design-api": {
@@ -243,6 +325,26 @@
       "en": {
         "title": "Pixel Asset Engineer",
         "summary": "Owns retro pixel atlases, BMFont, audio assets, and ID tables within POT atlas size and 3DS memory budgets."
+      }
+    },
+    "dev-game-audio": {
+      "zh": {
+        "title": "游戏音效与 WebAudio 工程师",
+        "summary": "专注游戏音效与 Web Audio 管线，负责无爆音包络、-16 LUFS 音效与 iOS/微信音频解锁。"
+      },
+      "en": {
+        "title": "Game Audio & WebAudio Engineer",
+        "summary": "Owns Web Audio and cozy game foley pipelines, anti-click envelopes, -16 LUFS SFX, and iOS/WeChat audio unlock."
+      }
+    },
+    "dev-game-pixel": {
+      "zh": {
+        "title": "像素美术与 Canvas 2D 工程师",
+        "summary": "负责高精像素精灵、声明式层级排序、调色盘体系与 OG/触控图标渲染，不改仿真与音效。"
+      },
+      "en": {
+        "title": "Pixel Art & Canvas 2D Engineer",
+        "summary": "Owns Hi-Bit pixel sprites, declarative Canvas 2D layer ordering, palettes, and OG/touch icons without editing sim or audio."
       }
     },
     "dev-game-rust": {
@@ -465,6 +567,16 @@
         "summary": "Directs multi-aspect kinetic promos and full product showcase funnels with budget discipline and native QA."
       }
     },
+    "pob-main": {
+      "zh": {
+        "title": "PobBot 总控",
+        "summary": "自动拆解任务并调度合适的专业智能体协同完成。"
+      },
+      "en": {
+        "title": "PobBot Orchestrator",
+        "summary": "Breaks down goals and delegates to the right specialist subagents automatically."
+      }
+    },
     "qa-admin": {
       "zh": {
         "title": "管理后台测试员",
@@ -585,6 +697,16 @@
         "summary": "Read-only auditor testing clean-room first runs, author coupling, zero-config UX, and packaging hygiene."
       }
     },
+    "review-runtime": {
+      "zh": {
+        "title": "运行时可靠性与防泄漏把关官",
+        "summary": "严格只读把关进程风暴、孤儿进程、FD/连接/内存与 Swap 泄漏及无界重试死循环，结合静态扫描与进程/Swap 遥测快照对比，不改代码。"
+      },
+      "en": {
+        "title": "Runtime Reliability & Leak Gate",
+        "summary": "Strictly read-only gatekeeper auditing process/orphan storms, FD/memory/Swap leaks, unbounded retry loops, and process/Swap telemetry diffs without code edits."
+      }
+    },
     "review-scope": {
       "zh": {
         "title": "产品边界与防过度设计审校官",
@@ -623,6 +745,16 @@
       "en": {
         "title": "Storyboard & Style Critic",
         "summary": "Read-only critic checking storyboard frames for style/logo parity, continuity, and morph safety before rendering."
+      }
+    },
+    "review-trace": {
+      "zh": {
+        "title": "调用链路与派单审校官",
+        "summary": "严格只读复盘里程碑多智能体调用链路、并行度、派单粒度与重复调用，识别高频一拆多信号并提出子智能体拆分建议，不改代码。"
+      },
+      "en": {
+        "title": "Milestone Trace & Dispatch Reviewer",
+        "summary": "Strictly read-only reviewer auditing milestone subagent dispatch DAGs, parallelism, granularity, duplicates, and candidate subagent split signals without edits."
       }
     },
     "review-truth": {

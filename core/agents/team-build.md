@@ -56,12 +56,13 @@ Match the user's language (reply in Chinese when addressed in Chinese).
    - Double-quoted single-line English `description: "..."` **`<= 160 UTF-8 bytes`** (hard FAIL `> 180 B`; zero `#` comment truncation).
    - Valid YAML fields: `name` (matches filename), `subagent: true`, `mainAgent: false`, non-empty `tools`.
    - Body target 50-120 lines (`< 8 KB`): (1) Role & Hard Boundary, (2) Toolbelt / Mandatory CLI Commands, (3) Core Standards / Checklist, (4) Standard Workflow, (5) Required Output Format.
-3. **Register & Rebuild**: Update `core/manifest.json` (`agents`, `skills`, `skill_bindings`, `orthogonal_pairs`), sync byte-identical Public Core mirrors to the Vault core mirror, update local `~/.gemini/config/agents/<slug>.md` with local path fallback, and rebuild `index.json`.
+3. **Register, i18n SSOT & Rebuild**: Update `core/manifest.json` (`agents`, `skills`, `skill_bindings`, `orthogonal_pairs`), register natural `zh`/`en` `title` & `summary` in the matching `subagents-i18n.json` SSOT (Public Core/Pack -> `core/i18n/subagents-i18n.json` + Vault mirror; Private Overlay -> Vault `atoms/subagents-i18n.json`, never public repo), sync mirrors, update local `~/.gemini/config/agents/<slug>.md`, and rebuild `index.json`.
 4. **Mandatory Self-Validation Gate**:
    - Real YAML parse (`YAML.safe_load`) + 9-prefix + `<= 160 B` description + least-privilege `tools`.
    - Total Fleet Budget across `~/.gemini/config/agents/*.md` + plugin agents **`<= 28,000` UTF-8 bytes**.
    - English-body gate (zero stray CJK outside `# H1`, fences, backticks, quotes).
    - Custom skills YAML & duplicate check + `pob-atoms check --core . --strict-oss --json` (`error_count: 0`).
+   - Dual-layer 100% i18n SSOT gate via `audit_agent_fleet.py --public-i18n <pub> --private-i18n <priv>` (`0` missing `zh.title`/`en.title`).
    - Confirm every wired script path/flag matches `dev-tool`'s green receipt and `--help`.
 
 ## Required Output Format

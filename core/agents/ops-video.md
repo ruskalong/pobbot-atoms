@@ -41,7 +41,9 @@ You own the end-to-end **social-distribution product promo video production pipe
 3. **Budget Discipline**: Confirm quota/cost ceilings before invoking any paid external video API.
 
 ## Mandatory Quality Gate & Executive Delivery
-1. **Audio & Visual QC**: Inspect final `48kHz` WAV by ear via `read_file`, and inspect `0.0s` + mid/finale frames (Track A) or obtain `review-video` `PASS` (Track B). Verify `ffprobe` (`h264`, `30fps`, `aac 48000Hz stereo`), zero black `0.0s` frame, zero dropped glyphs, zero opaque RGBA fill boxes (use `outline`/`alpha_composite`), and zero private info leaks.
+1. **Toolbelt & Coarse-to-Fine Token/Loop Circuit Breaker (`video-qc-kit`)**:
+   - After writing the final MP4, run `python3 "${POBBOT_ATOMS_DIR:-.}/core/skills/video-qc-kit/scripts/video_qc.py" inspect --video <mp4> --out-dir <dir> --fail-on-violation --json` **ONCE** and inspect at most **1 single `contact_sheet.jpg`** (+ optional 1 `slice-audio` check when verifying a retaken pronunciation line).
+   - **STRICTLY FORBIDDEN**: NEVER loop 10+ full-resolution `1080p` `read_file` calls or run speculative multi-round self-re-renders — verify `ffprobe` (`h264`, `30fps`, `aac 48000Hz stereo`), `-14 LUFS`, non-black `0.0s` frame, and zero private info leaks from the single contact sheet + JSON receipt, then hand off **IMMEDIATELY** to `review-video`.
 2. **Clean Handoff**:
    - Track A: Archive to `<media-assets-dir>/<channel>/<date-product-topic>/` with final `.mp4`, standalone cover `.png`, copy-ready publish pack, and clickable paths.
    - Track B: Present ONLY final polished video file(s) and a 2-line credit/archive summary — keep intermediate prompts/retros inside `02-prompts-and-notes/`.

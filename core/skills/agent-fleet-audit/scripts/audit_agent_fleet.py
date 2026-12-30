@@ -219,11 +219,117 @@ def _scan_text_hygiene(
             _add_finding(findings, "error", "pii_secret_token", file_name, "secret/token prefix detected", line_no)
 
 
+def _load_i18n_atoms(
+    path: Path,
+    layer: str,
+    findings: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """Load the 'atoms' object from a subagents-i18n.json SSOT dictionary."""
+    if not path.is_file():
+        _add_finding(
+            findings,
+            "error",
+            "i18n_file_invalid",
+            path.name,
+            f"{layer} i18n dictionary not found: {path}",
+        )
+        return {}
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        _add_finding(
+            findings,
+            "error",
+            "i18n_file_invalid",
+            path.name,
+            f"failed to parse {layer} i18n dictionary ({exc})",
+        )
+        return {}
+    if not isinstance(payload, dict) or not isinstance(payload.get("atoms"), dict):
+        _add_finding(
+            findings,
+            "error",
+            "i18n_file_invalid",
+            path.name,
+            f"{layer} i18n dictionary must be a JSON object with an 'atoms' map",
+        )
+        return {}
+    return payload["atoms"]
+
+
+def _non_empty_title(entry: Any, locale: str) -> bool:
+    if not isinstance(entry, dict):
+        return False
+    loc = entry.get(locale)
+    return isinstance(loc, dict) and isinstance(loc.get("title"), str) and bool(loc["title"].strip())
+
+
+def _audit_i18n_coverage(
+    agents_summary: list[dict[str, Any]],
+    public_i18n: Path | None,
+    private_i18n: Path | None,
+    findings: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """Verify 100% zh.title & en.title coverage across public + private SSOT dictionaries."""
+    public_atoms = _load_i18n_atoms(public_i18n, "public", findings) if public_i18n else {}
+    private_atoms = _load_i18n_atoms(private_i18n, "private", findings) if private_i18n else {}
+    merged: dict[str, Any] = {**public_atoms, **private_atoms}
+
+    checked = 0
+    covered = 0
+    missing_agents: list[str] = []
+
+    for agent in agents_summary:
+        name = agent.get("name", "")
+        file_name = agent.get("file", "<unknown>")
+        if not name:
+            continue
+        checked += 1
+        entry = merged.get(name)
+        if entry is None:
+            missing_agents.append(name)
+            _add_finding(
+                findings,
+                "error",
+                "missing_i18n_entry",
+                file_name,
+                f"agent '{name}' is missing from subagents-i18n.json (public + private SSOT)",
+            )
+            continue
+
+        missing_locales = [loc for loc in ("zh", "en") if not _non_empty_title(entry, loc)]
+        if missing_locales:
+            missing_agents.append(name)
+            fields_str = ", ".join(f"{loc}.title" for loc in missing_locales)
+            _add_finding(
+                findings,
+                "error",
+                "missing_i18n_title",
+                file_name,
+                f"agent '{name}' is missing required i18n field(s): {fields_str}",
+            )
+        else:
+            covered += 1
+
+    coverage_pct = round((covered / checked) * 100, 2) if checked > 0 else 100.0
+    return {
+        "enabled": True,
+        "public_entries": len(public_atoms),
+        "private_entries": len(private_atoms),
+        "checked_agents": checked,
+        "covered_agents": covered,
+        "coverage_pct": coverage_pct,
+        "missing_agents": missing_agents,
+    }
+
+
 def audit_fleet(
     agents_dir: Path,
     max_desc_bytes: int,
     max_fleet_bytes: int,
     check_pii: bool,
+    public_i18n: Path | None = None,
+    private_i18n: Path | None = None,
 ) -> dict[str, Any]:
     """Audit all top-level agent markdown definitions inside agents_dir."""
     findings: list[dict[str, Any]] = []
@@ -397,11 +503,20 @@ def audit_fleet(
             f"total fleet routing bytes {fleet_bytes} exceeds limit {max_fleet_bytes}",
         )
 
+    i18n_coverage: dict[str, Any] | None = None
+    if public_i18n is not None or private_i18n is not None:
+        i18n_coverage = _audit_i18n_coverage(
+            agents_summary=agents_summary,
+            public_i18n=public_i18n,
+            private_i18n=private_i18n,
+            findings=findings,
+        )
+
     errors_count = sum(1 for item in findings if item["severity"] == "error")
     warnings_count = sum(1 for item in findings if item["severity"] == "warning")
     utilization_pct = round((fleet_bytes / max_fleet_bytes) * 100, 2) if max_fleet_bytes > 0 else 0.0
 
-    return {
+    report: dict[str, Any] = {
         "status": "fail" if errors_count > 0 else "pass",
         "agents_dir": str(agents_dir),
         "agent_count": len(md_files),
@@ -414,13 +529,20 @@ def audit_fleet(
         "agents": agents_summary,
         "findings": findings,
     }
+    if i18n_coverage is not None:
+        report["i18n_coverage"] = i18n_coverage
+    return report
 
 
 def _print_human(report: dict[str, Any]) -> None:
+    i18n_str = ""
+    cov = report.get("i18n_coverage")
+    if isinstance(cov, dict) and cov.get("enabled"):
+        i18n_str = f" i18n={cov['covered_agents']}/{cov['checked_agents']}({cov['coverage_pct']}%)"
     print(
         f"status={report['status']} agents={report['agent_count']} "
         f"fleet_bytes={report['fleet_bytes']}/{report['max_fleet_bytes']} "
-        f"({report['utilization_pct']}%) errors={report['errors_count']} warnings={report['warnings_count']}"
+        f"({report['utilization_pct']}%){i18n_str} errors={report['errors_count']} warnings={report['warnings_count']}"
     )
     for finding in report["findings"]:
         loc = f":{finding['line']}" if "line" in finding else ""
@@ -430,12 +552,14 @@ def _print_human(report: dict[str, Any]) -> None:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="audit_agent_fleet.py",
-        description="Audit agent markdown definitions for frontmatter, byte budgets, naming, tool drift, and PII.",
+        description="Audit agent markdown definitions for frontmatter, byte budgets, naming, tool drift, PII, and dual-layer i18n coverage.",
     )
     parser.add_argument("--agents-dir", required=True, help="Directory containing agent *.md files.")
     parser.add_argument("--max-desc-bytes", type=int, default=160, help="Max UTF-8 bytes per description (default: 160).")
     parser.add_argument("--max-fleet-bytes", type=int, default=28000, help="Max total fleet bytes (default: 28000).")
     parser.add_argument("--check-pii", action="store_true", help="Enable email/phone/private-IP/token prefix scanning.")
+    parser.add_argument("--public-i18n", help="Path to public core/i18n/subagents-i18n.json SSOT dictionary.")
+    parser.add_argument("--private-i18n", help="Path to private atoms/subagents-i18n.json SSOT dictionary.")
     parser.add_argument("--json", action="store_true", help="Emit structured JSON report.")
     return parser
 
@@ -458,6 +582,8 @@ def main(argv: list[str] | None = None) -> int:
         max_desc_bytes=args.max_desc_bytes,
         max_fleet_bytes=args.max_fleet_bytes,
         check_pii=bool(args.check_pii),
+        public_i18n=Path(args.public_i18n) if args.public_i18n else None,
+        private_i18n=Path(args.private_i18n) if args.private_i18n else None,
     )
     if args.json:
         print(json.dumps(report, indent=2, ensure_ascii=False))

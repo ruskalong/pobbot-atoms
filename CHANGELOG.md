@@ -8,6 +8,43 @@ Quick links: [Official Website](https://pobbot.com) &middot; [Subagents Director
 
 ---
 
+## [2026-12-31]
+
+Current public fleet snapshot (verified from `index.json`): **69 public subagents** (`53` Core + `16` Pack across `2` packs) and **29 Core skills on disk** (`28` registered in `core/manifest.json`; `34` files under `core/skills/**/scripts/`: `32` `.py`, `1` `.sh`, and `1` `slides_tokens.json`, plus `2` hook templates under `core/skills/harness-guard-kit/templates/`), Antigravity index footprint **`11,749 / 28,000 B`** (`max description_bytes = 160 B`, `dev-game-rust`).
+
+### Added — Anti-Snowball & Code-Bloat Guardrails
+
+- `harness-guard-kit` (`scripts/subagent_guard.py`, `scripts/context_watermark.py`, `templates/antigravity-hooks.json`, `templates/claude-code-hooks.json`) — Zero-dependency, fail-open cross-host lifecycle hook kit enforcing short-lived subagent limits (`35` turns / `180,000` prompt cutoff) and debounced context watermark reminders (`220,000` warn / `350,000` high with automatic reset below `120,000` after compaction). All four reviewed files are SHA-256 pinned in `atoms.manifest.json` under `reviewed_safety_exceptions`.
+- `token-harness-audit` (`scripts/analyze_session_tokens.py`, `scripts/daily_token_report.py`) — Deterministic single-session token, cache-cliff, subagent-tree, dispatch-trace, and harness-waste auditor paired with a cross-host daily token rollup CLI (`auto|antigravity|claude|codex|pobbot`) featuring exact per-host accounting invariants, anti-`sender=` recursive subagent deduplication, timezone-offset filtering, low-cache warnings, and JSON/Markdown output.
+- `code-bloat-scan` (`v1.1.0`) — Added `.html`, `.css`, `.mjs`, and `.cjs` scanning, inline `<script>`/`<style>` monolith diagnostics (`--max-inline-script-lines`, `--max-inline-style-lines`, default `150`, ignoring `src=` and JSON/importmap blocks), zero-growth JSON ratchet baselines (`--baseline` / `--write-baseline`), `--git-diff-only` pre-commit mode, `.wrangler` default ignore, security hardening (O(N) regex, symlink and null-byte fail-closed checks, atomic baseline writes), and relocated unit tests in `tests/test_skill_code_bloat_scan.py`.
+
+### Added — New Orthogonal Core Agents (`+3`, `50 -> 53`, total `66 -> 69`)
+
+- `data-token` — Strictly read-only session token, cache, and harness auditor. Runs deterministic JSONL scripts to diagnose token waste, cache drops, and intent alignment without edits.
+- `review-runtime` — Strictly read-only runtime reliability and leak gatekeeper. Audits spawn/orphan storms, FD/memory leaks, retry loops, and process/swap snapshot diffs without edits.
+- `review-trace` — Strictly read-only milestone trace and dispatch reviewer. Runs JSONL dispatch scripts to audit subagent routing, parallelism, duplicates, and split signals without edits.
+
+### Added — Accompanying Core Skills (`+3`, total `+5` vs `HEAD`: `24 -> 29` on disk)
+
+- `runtime-guard-audit` (`scripts/audit_runtime_guard.py`) — Deterministic static anti-pattern scan (Rust/TS-JS/Python/Go), sanitized live process/swap snapshot, and threshold-based diff CLI with `--json`.
+- `telemetry-schema-kit` (`scripts/audit_telemetry_schema.py`) — Read-only telemetry schema validator and JS/TS code-to-schema parity auditor (`--json`) enforcing zero PII, zero cookies, actionable triggers, and leak checks.
+- `video-qc-kit` (`scripts/video_qc.py`) — Fast deterministic `ffmpeg`/`ffprobe` video QC CLI (`--json`) implementing a two-stage coarse-to-fine workflow (`inspect` contact sheet + EBU R128 loudness/cut checks, then targeted `zoom-frames` and `slice-audio`).
+
+### Changed — Fleet Audit, i18n SSOT, Agents & Test Coverage
+
+- `agent-fleet-audit` (`scripts/audit_agent_fleet.py`) — Added `--public-i18n` and `--private-i18n` flags to enforce 100% dual-layer `subagents-i18n.json` (`zh.title` & `en.title`) coverage.
+- `core/i18n/subagents-i18n.json` — Expanded bilingual catalog entries for the new Core agents and skill bindings.
+- Updated Core agent specifications:
+  - `design-money` — Added Gate 0 Strategy-First Telemetry Charter backed by `telemetry-schema-kit`.
+  - `qa-admin` — Added read-only `telemetry-schema-kit` `check-parity` leak gate.
+  - `ops-video` & `review-video` — Adopted `video-qc-kit` two-stage coarse-to-fine QC protocol to replace ad-hoc full-resolution frame loops.
+  - `review-ui` — Standardized Web and Desktop visual/geometry audits on the tri-layer evidence rule with `agent-browser` / `agent-desktop`.
+  - `team-build` — Required dual-layer `subagents-i18n.json` SSOT registration and `audit_agent_fleet.py` parity check when onboarding agents.
+  - `team-lead` — Tightened wording and preserved parallel isolation and independent verification boundaries.
+- Tests & CI discovery — Added `tests/test_skill_code_bloat_scan.py`, `tests/test_skill_harness_guard_kit.py`, and `tests/test_skill_token_harness_audit.py` plus expanded `tests/test_skill_scripts_wave2.py` (automatically discovered by the existing `tests/test_skill_*.py` glob in `.github/workflows/ci.yml`).
+
+---
+
 ## [2026-12-30]
 
 Current public fleet snapshot (verified from `index.json`): **66 public subagents** (`50` Core + `16` Pack across `2` packs) and **24 `--json` Core skills** (`27` files under `core/skills/**/scripts/`: 26 executable scripts + 1 `slides_tokens.json`), Antigravity index footprint **`11,254 / 28,000 B`** (`max description_bytes = 160 B`).

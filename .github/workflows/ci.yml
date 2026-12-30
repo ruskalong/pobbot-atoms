@@ -97,6 +97,18 @@ jobs:
           done
 
           shopt -s nullglob
+          skill_test_files=(tests/test_skill_*.py)
+          shopt -u nullglob
+          if [[ "${#skill_test_files[@]}" -eq 0 ]]; then
+            echo "::error::No tests/test_skill_*.py files found."
+            exit 1
+          fi
+          for test_file in "${skill_test_files[@]}"; do
+            echo "=== Running ${test_file} ==="
+            python3 -m unittest discover -s tests -p "$(basename "${test_file}")" -v
+          done
+
+          shopt -s nullglob
           skill_test_dirs=(core/skills/*/tests)
           shopt -u nullglob
           if [[ "${#skill_test_dirs[@]}" -eq 0 ]]; then

@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "product": "sample-web-app",
+  "product_role": "activation",
+  "privacy": {
+    "zero_cookie": true,
+    "internal_filter": true,
+    "bot_filter": true
+  },
+  "events": [
+    {
+      "name": "landing_cta_click",
+      "horizon": "short",
+      "intent": "preference",
+      "decision_trigger": "If click-through rate on the secondary CTA exceeds the primary CTA by 15% over 7 days, swap hero copy and placement.",
+      "allowed_meta_keys": ["cta_slot", "variant", "locale"],
+      "max_meta_bytes": 256,
+      "rate_cap": "30/min"
+    },
+    {
+      "name": "onboarding_step_complete",
+      "horizon": "short",
+      "intent": "journey",
+      "decision_trigger": "If drop-off at any onboarding step exceeds 35% for two consecutive weeks, simplify or remove that step.",
+      "allowed_meta_keys": ["step_id", "duration_bucket", "entry_mode"],
+      "max_meta_bytes": 256,
+      "rate_cap": "20/session"
+    },
+    {
+      "name": "template_preview_open",
+      "horizon": "mid",
+      "intent": "behavior",
+      "decision_trigger": "Promote top-3 template categories to the first row and retire categories below 2% share over 30 days.",
+      "allowed_meta_keys": ["template_slug", "category", "surface"],
+      "max_meta_bytes": 384,
+      "rate_cap": "60/min"
+    },
+    {
+      "name": "plan_checkout_complete",
+      "horizon": "long",
+      "intent": "conversion",
+      "decision_trigger": "Reallocate acquisition budget and pricing experiments when 90-day cohort conversion moves by more than 10%.",
+      "allowed_meta_keys": ["plan_tier", "billing_cycle", "currency_code"],
+      "max_meta_bytes": 256,
+      "rate_cap": "5/session"
+    }
+  ]
+}

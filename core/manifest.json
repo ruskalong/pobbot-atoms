@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "pobbot-atoms-core",
-  "description": "50 product-agnostic Standard Core atoms and 19 zero-PII deterministic skills following the 9-prefix orthogonal grammar.",
+  "description": "53 product-agnostic Standard Core atoms and 28 zero-PII deterministic skills following the 9-prefix orthogonal grammar.",
   "prefixes": [
     "dev",
     "qa",
@@ -22,6 +22,7 @@
     "data-biz",
     "data-debug",
     "data-perf",
+    "data-token",
     "design-api",
     "design-arch",
     "design-brand",
@@ -58,10 +59,12 @@
     "review-lang",
     "review-prd",
     "review-ready",
+    "review-runtime",
     "review-scope",
     "review-security",
     "review-slides",
     "review-story",
+    "review-trace",
     "review-truth",
     "review-ui",
     "review-video",
@@ -79,6 +82,7 @@
     "game-audio-kit",
     "game-pixel-kit",
     "game-web-qa-kit",
+    "harness-guard-kit",
     "i18n-parity-audit",
     "ios-device-ship",
     "ios-store-gate",
@@ -89,10 +93,14 @@
     "pii-redact-scan",
     "prd-craft",
     "product-boundary-audit",
+    "runtime-guard-audit",
     "site-freshness-audit",
     "slides-craft",
     "tdd-coverage-gate",
-    "timeline-memory"
+    "telemetry-schema-kit",
+    "timeline-memory",
+    "token-harness-audit",
+    "video-qc-kit"
   ],
   "skill_bindings": {
     "agent-fleet-audit": [
@@ -128,6 +136,7 @@
       "qa-game-e2e",
       "dev-game-web"
     ],
+    "harness-guard-kit": [],
     "i18n-parity-audit": [
       "review-lang"
     ],
@@ -161,6 +170,9 @@
     "product-boundary-audit": [
       "review-scope"
     ],
+    "runtime-guard-audit": [
+      "review-runtime"
+    ],
     "site-freshness-audit": [
       "review-truth"
     ],
@@ -179,7 +191,19 @@
       "dev-game-web",
       "dev-tool"
     ],
-    "timeline-memory": []
+    "telemetry-schema-kit": [
+      "design-money",
+      "qa-admin"
+    ],
+    "timeline-memory": [],
+    "token-harness-audit": [
+      "data-token",
+      "review-trace"
+    ],
+    "video-qc-kit": [
+      "ops-video",
+      "review-video"
+    ]
   },
   "orthogonal_pairs": [
     {
@@ -347,9 +371,12 @@
         "review-code",
         "review-security",
         "review-truth",
-        "team-audit"
+        "team-audit",
+        "data-token",
+        "review-runtime",
+        "review-trace"
       ],
-      "contract": "Autonomous multi-milestone delivery led by team-lead enforces independent read-only QA/code-cohesion/security/truth gates and pauses at the 4 hard escalation gates."
+      "contract": "Autonomous multi-milestone delivery led by team-lead enforces independent read-only QA/code-cohesion/runtime-reliability/security/truth/token-harness/trace-dispatch gates and pauses at the 4 hard escalation gates."
     }
   ]
 }

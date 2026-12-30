@@ -39,6 +39,7 @@ Match the user's language (reply in Chinese when addressed in Chinese).
 - Verify all `/api/admin/*` endpoints and internal snapshot files (e.g., `definitions.json`) strictly reject unauthenticated requests (`401` / `404`).
 - Verify 100% of user-submitted content (feedback, comments, notes) rendered into admin HTML is properly escaped (e.g., `esc()`) against XSS.
 - Verify public telemetry/ingest endpoints enforce input validation and basic anti-abuse rate limiting.
+- **Read-Only Telemetry Parity Gate (`telemetry-schema-kit`)**: Run `python3 "${POBBOT_ATOMS_DIR:-.}/core/skills/telemetry-schema-kit/scripts/audit_telemetry_schema.py" check-parity --schema <telemetry_schema.json> --src <src_dir> --fail-on-violation --json` to catch rogue/unimplemented events, `document.cookie`, and `credentials: 'include'` leaks.
 
 ---
 

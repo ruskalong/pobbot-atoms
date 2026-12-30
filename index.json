@@ -13,15 +13,15 @@
     "team"
   ],
   "counts": {
-    "core_atoms": 50,
+    "core_atoms": 53,
     "pack_atoms": 16,
     "packs": 2,
-    "total_atoms": 66,
-    "skills": 24
+    "total_atoms": 69,
+    "skills": 29
   },
   "core_manifest": {
     "path": "core/manifest.json",
-    "sha256": "9de6f47790489efdf22b5ce9412e5acf2e6cda2e2ba0e5f9016dbb08423fefb7"
+    "sha256": "f1a2828f499ea3ba1f33a6b322f72cbeab988e0faed640cae8929abdb81c4aab"
   },
   "skill_bindings": {
     "agent-fleet-audit": [
@@ -57,6 +57,7 @@
       "qa-game-e2e",
       "review-ui"
     ],
+    "harness-guard-kit": [],
     "i18n-parity-audit": [
       "review-lang"
     ],
@@ -90,6 +91,9 @@
     "product-boundary-audit": [
       "review-scope"
     ],
+    "runtime-guard-audit": [
+      "review-runtime"
+    ],
     "site-freshness-audit": [
       "review-truth"
     ],
@@ -108,7 +112,19 @@
       "dev-game-web",
       "dev-tool"
     ],
-    "timeline-memory": []
+    "telemetry-schema-kit": [
+      "design-money",
+      "qa-admin"
+    ],
+    "timeline-memory": [],
+    "token-harness-audit": [
+      "data-token",
+      "review-trace"
+    ],
+    "video-qc-kit": [
+      "ops-video",
+      "review-video"
+    ]
   },
   "skills": [
     {
@@ -119,13 +135,13 @@
       "files": [
         {
           "path": "core/skills/agent-fleet-audit/SKILL.md",
-          "sha256": "b7a57762ab9fc57757171bd94b9f698c9a073a4c9074640b39a66965fb563390",
+          "sha256": "a8ed6ca7588ce5a7c739e062e95094504bd481cf922953c5c984c6ce47eff008",
           "kind": "doc",
           "executable": false
         },
         {
           "path": "core/skills/agent-fleet-audit/scripts/audit_agent_fleet.py",
-          "sha256": "cf65d8b110c75ab14088b273aacfeda2fd3d69105535d520628373ed2f2822bb",
+          "sha256": "24e03c4352a73b68e04442bfc5ca87db40ed467a64dc79537df2926529f094c7",
           "kind": "script",
           "executable": true
         }
@@ -215,17 +231,17 @@
       "name": "code-bloat-scan",
       "layer": "core",
       "pack": null,
-      "description": "Scan multi-language repositories for oversized files, oversized functions, and mixed UI/IO/DB/network imports with deterministic JSON split recommendations.",
+      "description": "Scan multi-language repositories for oversized files, functions, HTML inline script/style monoliths, and mixed imports with JSON ratchet baselines.",
       "files": [
         {
           "path": "core/skills/code-bloat-scan/SKILL.md",
-          "sha256": "f509733f662f798b672cee56ad2cdee54b9c0dc1a620ac1b65dcb6b8b6e86cee",
+          "sha256": "2b3b305be2030ca52b14dd63ec8215b8e06314ef8ef520248ee0db4a90001f3e",
           "kind": "doc",
           "executable": false
         },
         {
           "path": "core/skills/code-bloat-scan/scripts/scan_code_bloat.py",
-          "sha256": "b9fd8fc350ffdbe4d26a478898f917750181ce29367edfad0fe78049f3b10bdb",
+          "sha256": "d0d2b8140bf210bff6f2fad0cd087cd86ecd00e48d6479e60ab8b52aa0e44f44",
           "kind": "script",
           "executable": true
         }
@@ -306,6 +322,44 @@
           "sha256": "e3391b3260faf5759e05cfcf22cc4b39596c146ee45051e90df34ba07233d66a",
           "kind": "script",
           "executable": true
+        }
+      ]
+    },
+    {
+      "name": "harness-guard-kit",
+      "layer": "core",
+      "pack": null,
+      "description": "Fail-open lifecycle hooks for short-lived subagent limits and debounced context watermark reminders with portable JSON config templates.",
+      "files": [
+        {
+          "path": "core/skills/harness-guard-kit/SKILL.md",
+          "sha256": "bc1bdf8890ae6ceeac41663d4dedb8b959a2e4b7cc7a4619ddbf35df34008190",
+          "kind": "doc",
+          "executable": false
+        },
+        {
+          "path": "core/skills/harness-guard-kit/scripts/context_watermark.py",
+          "sha256": "877658ee9dd4353674c48c8e6e1f7dc23806010f8cc94fd0657a772540f0c781",
+          "kind": "script",
+          "executable": true
+        },
+        {
+          "path": "core/skills/harness-guard-kit/scripts/subagent_guard.py",
+          "sha256": "43ba831467f9399c641c939348c2c15853574b5d33821f691c84d6a79bcc2772",
+          "kind": "script",
+          "executable": true
+        },
+        {
+          "path": "core/skills/harness-guard-kit/templates/antigravity-hooks.json",
+          "sha256": "5e53a78bb9f735d2f9209bbf59bebecc285da128f2fcecca9e28789ec7ef450a",
+          "kind": "doc",
+          "executable": false
+        },
+        {
+          "path": "core/skills/harness-guard-kit/templates/claude-code-hooks.json",
+          "sha256": "06eadc9c007cdf4d6db7fc50751e6e56829b50dbbc604c357769e5fdf124e30d",
+          "kind": "doc",
+          "executable": false
         }
       ]
     },
@@ -534,6 +588,32 @@
       ]
     },
     {
+      "name": "runtime-guard-audit",
+      "layer": "core",
+      "pack": null,
+      "description": "Deterministic static scan, process/swap snapshot, and diff CLI for runtime reliability and process-storm audits with --json output.",
+      "files": [
+        {
+          "path": "core/skills/runtime-guard-audit/SKILL.md",
+          "sha256": "964cd948e1978a6887dcfef7ec36de347556a6cfee64d45fbf9d0192e68d0803",
+          "kind": "doc",
+          "executable": false
+        },
+        {
+          "path": "core/skills/runtime-guard-audit/scripts/audit_runtime_guard.py",
+          "sha256": "90669526fc33b00662a7d281392954285da9749fb9c301dfa357a0c1e0c07f0f",
+          "kind": "script",
+          "executable": true
+        },
+        {
+          "path": "core/skills/runtime-guard-audit/tests/test_audit_runtime_guard.py",
+          "sha256": "f3e87ad385620c9859acd36b6036f1df817468f5eb65a5ab6bbfa860f2851105",
+          "kind": "script",
+          "executable": true
+        }
+      ]
+    },
+    {
       "name": "site-freshness-audit",
       "layer": "core",
       "pack": null,
@@ -674,6 +754,38 @@
       ]
     },
     {
+      "name": "telemetry-schema-kit",
+      "layer": "core",
+      "pack": null,
+      "description": "Read-only telemetry schema validator and JS/TS parity auditor (--json) enforcing privacy hygiene, zero PII keys, actionable triggers, and leak checks.",
+      "files": [
+        {
+          "path": "core/skills/telemetry-schema-kit/SKILL.md",
+          "sha256": "671db56138a432f978c4cd1e68c79a8effa96942b50d55b3c6a5dcd39f37b4a9",
+          "kind": "doc",
+          "executable": false
+        },
+        {
+          "path": "core/skills/telemetry-schema-kit/examples/telemetry_schema.example.json",
+          "sha256": "30a9c4f0dc6707365e223d1ba7ef3595efad10055f41d5136e43387ae01eb822",
+          "kind": "doc",
+          "executable": false
+        },
+        {
+          "path": "core/skills/telemetry-schema-kit/scripts/audit_telemetry_schema.py",
+          "sha256": "8c75740e812a940540d1e498ba1b94d7f8e2a4d470dfdef038fc10f5deaf649a",
+          "kind": "script",
+          "executable": true
+        },
+        {
+          "path": "core/skills/telemetry-schema-kit/tests/test_telemetry_schema_kit.py",
+          "sha256": "2162d5c9fd964086dcae1ac9d0690e408d31237f3ba062d25056199f7e0437d1",
+          "kind": "script",
+          "executable": true
+        }
+      ]
+    },
+    {
       "name": "timeline-memory",
       "layer": "core",
       "pack": null,
@@ -694,6 +806,64 @@
         {
           "path": "core/skills/timeline-memory/tests/test_timeline_memory.py",
           "sha256": "50b3ba6d1f86ac6c62475ea1fb049b09c0b8c3b3f5aa3d24151abaae5997cceb",
+          "kind": "script",
+          "executable": true
+        }
+      ]
+    },
+    {
+      "name": "token-harness-audit",
+      "layer": "core",
+      "pack": null,
+      "description": "Deterministic JSONL session token, cache-cliff, subagent-tree, dispatch-trace, harness-waste, and daily cross-host token report CLIs with --json.",
+      "files": [
+        {
+          "path": "core/skills/token-harness-audit/SKILL.md",
+          "sha256": "5c77952a20d896eede106f6980771408c3a00aaf3e204711f88bddbc456b0340",
+          "kind": "doc",
+          "executable": false
+        },
+        {
+          "path": "core/skills/token-harness-audit/scripts/analyze_session_tokens.py",
+          "sha256": "9274fa75227c28938baa722f854369152445355ba64b450bc29fbabd56f11a71",
+          "kind": "script",
+          "executable": true
+        },
+        {
+          "path": "core/skills/token-harness-audit/scripts/daily_token_report.py",
+          "sha256": "2ef8e52d59b38729993d33bec8398a2320e3a5340e9ffaf6b25bca764e344fec",
+          "kind": "script",
+          "executable": true
+        },
+        {
+          "path": "core/skills/token-harness-audit/tests/test_analyze_session_tokens.py",
+          "sha256": "c87f374e5ac3fc28e9d0a574540e38b984bca3c8c5519587eef305e3afa54763",
+          "kind": "script",
+          "executable": true
+        }
+      ]
+    },
+    {
+      "name": "video-qc-kit",
+      "layer": "core",
+      "pack": null,
+      "description": "Fast deterministic video QC CLI (--json): stream probe, EBU R128 loudness, black-frame and cut checks, contact sheet, zoom crop, and audio slicing.",
+      "files": [
+        {
+          "path": "core/skills/video-qc-kit/SKILL.md",
+          "sha256": "aec41ef7068312252e3073f521fbdb0dfd98af2f8c773776ce40b82442838fe6",
+          "kind": "doc",
+          "executable": false
+        },
+        {
+          "path": "core/skills/video-qc-kit/scripts/video_qc.py",
+          "sha256": "a14c956c9ed18634a3d50d54fb1b9e033622cacbb8a5a4f50e360322fe74d9eb",
+          "kind": "script",
+          "executable": true
+        },
+        {
+          "path": "core/skills/video-qc-kit/tests/test_video_qc_kit.py",
+          "sha256": "af42ab350c28ce05853a643c8d5ffd449df54d2988040b07ca2d4bd91923e3be",
           "kind": "script",
           "executable": true
         }
@@ -890,6 +1060,23 @@
       "sha256": "2cdd957a94f42575f2e9ae3c7b9935841fbbdf6f34d6c4ea3b8527abf1371e37"
     },
     {
+      "slug": "data-token",
+      "prefix": "data",
+      "layer": "core",
+      "pack": null,
+      "read_only": true,
+      "description": "Strictly READ-ONLY session token, cache & harness auditor. Runs deterministic JSONL scripts to diagnose token waste, cache drops & intent alignment; no edits.",
+      "description_bytes": 158,
+      "orthogonal_pairs": [
+        "team-lead"
+      ],
+      "skills": [
+        "token-harness-audit"
+      ],
+      "path": "core/agents/data-token.md",
+      "sha256": "86d996fa1f8293c7325cdab01dd29f07eacaa73bbf12b38afa8f68f143147dcc"
+    },
+    {
       "slug": "design-api",
       "prefix": "design",
       "layer": "core",
@@ -1003,9 +1190,11 @@
         "review-appstore",
         "review-copy"
       ],
-      "skills": [],
+      "skills": [
+        "telemetry-schema-kit"
+      ],
       "path": "core/agents/design-money.md",
-      "sha256": "a5b97430e8b8ca6212bc4196f501cd31312ac7471eaa49c1d5736a61660c96c0"
+      "sha256": "2fb6dc26681b6f2de107436c7e072daa80f37a1de4eccd6e6b7ed949ed818f2b"
     },
     {
       "slug": "design-motion",
@@ -1356,9 +1545,11 @@
         "review-story",
         "review-video"
       ],
-      "skills": [],
+      "skills": [
+        "video-qc-kit"
+      ],
       "path": "core/agents/ops-video.md",
-      "sha256": "3637f65c7e2a66bcf3ca6ef718ff014ae250c76bb4d3615e005a66a8c9701d83"
+      "sha256": "f2e076e32215dba24750f6b06ebdb16990e704e7aefa1c15c49e40193cc7c21d"
     },
     {
       "slug": "qa-admin",
@@ -1374,9 +1565,11 @@
         "ops-feishu",
         "team-lead"
       ],
-      "skills": [],
+      "skills": [
+        "telemetry-schema-kit"
+      ],
       "path": "core/agents/qa-admin.md",
-      "sha256": "03b0bb1806a91de9caa2b60735a5a10ec62a92fba8fc89ae5ae9856763da1d30"
+      "sha256": "e53bdff76e72b4ce0adb7db02909578ab0600a0b5723a6b96847a8fcb81ea538"
     },
     {
       "slug": "review-appstore",
@@ -1505,6 +1698,23 @@
       "sha256": "bf4371d9f14bb6f448f302deeabfca7e9e23d8f0ad4f664fb4c84f7382c6c3d0"
     },
     {
+      "slug": "review-runtime",
+      "prefix": "review",
+      "layer": "core",
+      "pack": null,
+      "read_only": true,
+      "description": "Strictly READ-ONLY runtime reliability & leak gatekeeper. Audits spawn/orphan storms, FD/mem leaks, retry loops & process/Swap diffs; no edits.",
+      "description_bytes": 143,
+      "orthogonal_pairs": [
+        "team-lead"
+      ],
+      "skills": [
+        "runtime-guard-audit"
+      ],
+      "path": "core/agents/review-runtime.md",
+      "sha256": "a73452507062dfd5f6bbf715d49b9253459b91774f39cca032a08397718a3086"
+    },
+    {
       "slug": "review-scope",
       "prefix": "review",
       "layer": "core",
@@ -1582,6 +1792,23 @@
       "sha256": "bd9f39ffc6d05af2037778268eef67b4d0d30e540577eeb0753c34d9390fbad0"
     },
     {
+      "slug": "review-trace",
+      "prefix": "review",
+      "layer": "core",
+      "pack": null,
+      "read_only": true,
+      "description": "Strictly READ-ONLY milestone trace reviewer. Runs JSONL dispatch scripts to audit subagent routing, parallelism, duplicates & split signals; no edits.",
+      "description_bytes": 150,
+      "orthogonal_pairs": [
+        "team-lead"
+      ],
+      "skills": [
+        "token-harness-audit"
+      ],
+      "path": "core/agents/review-trace.md",
+      "sha256": "d18ba3b76ef5742645cfe83508341e7d1fb70091f2d2f7aaa26ee91955d1e541"
+    },
+    {
       "slug": "review-truth",
       "prefix": "review",
       "layer": "core",
@@ -1606,8 +1833,8 @@
       "layer": "core",
       "pack": null,
       "read_only": true,
-      "description": "Strictly READ-ONLY universal Web, Mobile & Canvas UI/UX reviewer. Audits pixels, Z-order, contrast, multi-viewport SPA & OG via CLI; never edits files.",
-      "description_bytes": 151,
+      "description": "Strictly READ-ONLY Web, Desktop, Mobile & Canvas UI reviewer. Audits real pixels, geometry & contrast via agent-browser/agent-desktop; no edits.",
+      "description_bytes": 144,
       "orthogonal_pairs": [
         "design-brand",
         "design-icon",
@@ -1621,7 +1848,7 @@
         "ios-visual-matrix"
       ],
       "path": "core/agents/review-ui.md",
-      "sha256": "db1014defa6e0fbdf2c3c4d381327413ec7a1070b522b6b56d28b494fc885237"
+      "sha256": "cfd21f7934c88bad9c28f61286d7a29764364ce78206e196338f719c47187d43"
     },
     {
       "slug": "review-video",
@@ -1635,9 +1862,11 @@
         "ops-demo",
         "ops-video"
       ],
-      "skills": [],
+      "skills": [
+        "video-qc-kit"
+      ],
       "path": "core/agents/review-video.md",
-      "sha256": "e6ea706e4713c6280b46126f1903ab842129d40ac3e76100a1531897d26e8cb4"
+      "sha256": "517cd39577ae11fd8b6b4097465fc4d057fe57afa62b8523562bfea7fb21b09c"
     },
     {
       "slug": "team-audit",
@@ -1676,7 +1905,7 @@
         "agent-self-evolution"
       ],
       "path": "core/agents/team-build.md",
-      "sha256": "81efa1069b795083727cddda3d531bed22cac650cfaa47c824b7abbc516a7d9f"
+      "sha256": "b1ffcbb7561f95112bfc2d653ebec27e53cd86cb00f06b4ecd37e437ac83e46e"
     },
     {
       "slug": "team-lead",
@@ -1687,15 +1916,18 @@
       "description": "Autonomous delivery lead for parallel goals. Frames M0-Mn via design-arch, chains dev/QA/review/ops & async waits, writes ledgers only; pauses at 4 gates.",
       "description_bytes": 154,
       "orthogonal_pairs": [
+        "data-token",
         "qa-admin",
         "review-code",
+        "review-runtime",
         "review-security",
+        "review-trace",
         "review-truth",
         "team-audit"
       ],
       "skills": [],
       "path": "core/agents/team-lead.md",
-      "sha256": "4d24b75e8f405d6caba7bb02d91df633b609dd85605d5fb0e4ab77393a4ffd20"
+      "sha256": "0de5d6d6cab46935caf5662e2e6fdceb995e553348e0ff4ff340420e9d281bb4"
     },
     {
       "slug": "design-game",

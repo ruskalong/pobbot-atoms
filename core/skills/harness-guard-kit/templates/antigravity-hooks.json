@@ -1,0 +1,25 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "send_message",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${HARNESS_GUARD_DIR}/scripts/subagent_guard.py\""
+          }
+        ]
+      }
+    ],
+    "PreInvocation": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${HARNESS_GUARD_DIR}/scripts/context_watermark.py\""
+          }
+        ]
+      }
+    ]
+  }
+}

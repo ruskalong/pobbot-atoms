@@ -285,6 +285,88 @@ class AgentFleetAuditTest(unittest.TestCase):
                 f"missing expected rules; got: {sorted(rules)}",
             )
 
+    def test_dual_layer_i18n_coverage_gate(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            adir = root / "agents"
+            adir.mkdir()
+            (adir / "review-code.md").write_text(
+                "---\nname: review-code\n"
+                'description: "Read-only code review for correctness and safety."\n'
+                "tools: [read_file]\n---\n\n# Review\n",
+                encoding="utf-8",
+            )
+            (adir / "dev-demo.md").write_text(
+                "---\nname: dev-demo\n"
+                'description: "Build demo app features and tests."\n'
+                "tools: [read_file, edit_file]\n---\n\n# Demo Dev\n",
+                encoding="utf-8",
+            )
+            pub = root / "public-i18n.json"
+            priv = root / "private-i18n.json"
+            pub.write_text(
+                json.dumps({
+                    "version": 4,
+                    "atoms": {
+                        "review-code": {
+                            "zh": {"title": "代码审校官", "summary": "只读审校"},
+                            "en": {"title": "Code Reviewer", "summary": "Read-only review"},
+                        }
+                    },
+                }),
+                encoding="utf-8",
+            )
+            priv.write_text(
+                json.dumps({
+                    "version": 4,
+                    "atoms": {
+                        "dev-demo": {
+                            "zh": {"title": "演示研发工程师", "summary": "负责研发"},
+                            "en": {"title": "Demo Engineer", "summary": "Owns dev"},
+                        }
+                    },
+                }),
+                encoding="utf-8",
+            )
+            ok = _run_py(
+                FLEET_SCRIPT,
+                ["--agents-dir", str(adir), "--public-i18n", str(pub), "--private-i18n", str(priv), "--json"],
+            )
+            self.assertEqual(ok.returncode, 0, ok.stdout)
+            ok_data = json.loads(ok.stdout)
+            self.assertEqual(ok_data["i18n_coverage"]["coverage_pct"], 100.0)
+            self.assertEqual(ok_data["i18n_coverage"]["missing_agents"], [])
+
+            # Missing zh.title and missing entry must hard-fail.
+            priv.write_text(
+                json.dumps({
+                    "version": 4,
+                    "atoms": {
+                        "dev-demo": {
+                            "zh": {"title": "", "summary": "缺失中文名"},
+                            "en": {"title": "Demo Engineer", "summary": "Owns dev"},
+                        }
+                    },
+                }),
+                encoding="utf-8",
+            )
+            (adir / "qa-demo.md").write_text(
+                "---\nname: qa-demo\n"
+                'description: "Read-only QA for demo app."\n'
+                "tools: [read_file]\n---\n\n# Demo QA\n",
+                encoding="utf-8",
+            )
+            bad = _run_py(
+                FLEET_SCRIPT,
+                ["--agents-dir", str(adir), "--public-i18n", str(pub), "--private-i18n", str(priv), "--json"],
+            )
+            self.assertEqual(bad.returncode, 1)
+            bad_data = json.loads(bad.stdout)
+            rules = {f["rule"] for f in bad_data["findings"]}
+            self.assertIn("missing_i18n_title", rules)
+            self.assertIn("missing_i18n_entry", rules)
+            self.assertEqual(sorted(bad_data["i18n_coverage"]["missing_agents"]), ["dev-demo", "qa-demo"])
+
 
 class I18nParityAuditTest(unittest.TestCase):
     def test_xcstrings_parity_and_errors(self) -> None:
