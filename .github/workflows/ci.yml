@@ -31,6 +31,12 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install Pillow for image-rendering skill tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m pip install --no-cache-dir --disable-pip-version-check --only-binary=:all: "Pillow==13.0.0"
+
       - name: Run strict OSS privacy, schema, index & budget gate
         shell: bash
         run: |
